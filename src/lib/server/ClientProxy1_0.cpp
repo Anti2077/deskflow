@@ -10,9 +10,14 @@
 
 #include "base/IEventQueue.h"
 #include "base/Log.h"
+#include "common/DisplayTopology.h"
 #include "deskflow/DeskflowException.h"
 #include "deskflow/ProtocolUtil.h"
+#include "deskflow/ipc/CoreIpc.h"
 #include "io/IStream.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 #include <cstring>
 
@@ -24,6 +29,11 @@ ClientProxy1_0::ClientProxy1_0(const std::string &name, deskflow::IStream *strea
     : ClientProxy(name, stream),
       m_events(events)
 {
+  ipcSendToClient(
+      "resetDisplayTopology", QString::fromLatin1(QByteArray::fromStdString(name).toBase64(
+                                  QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals
+                              ))
+  );
   // install event handlers
   m_events->addHandler(EventTypes::StreamInputReady, stream->getEventTarget(), [this](const auto &) { handleData(); });
   m_events->addHandler(EventTypes::StreamOutputError, stream->getEventTarget(), [this](const auto &) {
@@ -402,6 +412,18 @@ bool ClientProxy1_0::recvInfo()
   m_info.m_h = h;
   m_info.m_mx = mx;
   m_info.m_my = my;
+
+  const auto displays = deskflow::encodeDisplays({{QString(), QRectF(x, y, w, h), true}});
+  const QJsonObject report{
+      {"computer", QString::fromStdString(getName())},
+      {"displays", QJsonDocument::fromJson(displays).array()},
+      {"fallback", true}
+  };
+  const auto bytes = QJsonDocument(report).toJson(QJsonDocument::Compact);
+  ipcSendToClient(
+      "displayTopology",
+      QString::fromLatin1(bytes.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals))
+  );
 
   // acknowledge receipt
   LOG_VERBOSE("send info ack to \"%s\"", getName().c_str());

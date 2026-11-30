@@ -50,7 +50,7 @@
             <bool>true</bool>
            </property>
            <property name="toolTip">
-            <string>Drag a computer from the grid to the trashcan to remove it.</string>
+            <string>Select a computer and press Delete to remove it, or drag it to the trashcan.</string>
            </property>
            <property name="frameShape">
             <enum>QFrame::Shape::StyledPanel</enum>
@@ -88,7 +88,7 @@
             </size>
            </property>
            <property name="text">
-            <string>Configure the layout of your computer displays by dragging to where you want.</string>
+            <string>Drag computers to align their display edges. Displays on each computer follow its system layout.</string>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -117,7 +117,7 @@
          <item>
           <widget class="NewComputerWidget" name="lblNewComputer">
            <property name="toolTip">
-            <string>Drag to the grid to add a new computer.</string>
+            <string>Drag to the canvas to add a new computer.</string>
            </property>
            <property name="frameShape">
             <enum>QFrame::Shape::StyledPanel</enum>
@@ -160,6 +160,18 @@
           <bool>false</bool>
          </property>
         </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="displayCanvasTools">
+         <item><widget class="QLabel" name="displayCanvasHelp">
+          <property name="text"><string>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget></item>
+         <item><widget class="QPushButton" name="btnFitDisplayLayout">
+          <property name="text"><string>Fit layout</string></property>
+          <property name="toolTip"><string>Show all displays (Home)</string></property>
+         </widget></item>
+        </layout>
        </item>
       </layout>
      </widget>
@@ -886,7 +898,7 @@ Enabling this setting will disable the server config GUI.</string>
  <customwidgets>
   <customwidget>
    <class>ComputerSetupView</class>
-   <extends>QTableView</extends>
+   <extends>QGraphicsView</extends>
    <header>widgets/ComputerSetupView.h</header>
    <container>1</container>
   </customwidget>

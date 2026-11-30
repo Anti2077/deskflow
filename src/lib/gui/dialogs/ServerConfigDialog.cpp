@@ -20,6 +20,7 @@
 
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QTimer>
 
 using enum ComputerConfig::SwitchCorner;
 
@@ -49,6 +50,11 @@ ServerConfigDialog::ServerConfigDialog(QWidget *parent, ServerConfig &config)
   if (!deskflow::platform::isWindows())
     ui->cbWin32KeepForeground->setVisible(false);
   initConnections();
+  auto *displayTimer = new QTimer(this);
+  connect(displayTimer, &QTimer::timeout, this, [this] {
+    setDisplayTopology(serverConfig().getServerName(), deskflow::encodeDisplays(deskflow::localDisplays()));
+  });
+  displayTimer->start(3000);
 }
 
 ServerConfigDialog::~ServerConfigDialog() = default;
@@ -69,6 +75,13 @@ void ServerConfigDialog::save()
     if (selectedButton != QMessageBox::Ok || !browseConfigFile()) {
       return;
     }
+  }
+  if (!ui->groupExternalConfig->isChecked() && !ui->computerSetupView->isLayoutValid()) {
+    QMessageBox::warning(
+        this, tr("Overlapping computers"),
+        tr("Move the computers apart before saving. Touching edges connect computers.")
+    );
+    return;
   }
   // now that the dialog has been accepted, copy the new server config to the
   // original one, which is a reference to the one in MainWindow.
@@ -424,7 +437,23 @@ void ServerConfigDialog::loadFromConfig()
   } else {
     server->markAsServer();
   }
+  deskflow::startLocalDisplayMonitor();
+  setDisplayTopology(serverConfig().getServerName(), deskflow::encodeDisplays(deskflow::localDisplays()));
+  ui->computerSetupView->reset();
   updateControls();
+}
+
+void ServerConfigDialog::setDisplayTopology(const QString &name, const QByteArray &data)
+{
+  deskflow::DisplayList displays;
+  if (!deskflow::decodeDisplays(data, displays))
+    return;
+  for (const auto &computer : m_serverConfig.computers())
+    if ((computer.name() == name || computer.aliases().contains(name)) && computer.displays() == displays)
+      return;
+  m_serverConfig.setDisplayTopology(name, data);
+  ui->computerSetupView->reset();
+  setButtonBoxEnabledButtons();
 }
 
 void ServerConfigDialog::resetFromSettings()
@@ -463,8 +492,14 @@ void ServerConfigDialog::refreshControls()
   ui->sbClipboardSizeLimit->setValue(m_clipboardSize);
 }
 
-void ServerConfigDialog::initConnections() const
+void ServerConfigDialog::initConnections()
 {
+  connect(ui->btnFitDisplayLayout, &QPushButton::clicked, ui->computerSetupView, &ComputerSetupView::fitToContents);
+  connect(ui->computerSetupView, &ComputerSetupView::layoutEdited, this, [this] {
+    m_serverConfig.setUsesCanvas(true);
+    setButtonBoxEnabledButtons();
+  });
+  connect(ui->computerSetupView, &ComputerSetupView::computerRemoved, this, &ServerConfigDialog::onComputerRemoved);
   connect(m_buttonBox, &SettingsDialogButtonBox::accepted, this, &ServerConfigDialog::save);
   connect(m_buttonBox, &SettingsDialogButtonBox::rejected, this, &ServerConfigDialog::cancel);
   connect(m_buttonBox, &SettingsDialogButtonBox::reset, this, &ServerConfigDialog::resetFromSettings);

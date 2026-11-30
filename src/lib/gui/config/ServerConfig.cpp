@@ -7,6 +7,7 @@
  */
 
 #include "ServerConfig.h"
+#include "DisplayLayout.h"
 
 #include "common/Hotkey.h"
 #include "common/Settings.h"
@@ -51,8 +52,8 @@ bool ServerConfig::save(const QString &fileName) const
 
 bool ServerConfig::operator==(const ServerConfig &sc) const
 {
-  return m_computers == sc.m_computers && //
-         m_Hotkeys == sc.m_Hotkeys;       //
+  return m_computers == sc.m_computers &&                              //
+         m_Hotkeys == sc.m_Hotkeys && m_usesCanvas == sc.m_usesCanvas; //
 }
 
 void ServerConfig::save(QFile &file) const
@@ -78,6 +79,7 @@ void ServerConfig::commit()
 
   settings().beginGroup("internalConfig");
   settings().remove("");
+  settings().setValue("displayCanvas", m_usesCanvas);
 
   settings().beginWriteArray("screens");
   for (int i = 0; i < computers().size(); i++) {
@@ -114,6 +116,7 @@ void ServerConfig::recall()
   // ourselves
   setupComputers();
 
+  m_usesCanvas = settings().value("displayCanvas", false).toBool();
   int numComputers = settings().beginReadArray("screens");
   Q_ASSERT(numComputers <= computers().size());
   for (int i = 0; i < numComputers; i++) {
@@ -159,14 +162,32 @@ QTextStream &operator<<(QTextStream &outStream, const ServerConfig &config)
 {
   outStream << "section: links" << Qt::endl;
 
+  QList<deskflow::gui::LayoutComputer> layout;
+  for (const auto &computer : config.computers()) {
+    if (computer.isNull())
+      continue;
+    deskflow::gui::LayoutComputer item{computer.name(), computer.layoutRect(), {}};
+    for (const auto &display : computer.displays())
+      item.displays.append(display.geometry.translated(computer.layoutPosition() - computer.desktopBounds().topLeft()));
+    if (item.displays.isEmpty())
+      item.displays.append(item.bounds);
+    layout.append(item);
+  }
   for (int i = 0; const auto &computer : config.computers()) {
     if (!computer.isNull()) {
       outStream << "\t" << computer.name() << ":\n";
-      for (const auto &neighbour : std::as_const(neighbourDirs)) {
-        int idx = config.adjacentComputerIndex(i, neighbour.x, neighbour.y);
-        if (idx != -1 && !config.computers()[idx].isNull())
-          outStream << "\t\t" << neighbour.name << " = " << config.computers()[idx].name() << Qt::endl;
-      }
+      if (config.m_usesCanvas) {
+        const auto it = std::find_if(layout.cbegin(), layout.cend(), [&](const auto &item) {
+          return item.name == computer.name();
+        });
+        for (const auto &line : deskflow::gui::displayLinks(*it, layout))
+          outStream << line << Qt::endl;
+      } else
+        for (const auto &neighbour : std::as_const(neighbourDirs)) {
+          int idx = config.adjacentComputerIndex(i, neighbour.x, neighbour.y);
+          if (idx != -1 && !config.computers()[idx].isNull())
+            outStream << "\t\t" << neighbour.name << " = " << config.computers()[idx].name() << Qt::endl;
+        }
     }
     i++;
   }
@@ -301,4 +322,17 @@ bool ServerConfig::fixNoServer(const QString &name, int &index)
 QSettingsProxy &ServerConfig::settings()
 {
   return Settings::proxy();
+}
+
+void ServerConfig::setDisplayTopology(const QString &name, const QByteArray &data)
+{
+  deskflow::DisplayList displays;
+  if (!deskflow::decodeDisplays(data, displays))
+    return;
+  for (auto &computer : m_computers) {
+    if (!computer.isNull() && (computer.name() == name || std::as_const(computer).aliases().contains(name))) {
+      computer.setDisplays(displays);
+      return;
+    }
+  }
 }

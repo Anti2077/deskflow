@@ -29,6 +29,7 @@ public:
   ServerConfigDialog(QWidget *parent, ServerConfig &config);
   ~ServerConfigDialog() override;
   bool addClient(const QString &clientName);
+  void setDisplayTopology(const QString &name, const QByteArray &data);
   void message(const QString &message)
   {
     m_message = message;
@@ -90,7 +91,7 @@ private:
   void loadFromConfig();
   void resetFromSettings();
   void refreshControls();
-  void initConnections() const;
+  void initConnections();
   void updateControls() const;
   void restoreFromDefaults();
   void setServerConfig();

@@ -20,6 +20,10 @@ public:
   explicit CoreIpcClient(QObject *parent = nullptr);
 
   void sendStop();
+  void requestDisplayTopologies()
+  {
+    sendMessage("getDisplayTopologies");
+  }
 
 Q_SIGNALS:
   void commandReceived(const QString &command, const QString &args);

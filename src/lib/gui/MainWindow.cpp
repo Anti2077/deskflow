@@ -619,7 +619,10 @@ void MainWindow::updateNetworkInfo()
 void MainWindow::serverConnectionConfigureClient(const QString &clientName)
 {
   m_serverConfigDialogVisible = true;
+  for (auto it = m_coreProcess.displayTopologies().cbegin(); it != m_coreProcess.displayTopologies().cend(); ++it)
+    m_serverConfig.setDisplayTopology(it.key(), it.value());
   ServerConfigDialog dialog(this, m_serverConfig);
+  connect(&m_coreProcess, &CoreProcess::displayTopologyChanged, &dialog, &ServerConfigDialog::setDisplayTopology);
   if (dialog.addClient(clientName) && dialog.exec() == QDialog::Accepted) {
     m_coreProcess.restart();
   }
@@ -1116,7 +1119,10 @@ void MainWindow::updateText()
 
 void MainWindow::showConfigureServer(const QString &message)
 {
+  for (auto it = m_coreProcess.displayTopologies().cbegin(); it != m_coreProcess.displayTopologies().cend(); ++it)
+    m_serverConfig.setDisplayTopology(it.key(), it.value());
   ServerConfigDialog dialog(this, serverConfig());
+  connect(&m_coreProcess, &CoreProcess::displayTopologyChanged, &dialog, &ServerConfigDialog::setDisplayTopology);
   dialog.message(message);
   if ((dialog.exec() == QDialog::Accepted) && m_coreProcess.isStarted()) {
     m_coreProcess.restart();
@@ -1200,12 +1206,11 @@ void MainWindow::setHostName()
     if (existingComputer) {
       body = tr("Computer name already exists");
     } else {
-      body =
-          tr("The name you have chosen is invalid.\n\n"
-             "Valid names:\n"
-             "• Use letters and numbers\n"
-             "• May also use _ or -\n"
-             "• Are between 1 and 255 characters");
+      body = tr("The name you have chosen is invalid.\n\n"
+                "Valid names:\n"
+                "• Use letters and numbers\n"
+                "• May also use _ or -\n"
+                "• Are between 1 and 255 characters");
     }
     QMessageBox::information(this, title, body);
     return;

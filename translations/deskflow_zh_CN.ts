@@ -927,6 +927,26 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <source>Super</source>
         <translation type="unfinished">Super</translation>
     </message>
+    <message>
+        <source>%1
+%2 display(s)
+Double click to edit. Delete to remove.</source>
+        <translation>%1
+%2 块显示器
+双击编辑，Delete 删除。</translation>
+    </message>
+    <message>
+        <source> · Primary</source>
+        <translation> · 主屏幕</translation>
+    </message>
+    <message>
+        <source>Awaiting display information</source>
+        <translation>等待显示器信息</translation>
+    </message>
+    <message>
+        <source> · Desktop</source>
+        <translation> · 整个桌面</translation>
+    </message>
 </context>
 <context>
     <name>SearchWidget</name>
@@ -1101,6 +1121,38 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Enable lock to computer at startup</source>
         <translation type="unfinished">启动时启用锁定到计算机</translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Displays on each computer follow its system layout.</source>
+        <translation>自由拖动电脑，对齐显示器边缘。同一台电脑的多块屏幕保持系统中的排列。</translation>
+    </message>
+    <message>
+        <source>Select a computer and press Delete to remove it, or drag it to the trashcan.</source>
+        <translation>选中电脑后按 Delete 删除，或将它拖到垃圾桶。</translation>
+    </message>
+    <message>
+        <source>Drag to the canvas to add a new computer.</source>
+        <translation>拖到画布上以添加电脑。</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</source>
+        <translation>滚轮缩放 · 拖动空白处平移 · 外侧边缘贴合后可跨屏</translation>
+    </message>
+    <message>
+        <source>Fit layout</source>
+        <translation>适应布局</translation>
+    </message>
+    <message>
+        <source>Show all displays (Home)</source>
+        <translation>显示所有屏幕（Home）</translation>
+    </message>
+    <message>
+        <source>Overlapping computers</source>
+        <translation>电脑布局重叠</translation>
+    </message>
+    <message>
+        <source>Move the computers apart before saving. Touching edges connect computers.</source>
+        <translation>请先移开重叠的电脑再保存。将边缘贴合即可连接电脑。</translation>
     </message>
 </context>
 <context>
@@ -1437,6 +1489,17 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>A computer with this name already exists</source>
         <translation type="unfinished">一台同名的计算机已经存在</translation>
+    </message>
+</context>
+<context>
+    <name>ComputerSetupView</name>
+    <message>
+        <source>Display layout</source>
+        <translation>显示器布局</translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Use arrow keys to move, Delete to remove, and the mouse wheel to zoom.</source>
+        <translation>拖动电脑对齐显示器边缘。方向键移动，Delete 删除，滚轮缩放。</translation>
     </message>
 </context>
 </TS>

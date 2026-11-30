@@ -12,6 +12,7 @@
 #include "base/EventQueue.h"
 #include "base/Log.h"
 #include "common/Constants.h"
+#include "common/DisplayTopology.h"
 #include "common/ExitCodes.h"
 #include "deskflow/ClientApp.h"
 #include "deskflow/ServerApp.h"
@@ -75,6 +76,7 @@ int main(int argc, char **argv)
 
   QApplication::setApplicationName(QStringLiteral("%1 Core").arg(kAppName));
   QApplication app(argc, argv);
+  deskflow::startLocalDisplayMonitor();
 
   Arch arch;
   arch.init();

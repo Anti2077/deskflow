@@ -34,6 +34,8 @@ add_library(${target} STATIC
   VersionChecker.cpp
   VersionChecker.h
   config/ComputerConfig.h
+  config/DisplayLayout.h
+  config/DisplayLayout.cpp
   config/Computer.cpp
   config/Computer.h
   config/ComputerList.cpp

@@ -13,6 +13,8 @@ add_library(common STATIC
   Action.cpp
   Action.h
   Coordinate.h
+  DisplayTopology.h
+  DisplayTopology.cpp
   Enums.h
   ExitCodes.h
   Hotkey.cpp
@@ -35,7 +37,7 @@ add_library(common STATIC
   ${CMAKE_CURRENT_BINARY_DIR}/VersionInfo.h
 )
 
-target_link_libraries(common PUBLIC Qt6::Core)
+target_link_libraries(common PUBLIC Qt6::Core Qt6::Gui)
 
 target_include_directories(common
   PUBLIC

@@ -45,7 +45,12 @@ static const int16_t kProtocolMajorVersion = 1;
  * @note When incrementing the minor version, the Deskflow application version should also increment
  * @since Protocol version 1.0
  */
-static const int16_t kProtocolMinorVersion = 8;
+static const int16_t kProtocolMinorVersion = 9;
+
+// Protocol 1.9: queried after DINF, and periodically for hotplug detection.
+// DMON carries a bounded JSON array of logical desktop rectangles.
+inline constexpr const char *kMsgQDisplays = "QMON";
+inline constexpr const char *kMsgDDisplays = "DMON%s";
 
 /**
  * @brief Default TCP port for Deskflow connections

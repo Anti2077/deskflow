@@ -10,8 +10,12 @@
 #include "base/IEventQueue.h"
 #include "client/Client.h"
 #include "client/ServerProxy.h"
+#include "client/ServerProxy1_8.h"
+#include "client/ServerProxy1_9.h"
+#include "common/DisplayTopology.h"
 #include "deskflow/AppUtil.h"
 #include "deskflow/ProtocolTypes.h"
+#include "deskflow/ProtocolUtil.h"
 #include "io/IStream.h"
 
 #include <QTest>
@@ -79,8 +83,10 @@ public:
     return static_cast<uint32_t>(bytesToRead);
   }
 
-  void write(const void *, uint32_t) override
+  QByteArray output;
+  void write(const void *buffer, uint32_t n) override
   {
+    output.append(static_cast<const char *>(buffer), n);
   }
 
   void flush() override
@@ -235,6 +241,25 @@ private:
   std::vector<Event> m_addedEvents;
 };
 
+class TopologyServerProxy : public ServerProxy1_9
+{
+public:
+  using ServerProxy1_9::ServerProxy1_9;
+  bool request()
+  {
+    return parseHandshakeMessage(reinterpret_cast<const uint8_t *>(kMsgQDisplays)) == ConnectionResult::Okay;
+  }
+};
+class OldTopologyServerProxy : public ServerProxy1_8
+{
+public:
+  using ServerProxy1_8::ServerProxy1_8;
+  bool refusesRequest()
+  {
+    return parseHandshakeMessage(reinterpret_cast<const uint8_t *>(kMsgQDisplays)) == ConnectionResult::Unknown;
+  }
+};
+
 class TestServerProxy : public ServerProxy
 {
 public:
@@ -326,6 +351,27 @@ void ServerProxyTests::parseHandshakeMessage_protocolError_queuesRefusalRequest(
   QVERIFY(request->kind() == Client::DisconnectRequest::Kind::Refuse);
   QVERIFY(request->refusalReason() == deskflow::core::ConnectionRefusal::ProtocolError);
   QCOMPARE(QString::fromUtf8(request->message()), QStringLiteral("server reported a protocol error"));
+}
+
+void ServerProxyTests::newPeerSendsTopologyAndOldPeerDoesNot()
+{
+  deskflow::startLocalDisplayMonitor();
+  RecordingEventQueue events;
+  FakeStream stream;
+  TopologyServerProxy proxy(undereferenceableClient(), &stream, &events);
+  QVERIFY(proxy.request());
+  QVERIFY(stream.output.startsWith("DMON"));
+  FakeStream payload;
+  payload.push(stream.output.mid(4).toStdString());
+  std::string json;
+  QVERIFY(ProtocolUtil::readf(&payload, kMsgDDisplays + 4, &json));
+  deskflow::DisplayList displays;
+  QVERIFY(deskflow::decodeDisplays(QByteArray::fromStdString(json), displays));
+  QCOMPARE(displays, deskflow::localDisplays());
+  FakeStream oldStream;
+  OldTopologyServerProxy oldProxy(undereferenceableClient(), &oldStream, &events);
+  QVERIFY(oldProxy.refusesRequest());
+  QVERIFY(oldStream.output.isEmpty());
 }
 
 QTEST_MAIN(ServerProxyTests)
