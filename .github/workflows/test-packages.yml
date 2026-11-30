@@ -1,0 +1,135 @@
+# SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
+# SPDX-License-Identifier: MIT
+name: Display topology test packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: 2f811844753808ad2e0e36c4731dac948c7ecde5
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: amd64
+          spectre: true
+      - uses: ./.github/actions/install-dependencies
+        id: deps
+        with:
+          qt-version: 6.8.3
+          vcpkg-triplet: x64-windows-release
+      - name: Configure
+        shell: pwsh
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON ${{ steps.deps.outputs.vcpkg-cmake-config }}
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Test and package
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          XDG_CONFIG_HOME: ${{ runner.temp }}/deskflow-config
+          XDG_STATE_HOME: ${{ runner.temp }}/deskflow-state
+        run: |
+          ctest --test-dir build/src/unittests -C Release -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests)$' --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --config Release --target package -j 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create user-mode EXE installer from portable package
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem build/deskflow-*-portable.zip | Select-Object -First 1
+          if (!$zip) { throw 'Portable package missing' }
+          Expand-Archive $zip.FullName portable
+          $exe = Get-ChildItem portable -Recurse -Filter deskflow.exe | Select-Object -First 1
+          if (!$exe) { throw 'deskflow.exe missing' }
+          $root = $exe.Directory.FullName
+          & "$root/deskflow-core.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'Core smoke test failed' }
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $version = ((Select-String -Path build/CMakeCache.txt -Pattern '^CMAKE_PROJECT_VERSION:STATIC=').Line -split '=',2)[1]
+          if (!$version) { throw 'Build version missing' }
+          $iss = @"
+          [Setup]
+          AppId=DeskflowDisplayTopologyTest
+          AppName=Deskflow Display Topology Test
+          AppVersion=$version
+          AppVerName=Deskflow Display Topology Test 2f811844
+          DefaultDirName={localappdata}\Programs\Deskflow-DisplayTest
+          DefaultGroupName=Deskflow Display Test
+          PrivilegesRequired=lowest
+          ArchitecturesAllowed=x64compatible
+          ArchitecturesInstallIn64BitMode=x64compatible
+          OutputDir=build
+          OutputBaseFilename=deskflow-display-test-windows-x64-setup
+          Compression=lzma2
+          SolidCompression=yes
+          CloseApplications=yes
+          [Files]
+          Source: "$root\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "settings\*"
+          Source: "$root\settings\Deskflow.conf"; DestDir: "{app}\settings"; Flags: onlyifdoesntexist uninsneveruninstall
+          [Icons]
+          Name: "{group}\Deskflow Display Test"; Filename: "{app}\deskflow.exe"
+          "@
+          Set-Content -Path test-installer.iss -Value $iss
+          & $iscc test-installer.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build/deskflow-display-test-windows-x64-setup.exe dist/
+          Copy-Item $zip.FullName dist/
+          git rev-parse HEAD | Set-Content dist/COMMIT.txt
+          Get-ChildItem dist -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize | Out-String -Width 250 | Set-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deskflow-windows-x64-test
+          path: dist/*
+          retention-days: 14
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: 2f811844753808ad2e0e36c4731dac948c7ecde5
+      - uses: ./.github/actions/install-dependencies
+        with:
+          qt-version: 6.8.3
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15 -DCMAKE_OSX_SYSROOT=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          XDG_CONFIG_HOME: ${{ runner.temp }}/deskflow-config
+          XDG_STATE_HOME: ${{ runner.temp }}/deskflow-state
+        run: ctest --test-dir build/src/unittests -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests)$' --output-on-failure
+      - name: Package DMG
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/deskflow-stage"
+          cmake --install build --prefix "$stage"
+          xattr -cr "$stage/Deskflow.app"
+          codesign --force --deep --sign - "$stage/Deskflow.app"
+          codesign --verify --deep --strict "$stage/Deskflow.app"
+          "$stage/Deskflow.app/Contents/MacOS/deskflow-core" --version
+          ln -s /Applications "$stage/Applications"
+          mkdir -p dist
+          hdiutil create -volname 'Deskflow Display Test' -srcfolder "$stage" -ov -format UDZO dist/deskflow-display-test-macos-arm64.dmg
+          hdiutil verify dist/deskflow-display-test-macos-arm64.dmg
+          git rev-parse HEAD > dist/COMMIT.txt
+          (cd dist && shasum -a 256 *.dmg > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deskflow-macos-arm64-test
+          path: dist/*
+          retention-days: 14
