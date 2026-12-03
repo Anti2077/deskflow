@@ -24,7 +24,7 @@ class InputDelta
 {
 public:
   int32_t apply(double delta, double scale = 1.0,
-                int32_t limit = std::numeric_limits<int32_t>::max())
+                int32_t limit = (std::numeric_limits<int32_t>::max)())
   {
     if (!std::isfinite(delta) || !std::isfinite(scale) || limit <= 0) {
       reset();

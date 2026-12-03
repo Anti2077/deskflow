@@ -2,7 +2,17 @@
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
+// Reproduce the Windows SDK max macro in every platform build. Standard
+// headers must be loaded first so this checks our header rather than the STL.
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <limits>
+#pragma push_macro("max")
+#undef max
+#define max(a, b) windows_max_macro_must_not_expand(a, b)
 #include "common/InputDelta.h"
+#pragma pop_macro("max")
 #include "deskflow/ISecondaryComputer.h"
 
 #include <QCoreApplication>
@@ -50,8 +60,8 @@ private Q_SLOTS:
     input.reset();
     QCOMPARE(input.apply(1, 0.5), 0);
     input.reset();
-    QCOMPARE(input.apply(1e100), std::numeric_limits<int32_t>::max());
-    QCOMPARE(input.apply(-1e100), -std::numeric_limits<int32_t>::max());
+    QCOMPARE(input.apply(1e100), (std::numeric_limits<int32_t>::max)());
+    QCOMPARE(input.apply(-1e100), -(std::numeric_limits<int32_t>::max)());
     QCOMPARE(input.apply(0), 0);
     QCOMPARE(input.apply(100000, 3, 32767), 32767);
     QCOMPARE(input.apply(-100000, 3, 32767), -32767);
