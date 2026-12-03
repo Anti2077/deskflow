@@ -970,6 +970,34 @@ Double click to edit. Delete to remove.</source>
 <context>
     <name>ServerConfigDialog</name>
     <message>
+        <source>Remote pointer and Mac trackpad</source>
+        <translation>远程指针与 Mac 触控板</translation>
+    </message>
+    <message>
+        <source>Remote pointer speed</source>
+        <translation>远程指针速度</translation>
+    </message>
+    <message>
+        <source>Multiplier for movement on remote computers. Does not change local pointer speed.</source>
+        <translation>远程计算机上的指针移动倍率，不改变本机指针速度。</translation>
+    </message>
+    <message>
+        <source>Mac scroll points per wheel notch</source>
+        <translation>Mac 每格滚轮对应的滚动点数</translation>
+    </message>
+    <message>
+        <source>Only used in precise Mac scrolling mode. Larger values make scrolling slower. 40 is a starting calibration; application behavior varies.</source>
+        <translation>仅用于 Mac 精细滚动模式。数值越大，滚动越慢。40 是初始校准值，实际效果因应用而异。</translation>
+    </message>
+    <message>
+        <source>Use precise Mac scrolling (experimental)</source>
+        <translation>使用 Mac 精细滚动（实验性）</translation>
+    </message>
+    <message>
+        <source>Preserve fine two-finger scroll input without the legacy wheel-speed multiplier. This sends mouse wheel events, not a Windows touchpad device. Turn off to use legacy scrolling.</source>
+        <translation>保留双指滚动的细微增量，跳过旧的滚轮速度倍率。Windows 收到的仍是鼠标滚轮事件。关闭后使用旧版滚动方式。</translation>
+    </message>
+    <message>
         <source>Server Configuration</source>
         <translation>服务器配置</translation>
     </message>

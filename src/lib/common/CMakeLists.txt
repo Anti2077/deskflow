@@ -19,6 +19,7 @@ add_library(common STATIC
   ExitCodes.h
   Hotkey.cpp
   Hotkey.h
+  InputDelta.h
   I18N.h
   I18N.cpp
   KeyModifierID.h

@@ -40,6 +40,7 @@
 #include <libproc.h>
 #include <mach-o/dyld.h>
 #include <math.h>
+#include <cmath>
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -115,6 +116,11 @@ OSXComputer::OSXComputer(IEventQueue *events, bool isPrimary, bool enableLangSyn
       m_events(events),
       m_impl(nullptr)
 {
+  m_usePreciseScroll = Settings::value(Settings::Server::MacPreciseScroll).toBool();
+  m_scrollPointsPerNotch = Settings::value(Settings::Server::MacScrollPointsPerNotch).toDouble();
+  if (!std::isfinite(m_scrollPointsPerNotch) || m_scrollPointsPerNotch < 1.0 || m_scrollPointsPerNotch > 240.0)
+    m_scrollPointsPerNotch = 40.0;
+
   m_displayID = CGMainDisplayID();
   if (!updateComputerShape(m_displayID, 0)) {
     throw DisplayInvalidException("failed to initialize computer shape");
@@ -789,6 +795,7 @@ void OSXComputer::disable()
 
 void OSXComputer::enter()
 {
+  m_scrollGeneration.fetch_add(1, std::memory_order_relaxed);
   m_isOnComputer = true;
   showCursor();
 
@@ -818,6 +825,7 @@ bool OSXComputer::canLeave()
 
 void OSXComputer::leave()
 {
+  m_scrollGeneration.fetch_add(1, std::memory_order_relaxed);
   hideCursor();
 
   if (m_isPrimary) {
@@ -1697,12 +1705,36 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
     // the move below instead of returning (leaking) it to local apps.
     computer->onMouseMove(event);
     break;
-  case kCGEventScrollWheel:
-    computer->onMouseWheel(
-        computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis2)),
-        computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis1))
-    );
+  case kCGEventScrollWheel: {
+    @autoreleasepool {
+      NSEvent *scroll = [NSEvent eventWithCGEvent:event];
+      const bool precise = scroll != nil && scroll.hasPreciseScrollingDeltas &&
+                           computer->m_usePreciseScroll;
+      const auto generation = computer->m_scrollGeneration.load(std::memory_order_relaxed);
+      if (generation != computer->m_seenScrollGeneration || precise != computer->m_lastScrollWasPrecise ||
+          (scroll.phase & (NSEventPhaseBegan | NSEventPhaseCancelled)) != 0) {
+        computer->m_preciseScrollX.reset();
+        computer->m_preciseScrollY.reset();
+      }
+      computer->m_seenScrollGeneration = generation;
+      computer->m_lastScrollWasPrecise = precise;
+      if (precise) {
+        // DMWM uses signed 16-bit wheel units. 120 units is one wheel notch;
+        // points per notch is user calibration, not a native pixel mapping.
+        const double unitsPerPoint = 120.0 / computer->m_scrollPointsPerNotch;
+        computer->onMouseWheel(
+            computer->m_preciseScrollX.apply(scroll.scrollingDeltaX, unitsPerPoint, INT16_MAX),
+            computer->m_preciseScrollY.apply(scroll.scrollingDeltaY, unitsPerPoint, INT16_MAX)
+        );
+      } else {
+        computer->onMouseWheel(
+            computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis2)),
+            computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis1))
+        );
+      }
+    }
     break;
+  }
   case kCGEventKeyDown:
   case kCGEventKeyUp:
   case kCGEventFlagsChanged:

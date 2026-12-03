@@ -110,6 +110,9 @@ private:
   int m_switchDelay;
   int m_switchDoubleTap;
   uint m_clipboardSize;
+  double m_pointerScale = 1;
+  double m_macScrollPointsPerNotch = 40;
+  bool m_macPreciseScroll = false;
   bool m_relativeMouseMoves;
   bool m_enableSwitchDelay;
   bool m_enableSwitchDoubleTap;

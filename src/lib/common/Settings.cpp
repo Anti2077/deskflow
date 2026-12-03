@@ -369,6 +369,13 @@ QVariant Settings::defaultValue(const QString &key)
   if (key == Client::YScrollScale || key == Client::XScrollScale)
     return 1.0;
 
+  if (key == Server::PointerScale)
+    return 1.0;
+
+  // Initial calibration, not a platform-defined conversion constant.
+  if (key == Server::MacScrollPointsPerNotch)
+    return 40.0;
+
   if (key == Server::Protocol)
     return networkProtocolToOption(NetworkProtocol::Barrier);
 

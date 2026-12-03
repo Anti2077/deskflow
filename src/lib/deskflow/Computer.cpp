@@ -142,6 +142,7 @@ void Computer::enter(KeyModifierMask toggleMask)
   // now on computer
   m_entered = true;
 
+  m_computer->resetScrollModifiers();
   m_computer->enter();
   if (m_isPrimary) {
     enterPrimary();
@@ -175,6 +176,7 @@ bool Computer::leave()
     leaveSecondary();
   }
 
+  m_computer->resetScrollModifiers();
   m_computer->leave();
   if (Settings::value(Settings::Core::EnableExitCommand).toBool()) {
     const auto commandLine = Settings::value(Settings::Core::ComputerExitCommand).toString();
