@@ -486,6 +486,11 @@ Do you want to connect to the server?
 </context>
 <context>
     <name>MainWindow</name>
+<message>
+        <source>Check for &amp;Updates on this branch</source>
+        <translation>检查本分支更新(&amp;U)</translation>
+    </message>
+
     <message>
         <source>This computer&apos;s name:</source>
         <translation>此计算机名称：</translation>
@@ -1528,6 +1533,85 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Drag computers to align their display edges. Use arrow keys to move, Delete to remove, and the mouse wheel to zoom.</source>
         <translation>拖动电脑对齐显示器边缘。方向键移动，Delete 删除，滚轮缩放。</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>The installer has started. %1 will close now.</source>
+        <translation>安装程序已启动，%1 即将退出。</translation>
+    </message>
+    <message>
+        <source>Starting the installer...</source>
+        <translation>正在启动安装程序…</translation>
+    </message>
+    <message>
+        <source>New version: %1 (%2)</source>
+        <translation>新版本：%1（%2）</translation>
+    </message>
+    <message>
+        <source>Downloading the update... %1 of %2</source>
+        <translation>正在下载更新… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Downloading the update...</source>
+        <translation>正在下载更新…</translation>
+    </message>
+    <message>
+        <source>Updates are not available in this build.</source>
+        <translation>此版本不支持应用内更新。</translation>
+    </message>
+    <message>
+        <source>This branch has no newer version.</source>
+        <translation>当前已是本分支的最新版本。</translation>
+    </message>
+    <message>
+        <source>Press "Check for updates" to look for a newer version of this branch.</source>
+        <translation>点击“检查更新”，查找本分支的新版本。</translation>
+    </message>
+    <message>
+        <source>Checking this branch for updates...</source>
+        <translation>正在检查本分支更新…</translation>
+    </message>
+    <message>
+        <source>A newer version of this branch is available.</source>
+        <translation>发现本分支的新版本。</translation>
+    </message>
+    <message>
+        <source>The update has been downloaded and verified. Press "Install and restart" to install it.</source>
+        <translation>更新已下载并通过校验。点击“安装并重启”进行更新。</translation>
+    </message>
+    <message>
+        <source>The update could not be completed.</source>
+        <translation>无法完成更新。</translation>
+    </message>
+    <message>
+        <source>Software update</source>
+        <translation>软件更新</translation>
+    </message>
+    <message>
+        <source>Installed version: %1</source>
+        <translation>当前版本：%1</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Download update</source>
+        <translation>下载更新</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Install and restart</source>
+        <translation>安装并重启</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
     </message>
 </context>
 </TS>

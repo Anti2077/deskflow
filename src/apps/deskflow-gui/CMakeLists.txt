@@ -106,3 +106,8 @@ elseif(APPLE)
 else()
   generate_app_man(${target} "${CMAKE_PROJECT_DESCRIPTION} \\(GUI\\)")
 endif()
+
+if(APPLE AND BUILD_OSX_BUNDLE)
+  install(PROGRAMS ${PROJECT_SOURCE_DIR}/tools/fork-updater/deskflow-updater
+    DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()

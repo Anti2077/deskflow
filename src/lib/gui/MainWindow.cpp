@@ -19,6 +19,7 @@
 #include "dialogs/HelpDialog.h"
 #include "dialogs/ServerConfigDialog.h"
 #include "dialogs/SettingsDialog.h"
+#include "dialogs/UpdateDialog.h"
 
 #include "common/PlatformInfo.h"
 #include "common/Settings.h"
@@ -30,6 +31,7 @@
 #include "gui/ipc/DaemonIpcClient.h"
 #include "gui/widgets/LogDock.h"
 #include "net/FingerprintDatabase.h"
+#include "update/UpdateManager.h"
 #include "widgets/StatusBar.h"
 
 #include <QCheckBox>
@@ -81,6 +83,7 @@ MainWindow::MainWindow()
       m_actionRestartCore{new QAction(this)},
       m_actionStopCore{new QAction(this)},
       m_actionShowHelp{new QAction(this)},
+      m_actionCheckUpdate{new QAction(this)},
       m_networkMonitor{new NetworkMonitor(this)}
 {
   ui->setupUi(this);
@@ -124,6 +127,9 @@ MainWindow::MainWindow()
   m_actionShowHelp->setIcon(QIcon::fromTheme(QStringLiteral("question")));
   m_actionShowHelp->setMenuRole(QAction::NoRole);
   m_actionShowHelp->setShortcut(QKeySequence::HelpContents);
+
+  m_actionCheckUpdate->setIcon(QIcon::fromTheme(QStringLiteral("system-software-update")));
+  m_actionCheckUpdate->setMenuRole(QAction::NoRole);
 
   // Setup the Instance Checking
   // In case of a previous crash remove first
@@ -269,6 +275,8 @@ void MainWindow::connectSlots()
   connect(m_actionRestartCore, &QAction::triggered, this, &MainWindow::resetCore);
   connect(m_actionStopCore, &QAction::triggered, this, &MainWindow::stopCore);
   connect(m_actionShowHelp, &QAction::triggered, this, &MainWindow::showHelpViewer);
+  // 手动检查不依赖启动自动检查偏好。
+  connect(m_actionCheckUpdate, &QAction::triggered, this, [this] { showUpdateDialog(true); });
 
   // Mac os tray will only show a menu
   if (!deskflow::platform::isMac())
@@ -299,8 +307,17 @@ void MainWindow::connectSlots()
   connect(m_logDock->toggleViewAction(), &QAction::toggled, this, &MainWindow::toggleLogVisible);
 
   connect(m_statusBar, &StatusBar::requestShowMyFingerprints, this, &MainWindow::showMyFingerprint);
-  connect(m_statusBar, &StatusBar::requestUpdateVersion, this, &MainWindow::openGetNewVersionUrl);
+  // 状态栏的"发现更新"按钮只打开本分支更新窗口，不再跳转上游下载页。
+  connect(m_statusBar, &StatusBar::requestUpdateVersion, this, [this] { showUpdateDialog(false); });
   connect(&m_versionChecker, &VersionChecker::updateFound, m_statusBar, &StatusBar::updateFound);
+
+  // 只有安装助手真正启动后才保存设置、停止核心并退出；启动失败时程序继续运行。
+  if (auto *updater = m_versionChecker.updater()) {
+    connect(
+        updater, &deskflow::gui::update::UpdateManager::installationStarted, this,
+        &MainWindow::handleUpdateInstallationStarted
+    );
+  }
 
   connect(m_guiDupeChecker, &QLocalServer::newConnection, this, &MainWindow::showAndActivate);
 
@@ -471,9 +488,42 @@ void MainWindow::openAboutDialog()
   about.exec();
 }
 
-void MainWindow::openGetNewVersionUrl() const
+void MainWindow::showUpdateDialog(bool checkNow)
 {
-  QDesktopServices::openUrl(QUrl(kUrlDownload));
+  if (!m_updateDialog) {
+    auto *updater = m_versionChecker.updater();
+    if (!updater) {
+      qWarning() << "no update manager available";
+      return;
+    }
+    m_updateDialog = new UpdateDialog(updater, this);
+  }
+
+  // 重复点击复用同一个窗口。
+  if (m_updateDialog->isVisible()) {
+    m_updateDialog->raise();
+    m_updateDialog->activateWindow();
+  } else {
+    m_updateDialog->show();
+  }
+
+  if (checkNow) {
+    m_updateDialog->checkForUpdates();
+  }
+}
+
+void MainWindow::handleUpdateInstallationStarted()
+{
+  qInfo().noquote() << "update installation started, saving settings and quitting";
+  // Snapshot before stopCore(), otherwise closeEvent would save AutoStartCore=false
+  // and the upgraded app would come back disconnected.
+  Settings::setValue(Settings::Gui::WindowGeometry, geometry());
+  Settings::setValue(Settings::Gui::AutoStartCore, m_coreProcess.isStarted());
+  saveSettings();
+  m_saveOnExit = false;
+  stopCore();
+  // 程序触发的关闭不会走隐藏到托盘的分支；安装助手等待本进程退出后替换应用。
+  close();
 }
 
 void MainWindow::openSettings()
@@ -682,6 +732,7 @@ void MainWindow::createMenuBar()
 
   m_menuHelp->addAction(m_actionAbout);
   m_menuHelp->addAction(m_actionShowHelp);
+  m_menuHelp->addAction(m_actionCheckUpdate);
 
   auto menuBar = new QMenuBar(this);
   menuBar->addMenu(m_menuFile);
@@ -1102,6 +1153,7 @@ void MainWindow::updateText()
   m_actionAbout->setText(tr("About %1...").arg(kAppName));
 
   m_actionShowHelp->setText(tr("View &Help"));
+  m_actionCheckUpdate->setText(tr("Check for &Updates on this branch"));
 
   //: start / restart core shortcut
   m_actionStartCore->setShortcut(QKeySequence(tr("Ctrl+S")));
@@ -1206,11 +1258,12 @@ void MainWindow::setHostName()
     if (existingComputer) {
       body = tr("Computer name already exists");
     } else {
-      body = tr("The name you have chosen is invalid.\n\n"
-                "Valid names:\n"
-                "• Use letters and numbers\n"
-                "• May also use _ or -\n"
-                "• Are between 1 and 255 characters");
+      body =
+          tr("The name you have chosen is invalid.\n\n"
+             "Valid names:\n"
+             "• Use letters and numbers\n"
+             "• May also use _ or -\n"
+             "• Are between 1 and 255 characters");
     }
     QMessageBox::information(this, title, body);
     return;

@@ -13,6 +13,7 @@ path = [
  , ".editorconfig"
  , ".gitattributes"
  , ".gitignore"
+ , "tools/fork-updater/preview-version.txt"
  , "cspell.json"
  , "sonar-project.properties"
  , "cmake/vcpkg.json.in"

@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
+# SPDX-License-Identifier: MIT
+name: Anti2077 preview packages
+on:
+  push:
+    branches: ['build/fork-updater-*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish both verified packages and advance the in-app preview feed'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: fork-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.repository == 'Anti2077/deskflow'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: amd64
+          spectre: true
+      - uses: ./.github/actions/install-dependencies
+        id: deps
+        with:
+          qt-version: 6.8.3
+          vcpkg-triplet: x64-windows-release
+      - name: Configure and build
+        shell: pwsh
+        run: |
+          $version = (Get-Content tools/fork-updater/preview-version.txt -Raw).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Invalid fork version' }
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON "-DFORK_RELEASE_VERSION=$version" -DPACKAGE_VERSION_LABEL=anti-preview ${{ steps.deps.outputs.vcpkg-cmake-config }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --config Release -j 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S tools/fork-updater/tests -B build-updater-tests -G Ninja -DCMAKE_BUILD_TYPE=Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-updater-tests -j 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Tests and portable package
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          XDG_CONFIG_HOME: ${{ runner.temp }}/deskflow-config
+          XDG_STATE_HOME: ${{ runner.temp }}/deskflow-state
+        run: |
+          ctest --test-dir build/src/unittests -C Release -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|SettingsTests)$' --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-updater-tests --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cpack --config build/CPackConfig.cmake -G ZIP -B build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create user-mode installer
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem build/deskflow-*-portable.zip | Select-Object -First 1
+          if (!$zip) { throw 'Portable package missing' }
+          Expand-Archive $zip.FullName portable
+          $exe = Get-ChildItem portable -Recurse -Filter deskflow.exe | Select-Object -First 1
+          if (!$exe) { throw 'GUI executable missing' }
+          $root = $exe.Directory.FullName
+          & "$root/deskflow-core.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'Core smoke test failed' }
+          $version = (Get-Content tools/fork-updater/preview-version.txt -Raw).Trim()
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          & $iscc "/DVersion=$version" "/DSourceRoot=$root" tools/fork-updater/windows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git rev-parse HEAD | Set-Content dist/COMMIT-windows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-preview-windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+  macos:
+    if: github.repository == 'Anti2077/deskflow'
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/install-dependencies
+        with:
+          qt-version: 6.8.3
+      - run: brew install openssl@3 --quiet
+      - name: Configure, build and test
+        env:
+          QT_QPA_PLATFORM: offscreen
+          XDG_CONFIG_HOME: ${{ runner.temp }}/deskflow-config
+          XDG_STATE_HOME: ${{ runner.temp }}/deskflow-state
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < tools/fork-updater/preview-version.txt)
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON "-DFORK_RELEASE_VERSION=$version" -DPACKAGE_VERSION_LABEL=anti-preview -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15 -DCMAKE_OSX_SYSROOT="$(xcrun --sdk macosx --show-sdk-path)" -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+          cmake --build build -j 4
+          ctest --test-dir build/src/unittests -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|SettingsTests)$' --output-on-failure
+          cmake -S tools/fork-updater/tests -B build-updater-tests -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-updater-tests -j 4
+          ctest --test-dir build-updater-tests --output-on-failure
+          /bin/sh -n tools/fork-updater/deskflow-updater
+          python3 tools/fork-updater/tests/mac_helper_test.py
+      - name: Package DMG
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < tools/fork-updater/preview-version.txt)
+          stage="$RUNNER_TEMP/deskflow-stage"
+          cmake --install build --prefix "$stage"
+          test -x "$stage/Deskflow.app/Contents/MacOS/deskflow-updater"
+          xattr -cr "$stage/Deskflow.app"
+          codesign --force --deep --sign - "$stage/Deskflow.app"
+          codesign --verify --deep --strict "$stage/Deskflow.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$stage/Deskflow.app/Contents/Info.plist")" = "$version"
+          "$stage/Deskflow.app/Contents/MacOS/deskflow-core" --version
+          cp tools/fork-updater/release-notes.md "$stage/README.md"
+          ln -s /Applications "$stage/Applications"
+          mkdir -p dist
+          hdiutil create -volname 'Deskflow Anti2077 Preview' -srcfolder "$stage" -ov -format UDZO "dist/Deskflow-Anti2077-$version-macos-arm64.dmg"
+          hdiutil verify "dist/Deskflow-Anti2077-$version-macos-arm64.dmg"
+          git rev-parse HEAD > dist/COMMIT-macos.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-preview-macos-arm64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+  manifest:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fork-preview-*
+          merge-multiple: true
+          path: dist
+      - name: Generate real-package manifest
+        run: |
+          set -euo pipefail
+          python3 tools/fork-updater/tests/test_manifest.py
+          python3 tools/fork-updater/make_manifest.py --version "$(cat tools/fork-updater/preview-version.txt)" --directory dist --notes tools/fork-updater/release-notes.md --output dist/update.json
+          (cd dist && sha256sum *.dmg *.exe > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-preview-complete
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: manifest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: fork-preview-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fork-preview-complete
+          path: dist
+      - name: Publish immutable version then advance feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat tools/fork-updater/preview-version.txt)
+          mkdir -p previous-feed
+          if gh release view fork-preview >/dev/null 2>&1; then
+            gh release download fork-preview --pattern update.json --dir previous-feed
+            python3 -c 'import json,sys; old=json.load(open("previous-feed/update.json"))["version"]; assert tuple(map(int,sys.argv[1].split("."))) > tuple(map(int,old.split("."))), "Preview feed must only advance"' "$version"
+          fi
+          # An existing version must never be overwritten with different bytes.
+          if gh release view "anti-v$version" >/dev/null 2>&1; then
+            echo 'Version already published; use a new version number.' >&2
+            exit 1
+          fi
+          gh release create "anti-v$version" --target "$GITHUB_SHA" --prerelease --title "Deskflow Anti2077 $version" --notes-file tools/fork-updater/release-notes.md dist/*.dmg dist/*.exe dist/SHA256SUMS.txt
+          if ! gh release view fork-preview >/dev/null 2>&1; then
+            gh release create fork-preview --target "$GITHUB_SHA" --prerelease --title 'Anti2077 preview update feed' --notes 'Stable address for the in-app preview feed.'
+          fi
+          gh release upload fork-preview dist/update.json --clobber

@@ -81,6 +81,19 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
   endif()
 endif()
 
+# Fork releases use an explicit, monotonic four-part version on every runner.
+set(FORK_RELEASE_VERSION "" CACHE STRING "Four-part Anti2077 preview release version")
+if(FORK_RELEASE_VERSION)
+  if(NOT FORK_RELEASE_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$")
+    message(FATAL_ERROR "FORK_RELEASE_VERSION must contain four numeric parts")
+  endif()
+  string(REPLACE "." ";" _fork_parts "${FORK_RELEASE_VERSION}")
+  list(GET _fork_parts 0 DESKFLOW_VERSION_MAJOR)
+  list(GET _fork_parts 1 DESKFLOW_VERSION_MINOR)
+  list(GET _fork_parts 2 DESKFLOW_VERSION_PATCH)
+  list(GET _fork_parts 3 DESKFLOW_VERSION_TWEAK)
+endif()
+
 #generate vcpkg file if needed
 if(WIN32)
     if(VCPKG_QT)

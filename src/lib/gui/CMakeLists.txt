@@ -126,3 +126,11 @@ target_link_libraries(${target}
     net
     Qt6::Widgets
 )
+
+target_sources(gui PRIVATE
+  dialogs/UpdateDialog.cpp dialogs/UpdateDialog.h
+  update/UpdateManifest.cpp update/UpdateManifest.h
+  update/UpdateManager.cpp update/UpdateManager.h
+)
+
+target_link_libraries(gui PUBLIC Qt6::Network)
