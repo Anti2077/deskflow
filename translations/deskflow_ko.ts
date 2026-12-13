@@ -51,6 +51,10 @@ p, li { white-space: pre-wrap; }
         <source>&amp;Close</source>
         <translation>닫기(&amp;C)</translation>
     </message>
+    <message>
+        <source>Keyboard and mouse sharing utility</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ActionDialog</name>
@@ -134,20 +138,24 @@ p, li { white-space: pre-wrap; }
         <source>Switch to %1</source>
         <translation>%1(으)로 전환</translation>
     </message>
+    <message>
+        <source>Choose when the action runs and what it does.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ClientConfigDialog</name>
     <message>
         <source>Client Configuration</source>
-        <translation type="unfinished">클라이언트 구성</translation>
+        <translation type="obsolete">클라이언트 구성</translation>
     </message>
     <message>
         <source>Use server&apos;s keyboard language on this computer</source>
-        <translation type="unfinished">이 컴퓨터에서 서버의 키보드 언어 사용</translation>
+        <translation type="obsolete">이 컴퓨터에서 서버의 키보드 언어 사용</translation>
     </message>
     <message>
         <source>Scroll Modifiers</source>
-        <translation>스크롤 제어자</translation>
+        <translation type="vanished">스크롤 제어자</translation>
     </message>
     <message>
         <source>Invert</source>
@@ -155,11 +163,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Horizontal Scroll</source>
-        <translation type="unfinished">가로 스크롤</translation>
+        <translation type="obsolete">가로 스크롤</translation>
     </message>
     <message>
         <source>Vertical Scroll</source>
-        <translation type="unfinished">세로 스크롤</translation>
+        <translation type="obsolete">세로 스크롤</translation>
     </message>
     <message>
         <source>Scale</source>
@@ -171,11 +179,75 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Use dynamic reconnection time based on connection attempts</source>
-        <translation type="unfinished">연결 시도 횟수에 따라 동적 재연결 시간을 사용합니다</translation>
+        <translation type="obsolete">연결 시도 횟수에 따라 동적 재연결 시간을 사용합니다</translation>
     </message>
     <message>
         <source>Clear Server History</source>
-        <translation type="unfinished">서버 기록 지우기</translation>
+        <translation type="obsolete">서버 기록 지우기</translation>
+    </message>
+    <message>
+        <source>Client configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How this computer connects to the server and how scrolling behaves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dynamic reconnection delay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slow down reconnect attempts when the server cannot be reached.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the server&apos;s keyboard language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match this computer&apos;s keyboard layout to the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrolling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Horizontal scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invert the direction or scale the speed of horizontal scrolling.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vertical scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invert the direction or scale the speed of vertical scrolling.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server history</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Forget the servers this computer has connected to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -337,6 +409,17 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>ComputerSetupView</name>
+    <message>
+        <source>Display layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Use arrow keys to move, Delete to remove, and the mouse wheel to zoom.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FingerprintDialog</name>
     <message>
         <source>Local Fingerprints</source>
@@ -488,39 +571,39 @@ Do you want to connect to the server?
     <name>MainWindow</name>
     <message>
         <source>This computer&apos;s name:</source>
-        <translation>이 컴퓨터 이름:</translation>
+        <translation type="vanished">이 컴퓨터 이름:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name can&apos;t have have spaces or special characters&lt;/p&gt;&lt;p&gt;Use Enter to save the name change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;이름에는 공백이나 특수문자를 사용할 수 없습니다&lt;/p&gt;&lt;p&gt;Enter 키로 이름 변경을 저장합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;이름에는 공백이나 특수문자를 사용할 수 없습니다&lt;/p&gt;&lt;p&gt;Enter 키로 이름 변경을 저장합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Edit Computer Name</source>
-        <translation>컴퓨터 이름 편집</translation>
+        <translation type="vanished">컴퓨터 이름 편집</translation>
     </message>
     <message>
         <source>Use this computer&apos;s keyboard and mouse
 (make this computer the server)</source>
-        <translation>이 컴퓨터의 키보드와 마우스를 사용
+        <translation type="vanished">이 컴퓨터의 키보드와 마우스를 사용
 (이 컴퓨터를 서버로 설정)</translation>
     </message>
     <message>
         <source>Use another computer’s mouse and keyboard
 (make this computer the client)</source>
-        <translation>다른 컴퓨터의 키보드와 마우스를 사용
+        <translation type="vanished">다른 컴퓨터의 키보드와 마우스를 사용
 (이 컴퓨터를 클라이언트로 설정)</translation>
     </message>
     <message>
         <source>&amp;Configure Server</source>
-        <translation>서버 설정(&amp;C)</translation>
+        <translation type="vanished">서버 설정(&amp;C)</translation>
     </message>
     <message>
         <source>Export server configuration</source>
-        <translation>서버 설정 내보내기</translation>
+        <translation type="vanished">서버 설정 내보내기</translation>
     </message>
     <message>
         <source>You must select a mode</source>
-        <translation>모드를 선택해야 합니다</translation>
+        <translation type="vanished">모드를 선택해야 합니다</translation>
     </message>
     <message>
         <source>&amp;Start</source>
@@ -528,7 +611,7 @@ Do you want to connect to the server?
     </message>
     <message>
         <source>Restart</source>
-        <translation>재시작</translation>
+        <translation type="vanished">재시작</translation>
     </message>
     <message>
         <source>Your current TLS key is smaller than the minimum allowed size, A new key 2048-bit key will be generated.</source>
@@ -705,15 +788,15 @@ Valid names:
     </message>
     <message>
         <source>&amp;Configure Client</source>
-        <translation type="unfinished">클라이언트 구성 (&amp;C)</translation>
+        <translation type="obsolete">클라이언트 구성 (&amp;C)</translation>
     </message>
     <message>
         <source>Connect to:</source>
-        <translation type="unfinished">연결 대상:</translation>
+        <translation type="obsolete">연결 대상:</translation>
     </message>
     <message>
         <source>&lt;html&gt;Hostname or IP address of the server computer.&lt;br/&gt;May contain a comma seperated list.&lt;/html&gt;</source>
-        <translation>&lt;html&gt;서버 컴퓨터의 호스트 이름 또는 IP 주소입니다.&lt;br/&gt;목록 요소는 쉼표로 구분됩니다.&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;서버 컴퓨터의 호스트 이름 또는 IP 주소입니다.&lt;br/&gt;목록 요소는 쉼표로 구분됩니다.&lt;/html&gt;</translation>
     </message>
     <message>
         <source>read</source>
@@ -745,6 +828,118 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>&lt;p&gt;Keyboard layout support requires matching layouts on all computers. The following layouts from the other computer are not installed on this computer:&lt;/p&gt;&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please install them to enable support for these layouts.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rename this computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use letters, numbers, _ or -. Press Enter to save.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quick actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About Deskflow</source>
+        <translation type="unfinished">Deskflow 정보</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Share one keyboard and mouse between your computers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How do you want to use this computer?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Client</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick a mode to continue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which computers may use this keyboard and mouse, and how they are arranged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Configure…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save the current server configuration to a file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The computer that shares its keyboard and mouse with this one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Client configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrolling, clipboard and reconnection behaviour of this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No mode selected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sharing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not sharing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for &amp;Updates on this branch</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -925,6 +1120,24 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <source>Super</source>
         <translation type="unfinished">Super</translation>
     </message>
+    <message>
+        <source>%1
+%2 display(s)
+Double click to edit. Delete to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> · Primary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Awaiting display information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> · Desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SearchWidget</name>
@@ -949,7 +1162,7 @@ Additionally, check you are able to %1 the server config file: %2</source>
     <name>ServerConfigDialog</name>
     <message>
         <source>Server Configuration</source>
-        <translation>서버 설정</translation>
+        <translation type="vanished">서버 설정</translation>
     </message>
     <message>
         <source>Computers</source>
@@ -957,15 +1170,15 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>Drag a computer from the grid to the trashcan to remove it.</source>
-        <translation>컴퓨터를 삭제하려면 휴지통으로 드래그하세요.</translation>
+        <translation type="vanished">컴퓨터를 삭제하려면 휴지통으로 드래그하세요.</translation>
     </message>
     <message>
         <source>Configure the layout of your computer displays by dragging to where you want.</source>
-        <translation>원하는 위치로 드래그하여 컴퓨터 화면 배치를 설정하세요.</translation>
+        <translation type="vanished">원하는 위치로 드래그하여 컴퓨터 화면 배치를 설정하세요.</translation>
     </message>
     <message>
         <source>Drag to the grid to add a new computer.</source>
-        <translation>새 컴퓨터를 추가하려면 격자로 드래그하세요.</translation>
+        <translation type="vanished">새 컴퓨터를 추가하려면 격자로 드래그하세요.</translation>
     </message>
     <message>
         <source>Hotkeys</source>
@@ -973,35 +1186,35 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>&amp;Hotkeys</source>
-        <translation>단축키(&amp;H)</translation>
+        <translation type="vanished">단축키(&amp;H)</translation>
     </message>
     <message>
         <source>&amp;New</source>
-        <translation>새로 만들기(&amp;N)</translation>
+        <translation type="vanished">새로 만들기(&amp;N)</translation>
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation>편집(&amp;E)</translation>
+        <translation type="vanished">편집(&amp;E)</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>삭제(&amp;R)</translation>
+        <translation type="vanished">삭제(&amp;R)</translation>
     </message>
     <message>
         <source>A&amp;ctions</source>
-        <translation>동작(&amp;A)</translation>
+        <translation type="vanished">동작(&amp;A)</translation>
     </message>
     <message>
         <source>Ne&amp;w</source>
-        <translation>새로 만들기(&amp;W)</translation>
+        <translation type="vanished">새로 만들기(&amp;W)</translation>
     </message>
     <message>
         <source>E&amp;dit</source>
-        <translation>편집(&amp;D)</translation>
+        <translation type="vanished">편집(&amp;D)</translation>
     </message>
     <message>
         <source>Re&amp;move</source>
-        <translation>삭제(&amp;M)</translation>
+        <translation type="vanished">삭제(&amp;M)</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -1009,7 +1222,7 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>&amp;Misc</source>
-        <translation>기타(&amp;M)</translation>
+        <translation type="vanished">기타(&amp;M)</translation>
     </message>
     <message>
         <source>Disable lock to computer (scroll lock key)</source>
@@ -1017,11 +1230,11 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>Use &amp;relative mouse movements</source>
-        <translation>상대 좌표 마우스 이동 사용(&amp;R)</translation>
+        <translation type="vanished">상대 좌표 마우스 이동 사용(&amp;R)</translation>
     </message>
     <message>
         <source>Don&apos;t take &amp;foreground window (Windows only)</source>
-        <translation>전면 창 포커스 유지(&amp;F) (Windows 전용)</translation>
+        <translation type="vanished">전면 창 포커스 유지(&amp;F) (Windows 전용)</translation>
     </message>
     <message>
         <source>Enable clipboard sharing</source>
@@ -1033,27 +1246,27 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>MB</source>
-        <translation>MB</translation>
+        <translation type="vanished">MB</translation>
     </message>
     <message>
         <source>&amp;Network</source>
-        <translation>네트워크(&amp;N)</translation>
+        <translation type="vanished">네트워크(&amp;N)</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the network heartbeat to ping clients every &lt;span style=&quot; font-style:italic;&quot;&gt;n&lt;/span&gt; seconds. This may help to diagnose network problems by retrying the connection if the client becomes unresponsive.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;지정한 초마다 클라이언트에 핑을 보내 네트워크 하트비트를 활성화합니다. 클라이언트가 응답하지 않을 때 연결을 재시도하여 네트워크 문제 진단에 도움이 될 수 있습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;지정한 초마다 클라이언트에 핑을 보내 네트워크 하트비트를 활성화합니다. 클라이언트가 응답하지 않을 때 연결을 재시도하여 네트워크 문제 진단에 도움이 될 수 있습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&amp;Check clients every</source>
-        <translation>클라이언트 확인 주기(&amp;C)</translation>
+        <translation type="vanished">클라이언트 확인 주기(&amp;C)</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation>ms</translation>
+        <translation type="vanished">ms</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables compatibility with programs that use either the Synergy or Barrier protocols:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3 uses the Synergy protocol.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap and Synergy 1 uses the Barrier protocol.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A Deskflow client will automatically use either the Synergy or Barrier protocol depending on the server protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synergy 또는 Barrier 프로토콜을 사용하는 프로그램과의 호환성을 활성화합니다:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3는 Synergy 프로토콜을 사용합니다.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap, Synergy 1은 Barrier 프로토콜을 사용합니다.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Deskflow 클라이언트는 서버 프로토콜에 따라 Synergy 또는 Barrier 프로토콜을 자동으로 사용합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synergy 또는 Barrier 프로토콜을 사용하는 프로그램과의 호환성을 활성화합니다:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3는 Synergy 프로토콜을 사용합니다.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap, Synergy 1은 Barrier 프로토콜을 사용합니다.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Deskflow 클라이언트는 서버 프로토콜에 따라 Synergy 또는 Barrier 프로토콜을 자동으로 사용합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Network protocol</source>
@@ -1061,21 +1274,21 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>&amp;Switching</source>
-        <translation>전환(&amp;S)</translation>
+        <translation type="vanished">전환(&amp;S)</translation>
     </message>
     <message>
         <source>Switch &amp;after waiting</source>
-        <translation>대기 후 전환(&amp;A)</translation>
+        <translation type="vanished">대기 후 전환(&amp;A)</translation>
     </message>
     <message>
         <source>Switch on double &amp;tap within</source>
-        <translation>지정 시간 내 더블 탭으로 전환(&amp;T)</translation>
+        <translation type="vanished">지정 시간 내 더블 탭으로 전환(&amp;T)</translation>
     </message>
     <message>
         <source>Use a server config file to create complex computer layouts that are not possible with the simple grid-based computer layout editor.
 
 Enabling this setting will disable the server config GUI.</source>
-        <translation>격자 기반 레이아웃 편집기로는 만들 수 없는 복잡한 컴퓨터 배치를 구성하려면 서버 설정 파일을 사용하세요.
+        <translation type="vanished">격자 기반 레이아웃 편집기로는 만들 수 없는 복잡한 컴퓨터 배치를 구성하려면 서버 설정 파일을 사용하세요.
 
 이 설정을 활성화하면 서버 설정 GUI가 비활성화됩니다.</translation>
     </message>
@@ -1100,12 +1313,136 @@ Enabling this setting will disable the server config GUI.</source>
         <source>Enable lock to computer at startup</source>
         <translation>시작 시 컴퓨터 잠금 사용</translation>
     </message>
+    <message>
+        <source>Server configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrange the computers that share this keyboard and mouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Displays on each computer follow its system layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fit layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotkeys and actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What happens when a key is pressed or the cursor crosses a screen edge.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointer, switching, network and configuration file options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Misc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote pointer and Mac trackpad</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote pointer speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mac scroll points per wheel notch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use precise Mac scrolling (experimental)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use relative mouse movements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Don&apos;t take foreground window (Windows only)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switching</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch after waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch on double tap within</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check clients every</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Synergy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Barrier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filename invalid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please select a valid configuration file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overlapping computers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move the computers apart before saving. Touching edges connect computers.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SettingsDialog</name>
     <message>
         <source>Preferences</source>
-        <translation>환경설정</translation>
+        <translation type="vanished">환경설정</translation>
     </message>
     <message>
         <source>Check for updates on startup</source>
@@ -1113,7 +1450,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Prevent this computer from going to sleep</source>
-        <translation>이 컴퓨터를 절전 모드로 전환하지 않음</translation>
+        <translation type="vanished">이 컴퓨터를 절전 모드로 전환하지 않음</translation>
     </message>
     <message>
         <source>Tray icon style</source>
@@ -1129,7 +1466,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Enable TLS Encryption</source>
-        <translation>TLS 암호화 사용</translation>
+        <translation type="vanished">TLS 암호화 사용</translation>
     </message>
     <message>
         <source>Certificate</source>
@@ -1149,7 +1486,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>&amp;Advanced</source>
-        <translation>고급(&amp;A)</translation>
+        <translation type="vanished">고급(&amp;A)</translation>
     </message>
     <message>
         <source>Port</source>
@@ -1161,7 +1498,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Level</source>
-        <translation>레벨</translation>
+        <translation type="vanished">레벨</translation>
     </message>
     <message>
         <source>Log path</source>
@@ -1169,15 +1506,15 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Enable GUI debug messages</source>
-        <translation>GUI 디버그 메시지 사용</translation>
+        <translation type="vanished">GUI 디버그 메시지 사용</translation>
     </message>
     <message>
         <source>Use background service (daemon)</source>
-        <translation>백그라운드 서비스(daemon) 사용</translation>
+        <translation type="vanished">백그라운드 서비스(daemon) 사용</translation>
     </message>
     <message>
         <source>Always run as system (work at login screen and UAC)</source>
-        <translation>항상 시스템 권한으로 실행(로그인 화면 및 UAC에서 동작)</translation>
+        <translation type="vanished">항상 시스템 권한으로 실행(로그인 화면 및 UAC에서 동작)</translation>
     </message>
     <message>
         <source>Language</source>
@@ -1233,7 +1570,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Automatic</source>
-        <translation type="unfinished">자동</translation>
+        <translation type="obsolete">자동</translation>
     </message>
     <message>
         <source>Include version in the window title</source>
@@ -1241,23 +1578,23 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Log to file</source>
-        <translation>파일로 로그 저장</translation>
+        <translation type="vanished">파일로 로그 저장</translation>
     </message>
     <message>
         <source>&amp;Logs</source>
-        <translation>로그 (&amp;L)</translation>
+        <translation type="vanished">로그 (&amp;L)</translation>
     </message>
     <message>
         <source>&amp;General</source>
-        <translation>일반(&amp;G)</translation>
+        <translation type="vanished">일반(&amp;G)</translation>
     </message>
     <message>
         <source>&amp;Network</source>
-        <translation>네트워크(&amp;N)</translation>
+        <translation type="vanished">네트워크(&amp;N)</translation>
     </message>
     <message>
         <source>&amp;Window</source>
-        <translation type="unfinished">창문(&amp;W)</translation>
+        <translation type="obsolete">창문(&amp;W)</translation>
     </message>
     <message>
         <source>When the main window is closed</source>
@@ -1281,19 +1618,159 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Run command on enter</source>
-        <translation type="unfinished">Enter 키를 누르면 명령 실행</translation>
+        <translation type="obsolete">Enter 키를 누르면 명령 실행</translation>
     </message>
     <message>
         <source>Run command on exit</source>
-        <translation type="unfinished">종료 시 명령 실행</translation>
+        <translation type="obsolete">종료 시 명령 실행</translation>
     </message>
     <message>
         <source>Using a log level higher than Info may affect performance.</source>
-        <translation type="unfinished">Info보다 높은 로그 레벨을 사용하면 성능에 영향을 미칠 수 있습니다.</translation>
+        <translation type="obsolete">Info보다 높은 로그 레벨을 사용하면 성능에 영향을 미칠 수 있습니다.</translation>
     </message>
     <message>
         <source>Remove all settings</source>
         <translation type="unfinished">모든 설정 제거</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language, updates and the tray icon.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The language of the interface. Restart Deskflow to apply a change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Look for a newer build of this branch when Deskflow starts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prevent sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep this computer awake while it shares the keyboard and mouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the monochrome icon when your system theme is dark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How Deskflow starts, closes and presents itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the window or start quietly in the tray.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exit Deskflow or keep it running in the tray.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the build number next to the application name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation type="unfinished">로그</translation>
+    </message>
+    <message>
+        <source>What Deskflow writes, and where it writes it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Log level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much detail Deskflow writes to the log.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GUI debug messages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also log messages from the interface itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write the log to a file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Using a log level higher than Info may slow down the application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address and port this computer listens on, and how the connection is secured.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address other computers use to reach this one. Leave empty to accept any.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The network port Deskflow listens on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encrypt the connection (TLS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">고급</translation>
+    </message>
+    <message>
+        <source>Service mode, commands and the reset switch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run as a system service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run as system (service mode; UAC approval required on Windows)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command on enter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run a shell command when the cursor enters this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command on exit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run a shell command when the cursor leaves this computer.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1393,6 +1870,163 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Encryption Disabled</source>
         <translation>암호화 사용 안 함</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>The installer has started. %1 will close now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starting the installer...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New version: %1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading the update... %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updates are not available in this build.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This branch has no newer version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press &quot;Check for updates&quot; to look for a newer version of this branch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checking this branch for updates...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A newer version of this branch is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The update has been downloaded and verified. Press &quot;Install and restart&quot; to install it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The update could not be completed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Software update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installed version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished">업데이트 확인</translation>
+    </message>
+    <message>
+        <source>Download update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Install and restart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished">닫다</translation>
+    </message>
+</context>
+<context>
+    <name>deskflow::gui::kit::SearchField</name>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished">검색</translation>
+    </message>
+</context>
+<context>
+    <name>deskflow::gui::update::UpdateManager</name>
+    <message>
+        <source>Update manifest is too large.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No update has been published for this fork yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not check this fork for updates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot create update download directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot save the update installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer download failed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer size or SHA256 did not match. The update was not installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not finish saving the installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer is larger than the published size.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not write the installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The verified installer is missing or has changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer verification failed. Download it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download and verify an update first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move Deskflow to a writable Applications folder before updating. The current app was kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not prepare the update installer. The current app was kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installation is supported on Mac Apple Silicon and Windows x64.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not start the update installer. The current app was kept.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

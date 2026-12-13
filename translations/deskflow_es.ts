@@ -51,6 +51,10 @@ p, li { white-space: pre-wrap; }
         <source>&amp;Close</source>
         <translation type="unfinished">&amp;Cerrar</translation>
     </message>
+    <message>
+        <source>Keyboard and mouse sharing utility</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ActionDialog</name>
@@ -134,20 +138,24 @@ p, li { white-space: pre-wrap; }
         <source>Switch to %1</source>
         <translation type="unfinished">Cambiar a %1</translation>
     </message>
+    <message>
+        <source>Choose when the action runs and what it does.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ClientConfigDialog</name>
     <message>
         <source>Client Configuration</source>
-        <translation type="unfinished">Configuración del cliente</translation>
+        <translation type="obsolete">Configuración del cliente</translation>
     </message>
     <message>
         <source>Use server&apos;s keyboard language on this computer</source>
-        <translation type="unfinished">Utilice el idioma del teclado del servidor en esta computadora</translation>
+        <translation type="obsolete">Utilice el idioma del teclado del servidor en esta computadora</translation>
     </message>
     <message>
         <source>Scroll Modifiers</source>
-        <translation type="unfinished">Modificadores de desplazamiento</translation>
+        <translation type="obsolete">Modificadores de desplazamiento</translation>
     </message>
     <message>
         <source>Invert</source>
@@ -155,11 +163,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Horizontal Scroll</source>
-        <translation type="unfinished">Desplazamiento horizontal</translation>
+        <translation type="obsolete">Desplazamiento horizontal</translation>
     </message>
     <message>
         <source>Vertical Scroll</source>
-        <translation type="unfinished">Desplazamiento vertical</translation>
+        <translation type="obsolete">Desplazamiento vertical</translation>
     </message>
     <message>
         <source>Scale</source>
@@ -171,11 +179,75 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Use dynamic reconnection time based on connection attempts</source>
-        <translation type="unfinished">Utilizar un tiempo de reconexión dinámico basado en los intentos de conexión</translation>
+        <translation type="obsolete">Utilizar un tiempo de reconexión dinámico basado en los intentos de conexión</translation>
     </message>
     <message>
         <source>Clear Server History</source>
-        <translation>Borrar historial de servidores</translation>
+        <translation type="vanished">Borrar historial de servidores</translation>
+    </message>
+    <message>
+        <source>Client configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How this computer connects to the server and how scrolling behaves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dynamic reconnection delay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slow down reconnect attempts when the server cannot be reached.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the server&apos;s keyboard language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match this computer&apos;s keyboard layout to the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrolling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Horizontal scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invert the direction or scale the speed of horizontal scrolling.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vertical scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invert the direction or scale the speed of vertical scrolling.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server history</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Forget the servers this computer has connected to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -337,6 +409,17 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>ComputerSetupView</name>
+    <message>
+        <source>Display layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Use arrow keys to move, Delete to remove, and the mouse wheel to zoom.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FingerprintDialog</name>
     <message>
         <source>Local Fingerprints</source>
@@ -488,35 +571,35 @@ Do you want to connect to the server?
     <name>MainWindow</name>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name can&apos;t have have spaces or special characters&lt;/p&gt;&lt;p&gt;Use Enter to save the name change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;El nombre no puede tener espacios ni caracteres especiales&lt;/p&gt;&lt;p&gt;Use Enter para guardar el cambio de nombre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;El nombre no puede tener espacios ni caracteres especiales&lt;/p&gt;&lt;p&gt;Use Enter para guardar el cambio de nombre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Edit Computer Name</source>
-        <translation type="unfinished">Editar el nombre de la computadora</translation>
+        <translation type="obsolete">Editar el nombre de la computadora</translation>
     </message>
     <message>
         <source>Use this computer&apos;s keyboard and mouse
 (make this computer the server)</source>
-        <translation type="unfinished">Utilizar el teclado y el ratón de esta computadora
+        <translation type="obsolete">Utilizar el teclado y el ratón de esta computadora
 (convertir esta computadora en servidor)</translation>
     </message>
     <message>
         <source>Use another computer’s mouse and keyboard
 (make this computer the client)</source>
-        <translation type="unfinished">Usar el ratón y el teclado de otra computadora
+        <translation type="obsolete">Usar el ratón y el teclado de otra computadora
 (convertir esta computadora en cliente)</translation>
     </message>
     <message>
         <source>&amp;Configure Server</source>
-        <translation type="unfinished">&amp;Configurar el servidor</translation>
+        <translation type="obsolete">&amp;Configurar el servidor</translation>
     </message>
     <message>
         <source>Export server configuration</source>
-        <translation type="unfinished">Exportar configuración del servidor</translation>
+        <translation type="obsolete">Exportar configuración del servidor</translation>
     </message>
     <message>
         <source>You must select a mode</source>
-        <translation type="unfinished">Debes seleccionar un modo</translation>
+        <translation type="obsolete">Debes seleccionar un modo</translation>
     </message>
     <message>
         <source>&amp;Start</source>
@@ -524,7 +607,7 @@ Do you want to connect to the server?
     </message>
     <message>
         <source>Restart</source>
-        <translation type="unfinished">Reanudar</translation>
+        <translation type="obsolete">Reanudar</translation>
     </message>
     <message>
         <source>&amp;Minimize to tray</source>
@@ -701,19 +784,19 @@ Nombres válidos:
     </message>
     <message>
         <source>This computer&apos;s name:</source>
-        <translation type="unfinished">Nombre de esta computadora:</translation>
+        <translation type="obsolete">Nombre de esta computadora:</translation>
     </message>
     <message>
         <source>&amp;Configure Client</source>
-        <translation type="unfinished">&amp;Configurar cliente</translation>
+        <translation type="obsolete">&amp;Configurar cliente</translation>
     </message>
     <message>
         <source>Connect to:</source>
-        <translation type="unfinished">Conectarse a:</translation>
+        <translation type="obsolete">Conectarse a:</translation>
     </message>
     <message>
         <source>&lt;html&gt;Hostname or IP address of the server computer.&lt;br/&gt;May contain a comma seperated list.&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;Nombre de host o dirección IP del servidor.&lt;br/&gt;Puede contener una lista separada por comas.&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;Nombre de host o dirección IP del servidor.&lt;br/&gt;Puede contener una lista separada por comas.&lt;/html&gt;</translation>
     </message>
     <message>
         <source>read</source>
@@ -745,6 +828,118 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>&lt;p&gt;Keyboard layout support requires matching layouts on all computers. The following layouts from the other computer are not installed on this computer:&lt;/p&gt;&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please install them to enable support for these layouts.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rename this computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use letters, numbers, _ or -. Press Enter to save.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quick actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About Deskflow</source>
+        <translation type="unfinished">Acerca de Deskflow</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Share one keyboard and mouse between your computers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How do you want to use this computer?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Client</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick a mode to continue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which computers may use this keyboard and mouse, and how they are arranged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Configure…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save the current server configuration to a file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Server address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The computer that shares its keyboard and mouse with this one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Client configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrolling, clipboard and reconnection behaviour of this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No mode selected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sharing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not sharing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for &amp;Updates on this branch</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -925,6 +1120,24 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
         <source>Super</source>
         <translation type="unfinished">Súper</translation>
     </message>
+    <message>
+        <source>%1
+%2 display(s)
+Double click to edit. Delete to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> · Primary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Awaiting display information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> · Desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SearchWidget</name>
@@ -949,7 +1162,7 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     <name>ServerConfigDialog</name>
     <message>
         <source>Server Configuration</source>
-        <translation type="unfinished">Configuración del servidor</translation>
+        <translation type="obsolete">Configuración del servidor</translation>
     </message>
     <message>
         <source>Computers</source>
@@ -957,15 +1170,15 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>Drag a computer from the grid to the trashcan to remove it.</source>
-        <translation type="unfinished">Arrastre una computadora desde la cuadrícula a la papelera para eliminarla.</translation>
+        <translation type="obsolete">Arrastre una computadora desde la cuadrícula a la papelera para eliminarla.</translation>
     </message>
     <message>
         <source>Configure the layout of your computer displays by dragging to where you want.</source>
-        <translation type="unfinished">Configura el diseño de las pantallas de tu computadora arrastrándolas hacia donde quieras.</translation>
+        <translation type="obsolete">Configura el diseño de las pantallas de tu computadora arrastrándolas hacia donde quieras.</translation>
     </message>
     <message>
         <source>Drag to the grid to add a new computer.</source>
-        <translation type="unfinished">Arrastre a la cuadrícula para agregar una nueva computadora.</translation>
+        <translation type="obsolete">Arrastre a la cuadrícula para agregar una nueva computadora.</translation>
     </message>
     <message>
         <source>Hotkeys</source>
@@ -973,35 +1186,35 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>&amp;Hotkeys</source>
-        <translation type="unfinished">tec&amp;las de acceso rápido</translation>
+        <translation type="obsolete">tec&amp;las de acceso rápido</translation>
     </message>
     <message>
         <source>&amp;New</source>
-        <translation type="unfinished">&amp;Nuevo</translation>
+        <translation type="obsolete">&amp;Nuevo</translation>
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation type="unfinished">&amp;Edición</translation>
+        <translation type="obsolete">&amp;Edición</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation type="unfinished">Elimina&amp;r</translation>
+        <translation type="obsolete">Elimina&amp;r</translation>
     </message>
     <message>
         <source>A&amp;ctions</source>
-        <translation type="unfinished">&amp;Comportamiento</translation>
+        <translation type="obsolete">&amp;Comportamiento</translation>
     </message>
     <message>
         <source>Ne&amp;w</source>
-        <translation type="unfinished">Nue&amp;vo</translation>
+        <translation type="obsolete">Nue&amp;vo</translation>
     </message>
     <message>
         <source>E&amp;dit</source>
-        <translation type="unfinished">E&amp;dición</translation>
+        <translation type="obsolete">E&amp;dición</translation>
     </message>
     <message>
         <source>Re&amp;move</source>
-        <translation type="unfinished">Eli&amp;minar</translation>
+        <translation type="obsolete">Eli&amp;minar</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -1009,7 +1222,7 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>&amp;Misc</source>
-        <translation type="unfinished">&amp;Misc</translation>
+        <translation type="obsolete">&amp;Misc</translation>
     </message>
     <message>
         <source>Disable lock to computer (scroll lock key)</source>
@@ -1017,11 +1230,11 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>Use &amp;relative mouse movements</source>
-        <translation type="unfinished">Utilice movimientos &amp;relativos del ratón</translation>
+        <translation type="obsolete">Utilice movimientos &amp;relativos del ratón</translation>
     </message>
     <message>
         <source>Don&apos;t take &amp;foreground window (Windows only)</source>
-        <translation type="unfinished">No tomar la ventana e&amp;n primer plano (solo Windows)</translation>
+        <translation type="obsolete">No tomar la ventana e&amp;n primer plano (solo Windows)</translation>
     </message>
     <message>
         <source>Enable clipboard sharing</source>
@@ -1033,27 +1246,27 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>MB</source>
-        <translation type="unfinished">MB</translation>
+        <translation type="obsolete">MB</translation>
     </message>
     <message>
         <source>&amp;Network</source>
-        <translation type="unfinished">&amp;Red</translation>
+        <translation type="obsolete">&amp;Red</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the network heartbeat to ping clients every &lt;span style=&quot; font-style:italic;&quot;&gt;n&lt;/span&gt; seconds. This may help to diagnose network problems by retrying the connection if the client becomes unresponsive.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que el latido de la red envíe ping a los clientes cada &lt;span style=&quot; font-style:italic;&quot;&gt;n&lt;/span&gt; segundos. Esto puede ayudar a diagnosticar problemas de red al reintentar la conexión si el cliente deja de responder.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que el latido de la red envíe ping a los clientes cada &lt;span style=&quot; font-style:italic;&quot;&gt;n&lt;/span&gt; segundos. Esto puede ayudar a diagnosticar problemas de red al reintentar la conexión si el cliente deja de responder.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&amp;Check clients every</source>
-        <translation type="unfinished">Y &amp;consultar a los clientes cada</translation>
+        <translation type="obsolete">Y &amp;consultar a los clientes cada</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished">ms</translation>
+        <translation type="obsolete">ms</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables compatibility with programs that use either the Synergy or Barrier protocols:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3 uses the Synergy protocol.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap and Synergy 1 uses the Barrier protocol.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A Deskflow client will automatically use either the Synergy or Barrier protocol depending on the server protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Habilita la compatibilidad con programas que usan los protocolos Synergy o Barrier:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3 usa el protocolo Synergy.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap y Synergy 1 usan el protocolo Barrier.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Un cliente de Deskflow usará automáticamente el Protocolo Synergy o Barrier según el protocolo del servidor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Habilita la compatibilidad con programas que usan los protocolos Synergy o Barrier:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Synergy 3 usa el protocolo Synergy.&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Barrier, Input-Leap y Synergy 1 usan el protocolo Barrier.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Un cliente de Deskflow usará automáticamente el Protocolo Synergy o Barrier según el protocolo del servidor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Network protocol</source>
@@ -1061,21 +1274,21 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
     </message>
     <message>
         <source>&amp;Switching</source>
-        <translation type="unfinished">Traspue&amp;sta</translation>
+        <translation type="obsolete">Traspue&amp;sta</translation>
     </message>
     <message>
         <source>Switch &amp;after waiting</source>
-        <translation type="unfinished">Cambiar y después de esper&amp;ar</translation>
+        <translation type="obsolete">Cambiar y después de esper&amp;ar</translation>
     </message>
     <message>
         <source>Switch on double &amp;tap within</source>
-        <translation type="unfinished">Activar doble &amp;toque dentro</translation>
+        <translation type="obsolete">Activar doble &amp;toque dentro</translation>
     </message>
     <message>
         <source>Use a server config file to create complex computer layouts that are not possible with the simple grid-based computer layout editor.
 
 Enabling this setting will disable the server config GUI.</source>
-        <translation type="unfinished">Utilice un archivo de configuración del servidor para crear diseños de computadora complejos que no son posibles con el editor de diseño de computadora simple basado en cuadrícula.
+        <translation type="obsolete">Utilice un archivo de configuración del servidor para crear diseños de computadora complejos que no son posibles con el editor de diseño de computadora simple basado en cuadrícula.
 
 Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GUI) de configuración del servidor.</translation>
     </message>
@@ -1100,12 +1313,136 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
         <source>Enable lock to computer at startup</source>
         <translation type="unfinished">Activar el bloqueo del ordenador al iniciar</translation>
     </message>
+    <message>
+        <source>Server configuration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrange the computers that share this keyboard and mouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Displays on each computer follow its system layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fit layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotkeys and actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What happens when a key is pressed or the cursor crosses a screen edge.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointer, switching, network and configuration file options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Misc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote pointer and Mac trackpad</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote pointer speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mac scroll points per wheel notch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use precise Mac scrolling (experimental)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use relative mouse movements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Don&apos;t take foreground window (Windows only)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switching</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch after waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch on double tap within</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check clients every</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Synergy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Barrier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filename invalid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please select a valid configuration file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overlapping computers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move the computers apart before saving. Touching edges connect computers.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SettingsDialog</name>
     <message>
         <source>Preferences</source>
-        <translation type="unfinished">Preferencias</translation>
+        <translation type="obsolete">Preferencias</translation>
     </message>
     <message>
         <source>Check for updates on startup</source>
@@ -1113,7 +1450,7 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Prevent this computer from going to sleep</source>
-        <translation type="unfinished">Evitar que esta computadora entre en modo de suspensión</translation>
+        <translation type="obsolete">Evitar que esta computadora entre en modo de suspensión</translation>
     </message>
     <message>
         <source>Tray icon style</source>
@@ -1129,7 +1466,7 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Enable TLS Encryption</source>
-        <translation type="unfinished">Habilitar el cifrado TLS</translation>
+        <translation type="obsolete">Habilitar el cifrado TLS</translation>
     </message>
     <message>
         <source>Certificate</source>
@@ -1149,7 +1486,7 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>&amp;Advanced</source>
-        <translation type="unfinished">&amp;Avanzado</translation>
+        <translation type="obsolete">&amp;Avanzado</translation>
     </message>
     <message>
         <source>Port</source>
@@ -1165,15 +1502,15 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Level</source>
-        <translation type="unfinished">Nivel</translation>
+        <translation type="obsolete">Nivel</translation>
     </message>
     <message>
         <source>Use background service (daemon)</source>
-        <translation type="unfinished">Utilizar un servicio en segundo plano (daemon)</translation>
+        <translation type="obsolete">Utilizar un servicio en segundo plano (daemon)</translation>
     </message>
     <message>
         <source>Always run as system (work at login screen and UAC)</source>
-        <translation type="unfinished">Ejecutar siempre como sistema (funcionar en la pantalla de inicio de sesión y UAC)</translation>
+        <translation type="obsolete">Ejecutar siempre como sistema (funcionar en la pantalla de inicio de sesión y UAC)</translation>
     </message>
     <message>
         <source>%1 Clear Settings</source>
@@ -1229,11 +1566,11 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Enable GUI debug messages</source>
-        <translation type="unfinished">Habilitar mensajes de depuración de la interfaz gráfica de usuario</translation>
+        <translation type="obsolete">Habilitar mensajes de depuración de la interfaz gráfica de usuario</translation>
     </message>
     <message>
         <source>Automatic</source>
-        <translation type="unfinished">Automática</translation>
+        <translation type="obsolete">Automática</translation>
     </message>
     <message>
         <source>Include version in the window title</source>
@@ -1241,23 +1578,23 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Log to file</source>
-        <translation>Registrar en archivo</translation>
+        <translation type="vanished">Registrar en archivo</translation>
     </message>
     <message>
         <source>&amp;Logs</source>
-        <translation>&amp;Registro</translation>
+        <translation type="vanished">&amp;Registro</translation>
     </message>
     <message>
         <source>&amp;General</source>
-        <translation type="unfinished">&amp;General</translation>
+        <translation type="obsolete">&amp;General</translation>
     </message>
     <message>
         <source>&amp;Network</source>
-        <translation>R&amp;ed</translation>
+        <translation type="vanished">R&amp;ed</translation>
     </message>
     <message>
         <source>&amp;Window</source>
-        <translation type="unfinished">&amp;Ventana</translation>
+        <translation type="obsolete">&amp;Ventana</translation>
     </message>
     <message>
         <source>When the main window is closed</source>
@@ -1281,19 +1618,159 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Run command on enter</source>
-        <translation type="unfinished">Ejecutar comando al presionar Enter</translation>
+        <translation type="obsolete">Ejecutar comando al presionar Enter</translation>
     </message>
     <message>
         <source>Run command on exit</source>
-        <translation type="unfinished">Ejecutar comando al salir</translation>
+        <translation type="obsolete">Ejecutar comando al salir</translation>
     </message>
     <message>
         <source>Using a log level higher than Info may affect performance.</source>
-        <translation type="unfinished">Utilizar un nivel de registro superior a Info puede afectar el rendimiento.</translation>
+        <translation type="obsolete">Utilizar un nivel de registro superior a Info puede afectar el rendimiento.</translation>
     </message>
     <message>
         <source>Remove all settings</source>
         <translation type="unfinished">Eliminar todas las configuraciones</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language, updates and the tray icon.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The language of the interface. Restart Deskflow to apply a change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Look for a newer build of this branch when Deskflow starts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prevent sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep this computer awake while it shares the keyboard and mouse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the monochrome icon when your system theme is dark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How Deskflow starts, closes and presents itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the window or start quietly in the tray.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exit Deskflow or keep it running in the tray.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the build number next to the application name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation type="unfinished">Registro</translation>
+    </message>
+    <message>
+        <source>What Deskflow writes, and where it writes it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Log level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much detail Deskflow writes to the log.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GUI debug messages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also log messages from the interface itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write the log to a file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Using a log level higher than Info may slow down the application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address and port this computer listens on, and how the connection is secured.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address other computers use to reach this one. Leave empty to accept any.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The network port Deskflow listens on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encrypt the connection (TLS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">Avanzado</translation>
+    </message>
+    <message>
+        <source>Service mode, commands and the reset switch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run as a system service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run as system (service mode; UAC approval required on Windows)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command on enter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run a shell command when the cursor enters this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command on exit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run a shell command when the cursor leaves this computer.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1394,6 +1871,163 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     <message>
         <source>Encryption Disabled</source>
         <translation type="unfinished">Cifrado deshabilitado</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>The installer has started. %1 will close now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starting the installer...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New version: %1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading the update... %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updates are not available in this build.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This branch has no newer version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press &quot;Check for updates&quot; to look for a newer version of this branch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checking this branch for updates...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A newer version of this branch is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The update has been downloaded and verified. Press &quot;Install and restart&quot; to install it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The update could not be completed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Software update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installed version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished">Buscar actualizaciones</translation>
+    </message>
+    <message>
+        <source>Download update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Install and restart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished">Cerca</translation>
+    </message>
+</context>
+<context>
+    <name>deskflow::gui::kit::SearchField</name>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished">Buscar</translation>
+    </message>
+</context>
+<context>
+    <name>deskflow::gui::update::UpdateManager</name>
+    <message>
+        <source>Update manifest is too large.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No update has been published for this fork yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not check this fork for updates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot create update download directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot save the update installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer download failed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer size or SHA256 did not match. The update was not installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not finish saving the installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer is larger than the published size.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not write the installer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The verified installer is missing or has changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installer verification failed. Download it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download and verify an update first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move Deskflow to a writable Applications folder before updating. The current app was kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not prepare the update installer. The current app was kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installation is supported on Mac Apple Silicon and Windows x64.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not start the update installer. The current app was kept.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
