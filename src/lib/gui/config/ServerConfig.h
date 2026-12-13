@@ -56,6 +56,15 @@ public:
   QString configFile() const;
   bool useExternalConfig() const;
   void addClient(const QString &clientName);
+  void setDisplayTopology(const QString &name, const QByteArray &data);
+  bool usesCanvas() const
+  {
+    return m_usesCanvas;
+  }
+  void setUsesCanvas(bool value)
+  {
+    m_usesCanvas = value;
+  }
 
 private:
   void recall();
@@ -89,6 +98,7 @@ private:
   ComputerList m_computers;
   int m_columns;
   int m_rows;
+  bool m_usesCanvas = false;
 };
 
 QTextStream &operator<<(QTextStream &outStream, const ServerConfig &config);

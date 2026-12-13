@@ -12,9 +12,11 @@
 #include "gui/FileTail.h"
 #include "gui/config/ServerConfig.h"
 
+#include <QMap>
 #include <QMutex>
 #include <QObject>
 #include <QProcess>
+#include <QSet>
 #include <QTimer>
 
 namespace deskflow::gui {
@@ -80,7 +82,13 @@ public:
     m_mode = mode;
   }
 
+  const QMap<QString, QByteArray> &displayTopologies() const
+  {
+    return m_displayTopologies;
+  }
+
 Q_SIGNALS:
+  void displayTopologyChanged(const QString &name, const QByteArray &displays);
   void error(deskflow::gui::CoreProcess::Error error);
   void logLine(const QString &line);
   void connectionStateChanged(deskflow::core::ConnectionState state);
@@ -122,6 +130,8 @@ private:
 
   const ServerConfig &m_serverConfig;
   QString m_address;
+  QMap<QString, QByteArray> m_displayTopologies;
+  QSet<QString> m_detailedTopologies;
   ProcessState m_processState = ProcessState::Stopped;
   ConnectionState m_connectionState = ConnectionState::Disconnected;
   Settings::CoreMode m_mode = Settings::CoreMode::None;

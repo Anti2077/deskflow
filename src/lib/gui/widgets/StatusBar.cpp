@@ -53,6 +53,12 @@ StatusBar::StatusBar(QWidget *parent)
   m_retryTimer->setSingleShot(false);
   connect(m_retryTimer, &QTimer::timeout, this, &StatusBar::updateTimerLabel);
 
+  // Display-only names so the shared theme can style the status bar.
+  setObjectName(QStringLiteral("statusBar"));
+  m_btnFingerprint->setObjectName(QStringLiteral("statusButton"));
+  m_lblStatus->setObjectName(QStringLiteral("statusLabel"));
+  m_btnUpdate->setObjectName(QStringLiteral("statusButton"));
+
   updateText();
   adjustSize();
 }

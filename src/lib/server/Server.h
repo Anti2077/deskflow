@@ -11,6 +11,7 @@
 #include "base/Event.h"
 #include "base/Stopwatch.h"
 #include "common/NetworkProtocol.h"
+#include "common/InputDelta.h"
 #include "deskflow/Clipboard.h"
 #include "deskflow/ClipboardTypes.h"
 #include "deskflow/KeyTypes.h"
@@ -457,6 +458,9 @@ private:
 
   // relative mouse move option
   bool m_relativeMoves = false;
+  double m_pointerScale = 1.0;
+  deskflow::InputDelta m_pointerDeltaX;
+  deskflow::InputDelta m_pointerDeltaY;
 
   // flag whether or not we have broadcasting enabled and the computers to
   // which we should send broadcasted keys.

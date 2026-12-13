@@ -159,6 +159,15 @@ void IpcServer::processMessage(QLocalSocket *clientSocket, const QString &messag
   clientSocket->flush();
 }
 
+void IpcServer::broadcastCurrentState(const QString &command, const QString &args)
+{
+  const auto message = QStringLiteral("%1=%2").arg(command, args);
+  for (auto *client : std::as_const(m_clients)) {
+    writeToClientSocket(client, message);
+    client->flush();
+  }
+}
+
 void IpcServer::broadcastCommand(const QString &command, const QString &args)
 {
   const auto message = args.isEmpty() ? command : QStringLiteral("%1=%2").arg(command, args);

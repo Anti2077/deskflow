@@ -8,6 +8,9 @@
 
 #pragma once
 
+#include "common/InputDelta.h"
+#include <atomic>
+
 #include "deskflow/PlatformComputer.h"
 #include "platform/OSXClipboard.h"
 #include "platform/OSXPowerManager.h"
@@ -223,6 +226,13 @@ private:
 
   // true if mouse has entered the screen
   bool m_isOnComputer;
+  bool m_usePreciseScroll = false;
+  double m_scrollPointsPerNotch = 40.0;
+  deskflow::InputDelta m_preciseScrollX;
+  deskflow::InputDelta m_preciseScrollY;
+  bool m_lastScrollWasPrecise = false;
+  std::atomic<uint64_t> m_scrollGeneration{0};
+  uint64_t m_seenScrollGeneration = 0;
 
   // the display
   CGDirectDisplayID m_displayID;

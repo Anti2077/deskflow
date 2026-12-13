@@ -33,6 +33,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <stdexcept>
 
 using namespace deskflow::server;
 
@@ -52,6 +53,21 @@ Server::Server(ServerConfig &config, PrimaryClient *primaryClient, deskflow::Com
   assert(m_primaryClient != nullptr);
   assert(config.isComputer(primaryClient->getName()));
   assert(m_computer != nullptr);
+
+  m_pointerScale = deskflow::inputScale(Settings::value(Settings::Server::PointerScale).toDouble(), 0.1);
+  // Preserve the legacy environment override, but reject invalid/unsafe values.
+  if (const char *value = std::getenv("DESKFLOW_MOUSE_ADJUSTMENT")) {
+    try {
+      size_t consumed = 0;
+      const std::string text(value);
+      const double scale = std::stod(text, &consumed);
+      if (consumed != text.size() || !std::isfinite(scale) || scale <= 0.0 || scale > 10.0)
+        throw std::invalid_argument("expected a finite multiplier in (0, 10]");
+      m_pointerScale = scale;
+    } catch (const std::exception &error) {
+      LOG_WARN("invalid DESKFLOW_MOUSE_ADJUSTMENT: %s", error.what());
+    }
+  }
 
   std::string primaryName = getName(primaryClient);
 
@@ -484,6 +500,8 @@ void Server::switchComputer(BaseClientProxy *dst, int32_t x, int32_t y, bool for
 #endif
 
     // cut over
+    m_pointerDeltaX.reset();
+    m_pointerDeltaY.reset();
     m_active = dst;
 
     // increment enter sequence number
@@ -1709,23 +1727,16 @@ void Server::onMouseMoveSecondary(int32_t dx, int32_t dy)
 {
   LOG_VERBOSE("mouse move on secondary: %+d,%+d", dx, dy);
 
-  // TODO: move this to client side and use a qt setting or cli arg instead of env var.
-  const static auto adjustEnv = "DESKFLOW_MOUSE_ADJUSTMENT";
-  if (const char *envVal = std::getenv(adjustEnv); envVal) {
-    try {
-      double multiplier = std::stod(envVal);
-      dx = static_cast<int32_t>(std::round(dx * multiplier));
-      dy = static_cast<int32_t>(std::round(dy * multiplier));
-      LOG_VERBOSE("adjusted mouse x %.2f: %+d,%+d", multiplier, dx, dy);
-    } catch (const std::exception &e) {
-      LOG_ERR("invalid %s value: %s", adjustEnv, e.what());
-    }
-  }
-
-  // mouse move on secondary (client's) computer
+  // Ignore stale events before updating fractional motion state.
   assert(m_active != nullptr);
   if (m_active == m_primaryClient) {
-    // stale event -- we're actually on the primary computer
+    return;
+  }
+  const bool hadMotion = dx != 0 || dy != 0;
+  dx = m_pointerDeltaX.apply(dx, m_pointerScale);
+  dy = m_pointerDeltaY.apply(dy, m_pointerScale);
+  // A zero-delta call also rechecks routing after a display shape change.
+  if (hadMotion && dx == 0 && dy == 0) {
     return;
   }
 
@@ -2043,6 +2054,8 @@ void Server::forceLeaveClient(const BaseClientProxy *client)
     );
 
     // cut over
+    m_pointerDeltaX.reset();
+    m_pointerDeltaY.reset();
     m_active = m_primaryClient;
 
     // enter new computer (unless we already have because of the

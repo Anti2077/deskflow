@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.24)
+project(ForkUpdaterTests LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+add_compile_definitions(QT_NO_KEYWORDS)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Widgets Network Test)
+get_filename_component(REPO "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(CMAKE_PROJECT_VERSION 1.27.0.35)
+set(CMAKE_PROJECT_VERSION_TWEAK 35)
+set(CMAKE_PROJECT_VERSION_MAJOR 1)
+set(CMAKE_PROJECT_VERSION_MINOR 27)
+set(CMAKE_PROJECT_VERSION_PATCH 0)
+set(CMAKE_PROJECT_NAME deskflow)
+set(CMAKE_PROJECT_PROPER_NAME Deskflow)
+set(CMAKE_PROJECT_REV_FQDN org.deskflow.deskflow)
+set(CORE_BINARY deskflow-core)
+set(REQUIRED_MSVC_RUNTIME_MAJOR 14)
+set(REQUIRED_MSVC_RUNTIME_MINOR 0)
+if(MSVC AND CMAKE_CXX_COMPILER_VERSION MATCHES "^[0-9]+\\.([0-9]+)")
+  set(REQUIRED_MSVC_RUNTIME_MINOR "${CMAKE_MATCH_1}")
+endif()
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/common")
+configure_file("${REPO}/src/lib/common/VersionInfo.h.in" common/VersionInfo.h @ONLY)
+configure_file("${REPO}/src/lib/common/Constants.h.in" common/Constants.h @ONLY)
+add_library(updater STATIC
+  "${REPO}/src/lib/gui/update/UpdateManifest.cpp"
+  "${REPO}/src/lib/gui/update/UpdateManager.cpp"
+  "${REPO}/src/lib/gui/dialogs/UpdateDialog.cpp"
+  "${REPO}/src/lib/gui/VersionChecker.cpp")
+target_include_directories(updater PUBLIC "${REPO}/src/lib/gui" "${CMAKE_CURRENT_BINARY_DIR}")
+target_link_libraries(updater PUBLIC Qt6::Core Qt6::Widgets Qt6::Network)
+add_executable(ForkUpdaterTests updater_tests.cpp)
+target_link_libraries(ForkUpdaterTests PRIVATE updater Qt6::Test)
+enable_testing()
+add_test(NAME ForkUpdaterTests COMMAND ForkUpdaterTests)
+set_tests_properties(ForkUpdaterTests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -24,6 +24,7 @@ public:
 
   void listen();
   void broadcastCommand(const QString &command, const QString &args = "");
+  void broadcastCurrentState(const QString &command, const QString &args);
 
 Q_SIGNALS:
   void logLevelChanged(const QString &logLevel);

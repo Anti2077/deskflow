@@ -486,6 +486,11 @@ Do you want to connect to the server?
 </context>
 <context>
     <name>MainWindow</name>
+<message>
+        <source>Check for &amp;Updates on this branch</source>
+        <translation>检查本分支更新(&amp;U)</translation>
+    </message>
+
     <message>
         <source>This computer&apos;s name:</source>
         <translation>此计算机名称：</translation>
@@ -927,6 +932,26 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <source>Super</source>
         <translation type="unfinished">Super</translation>
     </message>
+    <message>
+        <source>%1
+%2 display(s)
+Double click to edit. Delete to remove.</source>
+        <translation>%1
+%2 块显示器
+双击编辑，Delete 删除。</translation>
+    </message>
+    <message>
+        <source> · Primary</source>
+        <translation> · 主屏幕</translation>
+    </message>
+    <message>
+        <source>Awaiting display information</source>
+        <translation>等待显示器信息</translation>
+    </message>
+    <message>
+        <source> · Desktop</source>
+        <translation> · 整个桌面</translation>
+    </message>
 </context>
 <context>
     <name>SearchWidget</name>
@@ -949,6 +974,34 @@ Additionally, check you are able to %1 the server config file: %2</source>
 </context>
 <context>
     <name>ServerConfigDialog</name>
+    <message>
+        <source>Remote pointer and Mac trackpad</source>
+        <translation>远程指针与 Mac 触控板</translation>
+    </message>
+    <message>
+        <source>Remote pointer speed</source>
+        <translation>远程指针速度</translation>
+    </message>
+    <message>
+        <source>Multiplier for movement on remote computers. Does not change local pointer speed.</source>
+        <translation>远程计算机上的指针移动倍率，不改变本机指针速度。</translation>
+    </message>
+    <message>
+        <source>Mac scroll points per wheel notch</source>
+        <translation>Mac 每格滚轮对应的滚动点数</translation>
+    </message>
+    <message>
+        <source>Only used in precise Mac scrolling mode. Larger values make scrolling slower. 40 is a starting calibration; application behavior varies.</source>
+        <translation>仅用于 Mac 精细滚动模式。数值越大，滚动越慢。40 是初始校准值，实际效果因应用而异。</translation>
+    </message>
+    <message>
+        <source>Use precise Mac scrolling (experimental)</source>
+        <translation>使用 Mac 精细滚动（实验性）</translation>
+    </message>
+    <message>
+        <source>Preserve fine two-finger scroll input without the legacy wheel-speed multiplier. This sends mouse wheel events, not a Windows touchpad device. Turn off to use legacy scrolling.</source>
+        <translation>保留双指滚动的细微增量，跳过旧的滚轮速度倍率。Windows 收到的仍是鼠标滚轮事件。关闭后使用旧版滚动方式。</translation>
+    </message>
     <message>
         <source>Server Configuration</source>
         <translation>服务器配置</translation>
@@ -1101,6 +1154,38 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Enable lock to computer at startup</source>
         <translation type="unfinished">启动时启用锁定到计算机</translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Displays on each computer follow its system layout.</source>
+        <translation>自由拖动电脑，对齐显示器边缘。同一台电脑的多块屏幕保持系统中的排列。</translation>
+    </message>
+    <message>
+        <source>Select a computer and press Delete to remove it, or drag it to the trashcan.</source>
+        <translation>选中电脑后按 Delete 删除，或将它拖到垃圾桶。</translation>
+    </message>
+    <message>
+        <source>Drag to the canvas to add a new computer.</source>
+        <translation>拖到画布上以添加电脑。</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</source>
+        <translation>滚轮缩放 · 拖动空白处平移 · 外侧边缘贴合后可跨屏</translation>
+    </message>
+    <message>
+        <source>Fit layout</source>
+        <translation>适应布局</translation>
+    </message>
+    <message>
+        <source>Show all displays (Home)</source>
+        <translation>显示所有屏幕（Home）</translation>
+    </message>
+    <message>
+        <source>Overlapping computers</source>
+        <translation>电脑布局重叠</translation>
+    </message>
+    <message>
+        <source>Move the computers apart before saving. Touching edges connect computers.</source>
+        <translation>请先移开重叠的电脑再保存。将边缘贴合即可连接电脑。</translation>
     </message>
 </context>
 <context>
@@ -1437,6 +1522,96 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>A computer with this name already exists</source>
         <translation type="unfinished">一台同名的计算机已经存在</translation>
+    </message>
+</context>
+<context>
+    <name>ComputerSetupView</name>
+    <message>
+        <source>Display layout</source>
+        <translation>显示器布局</translation>
+    </message>
+    <message>
+        <source>Drag computers to align their display edges. Use arrow keys to move, Delete to remove, and the mouse wheel to zoom.</source>
+        <translation>拖动电脑对齐显示器边缘。方向键移动，Delete 删除，滚轮缩放。</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>The installer has started. %1 will close now.</source>
+        <translation>安装程序已启动，%1 即将退出。</translation>
+    </message>
+    <message>
+        <source>Starting the installer...</source>
+        <translation>正在启动安装程序…</translation>
+    </message>
+    <message>
+        <source>New version: %1 (%2)</source>
+        <translation>新版本：%1（%2）</translation>
+    </message>
+    <message>
+        <source>Downloading the update... %1 of %2</source>
+        <translation>正在下载更新… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Downloading the update...</source>
+        <translation>正在下载更新…</translation>
+    </message>
+    <message>
+        <source>Updates are not available in this build.</source>
+        <translation>此版本不支持应用内更新。</translation>
+    </message>
+    <message>
+        <source>This branch has no newer version.</source>
+        <translation>当前已是本分支的最新版本。</translation>
+    </message>
+    <message>
+        <source>Press "Check for updates" to look for a newer version of this branch.</source>
+        <translation>点击“检查更新”，查找本分支的新版本。</translation>
+    </message>
+    <message>
+        <source>Checking this branch for updates...</source>
+        <translation>正在检查本分支更新…</translation>
+    </message>
+    <message>
+        <source>A newer version of this branch is available.</source>
+        <translation>发现本分支的新版本。</translation>
+    </message>
+    <message>
+        <source>The update has been downloaded and verified. Press "Install and restart" to install it.</source>
+        <translation>更新已下载并通过校验。点击“安装并重启”进行更新。</translation>
+    </message>
+    <message>
+        <source>The update could not be completed.</source>
+        <translation>无法完成更新。</translation>
+    </message>
+    <message>
+        <source>Software update</source>
+        <translation>软件更新</translation>
+    </message>
+    <message>
+        <source>Installed version: %1</source>
+        <translation>当前版本：%1</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Download update</source>
+        <translation>下载更新</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Install and restart</source>
+        <translation>安装并重启</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
     </message>
 </context>
 </TS>

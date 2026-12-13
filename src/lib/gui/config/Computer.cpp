@@ -8,6 +8,7 @@
 
 #include "Computer.h"
 #include "config/ComputerConfig.h"
+#include <cmath>
 #include <common/Settings.h>
 
 using enum KeyboardModifier;
@@ -51,6 +52,14 @@ void Computer::loadSettings(QSettingsProxy &settings)
   m_Fixes[static_cast<int>(XTest)] = Settings::value(Settings::Computer::XtestIsXineramaUnaware.arg(name)).toBool();
 
   m_Aliases = Settings::value(Settings::Computer::Aliases.arg(name)).toStringList();
+  m_hasLayoutPosition = settings.value("hasLayoutPosition", false).toBool();
+  m_layoutPosition = settings.value("layoutPosition", QPointF()).toPointF();
+  if (!std::isfinite(m_layoutPosition.x()) || !std::isfinite(m_layoutPosition.y()) ||
+      std::abs(m_layoutPosition.x()) > 10000000 || std::abs(m_layoutPosition.y()) > 10000000) {
+    m_layoutPosition = {};
+    m_hasLayoutPosition = false;
+  }
+  deskflow::decodeDisplays(settings.value("displayTopology").toByteArray(), m_displays);
 }
 
 void Computer::saveSettings(QSettingsProxy &settings) const
@@ -61,6 +70,9 @@ void Computer::saveSettings(QSettingsProxy &settings) const
   if (computerName.isEmpty())
     return;
 
+  settings.setValue("hasLayoutPosition", m_hasLayoutPosition);
+  settings.setValue("layoutPosition", m_layoutPosition);
+  settings.setValue("displayTopology", deskflow::encodeDisplays(m_displays));
   Settings::setValue(Settings::Computer::Name.arg(computerName), computerName);
   Settings::setValue(Settings::Computer::Aliases.arg(computerName), m_Aliases);
   Settings::setValue(Settings::Computer::HalfDuplexCapsLock.arg(computerName), m_Fixes[static_cast<int>(CapsLock)]);
@@ -116,5 +128,7 @@ bool Computer::operator==(const Computer &computer) const
 {
   return m_Name == computer.m_Name && m_Aliases == computer.m_Aliases && m_Modifiers == computer.m_Modifiers &&
          m_SwitchCorners == computer.m_SwitchCorners && m_SwitchCornerSize == computer.m_SwitchCornerSize &&
-         m_Fixes == computer.m_Fixes && m_Swapped == computer.m_Swapped && m_isServer == computer.m_isServer;
+         m_Fixes == computer.m_Fixes && m_Swapped == computer.m_Swapped && m_isServer == computer.m_isServer &&
+         m_layoutPosition == computer.m_layoutPosition && m_hasLayoutPosition == computer.m_hasLayoutPosition &&
+         m_displays == computer.m_displays;
 }

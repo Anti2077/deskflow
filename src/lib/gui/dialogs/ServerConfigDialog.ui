@@ -50,7 +50,7 @@
             <bool>true</bool>
            </property>
            <property name="toolTip">
-            <string>Drag a computer from the grid to the trashcan to remove it.</string>
+            <string>Select a computer and press Delete to remove it, or drag it to the trashcan.</string>
            </property>
            <property name="frameShape">
             <enum>QFrame::Shape::StyledPanel</enum>
@@ -88,7 +88,7 @@
             </size>
            </property>
            <property name="text">
-            <string>Configure the layout of your computer displays by dragging to where you want.</string>
+            <string>Drag computers to align their display edges. Displays on each computer follow its system layout.</string>
            </property>
            <property name="alignment">
             <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -117,7 +117,7 @@
          <item>
           <widget class="NewComputerWidget" name="lblNewComputer">
            <property name="toolTip">
-            <string>Drag to the grid to add a new computer.</string>
+            <string>Drag to the canvas to add a new computer.</string>
            </property>
            <property name="frameShape">
             <enum>QFrame::Shape::StyledPanel</enum>
@@ -160,6 +160,18 @@
           <bool>false</bool>
          </property>
         </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="displayCanvasTools">
+         <item><widget class="QLabel" name="displayCanvasHelp">
+          <property name="text"><string>Scroll to zoom · Drag background to pan · Touching outer edges connect computers</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget></item>
+         <item><widget class="QPushButton" name="btnFitDisplayLayout">
+          <property name="text"><string>Fit layout</string></property>
+          <property name="toolTip"><string>Show all displays (Home)</string></property>
+         </widget></item>
+        </layout>
        </item>
       </layout>
      </widget>
@@ -355,6 +367,83 @@
             <property name="text">
              <string>Enable lock to computer at startup</string>
             </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupRemoteInput">
+            <property name="title">
+             <string>Remote pointer and Mac trackpad</string>
+            </property>
+            <layout class="QFormLayout" name="formRemoteInput">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lblPointerScale">
+               <property name="text">
+                <string>Remote pointer speed</string>
+               </property>
+               <property name="buddy">
+                <cstring>sbPointerScale</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QDoubleSpinBox" name="sbPointerScale">
+               <property name="toolTip">
+                <string>Multiplier for movement on remote computers. Does not change local pointer speed.</string>
+               </property>
+               <property name="minimum">
+                <double>0.100000000000000</double>
+               </property>
+               <property name="maximum">
+                <double>10.000000000000000</double>
+               </property>
+               <property name="value">
+                <double>1.000000000000000</double>
+               </property>
+               <property name="singleStep">
+                <double>0.100000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lblMacScrollPointsPerNotch">
+               <property name="text">
+                <string>Mac scroll points per wheel notch</string>
+               </property>
+               <property name="buddy">
+                <cstring>sbMacScrollPoints</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDoubleSpinBox" name="sbMacScrollPoints">
+               <property name="toolTip">
+                <string>Only used in precise Mac scrolling mode. Larger values make scrolling slower. 40 is a starting calibration; application behavior varies.</string>
+               </property>
+               <property name="minimum">
+                <double>1.000000000000000</double>
+               </property>
+               <property name="maximum">
+                <double>240.000000000000000</double>
+               </property>
+               <property name="value">
+                <double>40.000000000000000</double>
+               </property>
+               <property name="singleStep">
+                <double>1.000000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0" colspan="2">
+              <widget class="QCheckBox" name="cbMacPreciseScroll">
+               <property name="text">
+                <string>Use precise Mac scrolling (experimental)</string>
+               </property>
+               <property name="toolTip">
+                <string>Preserve fine two-finger scroll input without the legacy wheel-speed multiplier. This sends mouse wheel events, not a Windows touchpad device. Turn off to use legacy scrolling.</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </widget>
           </item>
           <item>
@@ -886,7 +975,7 @@ Enabling this setting will disable the server config GUI.</string>
  <customwidgets>
   <customwidget>
    <class>ComputerSetupView</class>
-   <extends>QTableView</extends>
+   <extends>QGraphicsView</extends>
    <header>widgets/ComputerSetupView.h</header>
    <container>1</container>
   </customwidget>

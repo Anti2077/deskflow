@@ -20,6 +20,7 @@
 
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QTimer>
 
 using enum ComputerConfig::SwitchCorner;
 
@@ -49,6 +50,11 @@ ServerConfigDialog::ServerConfigDialog(QWidget *parent, ServerConfig &config)
   if (!deskflow::platform::isWindows())
     ui->cbWin32KeepForeground->setVisible(false);
   initConnections();
+  auto *displayTimer = new QTimer(this);
+  connect(displayTimer, &QTimer::timeout, this, [this] {
+    setDisplayTopology(serverConfig().getServerName(), deskflow::encodeDisplays(deskflow::localDisplays()));
+  });
+  displayTimer->start(3000);
 }
 
 ServerConfigDialog::~ServerConfigDialog() = default;
@@ -70,6 +76,13 @@ void ServerConfigDialog::save()
       return;
     }
   }
+  if (!ui->groupExternalConfig->isChecked() && !ui->computerSetupView->isLayoutValid()) {
+    QMessageBox::warning(
+        this, tr("Overlapping computers"),
+        tr("Move the computers apart before saving. Touching edges connect computers.")
+    );
+    return;
+  }
   // now that the dialog has been accepted, copy the new server config to the
   // original one, which is a reference to the one in MainWindow.
   setOriginalServerConfig(serverConfig());
@@ -88,6 +101,9 @@ void ServerConfigDialog::save()
   Settings::setValue(Settings::Server::DisableLockToComputer, m_disableLockToComputer);
   Settings::setValue(Settings::Server::EnableSwitchDoubleTap, m_enableSwitchDoubleTap);
   Settings::setValue(Settings::Server::SwitchDoubleTap, m_switchDoubleTap);
+  Settings::setValue(Settings::Server::PointerScale, m_pointerScale);
+  Settings::setValue(Settings::Server::MacScrollPointsPerNotch, m_macScrollPointsPerNotch);
+  Settings::setValue(Settings::Server::MacPreciseScroll, m_macPreciseScroll);
   Settings::setValue(Settings::Server::RelativeMouseMoves, m_relativeMouseMoves);
   Settings::setValue(Settings::Server::Win32KeepForeground, m_win32keepForeground);
   Settings::setValue(Settings::Server::ExternalConfig, ui->groupExternalConfig->isChecked());
@@ -390,6 +406,9 @@ void ServerConfigDialog::loadFromConfig()
   m_protocol = Settings::networkProtocol();
   m_enableHeartbeat = Settings::value(Settings::Server::EnableHeartbeat).toBool();
   m_heartbeatRate = Settings::value(Settings::Server::Heartbeat).toInt();
+  m_pointerScale = Settings::value(Settings::Server::PointerScale).toDouble();
+  m_macScrollPointsPerNotch = Settings::value(Settings::Server::MacScrollPointsPerNotch).toDouble();
+  m_macPreciseScroll = Settings::value(Settings::Server::MacPreciseScroll).toBool();
   m_relativeMouseMoves = Settings::value(Settings::Server::RelativeMouseMoves).toBool();
   m_win32keepForeground = Settings::value(Settings::Server::Win32KeepForeground).toBool();
   m_enableSwitchDelay = Settings::value(Settings::Server::EnableSwitchDelay).toBool();
@@ -424,7 +443,23 @@ void ServerConfigDialog::loadFromConfig()
   } else {
     server->markAsServer();
   }
+  deskflow::startLocalDisplayMonitor();
+  setDisplayTopology(serverConfig().getServerName(), deskflow::encodeDisplays(deskflow::localDisplays()));
+  ui->computerSetupView->reset();
   updateControls();
+}
+
+void ServerConfigDialog::setDisplayTopology(const QString &name, const QByteArray &data)
+{
+  deskflow::DisplayList displays;
+  if (!deskflow::decodeDisplays(data, displays))
+    return;
+  for (const auto &computer : m_serverConfig.computers())
+    if ((computer.name() == name || computer.aliases().contains(name)) && computer.displays() == displays)
+      return;
+  m_serverConfig.setDisplayTopology(name, data);
+  ui->computerSetupView->reset();
+  setButtonBoxEnabledButtons();
 }
 
 void ServerConfigDialog::resetFromSettings()
@@ -446,6 +481,9 @@ void ServerConfigDialog::refreshControls()
   ui->cbHeartbeat->setChecked(m_enableHeartbeat);
   ui->sbHeartbeat->setEnabled(ui->cbHeartbeat->isChecked());
   ui->sbHeartbeat->setValue(m_heartbeatRate);
+  ui->sbPointerScale->setValue(m_pointerScale);
+  ui->sbMacScrollPoints->setValue(m_macScrollPointsPerNotch);
+  ui->cbMacPreciseScroll->setChecked(m_macPreciseScroll);
   ui->cbRelativeMouseMoves->setChecked(m_relativeMouseMoves);
   ui->cbWin32KeepForeground->setChecked(m_win32keepForeground);
   ui->cbSwitchDelay->setChecked(m_enableSwitchDelay);
@@ -463,8 +501,14 @@ void ServerConfigDialog::refreshControls()
   ui->sbClipboardSizeLimit->setValue(m_clipboardSize);
 }
 
-void ServerConfigDialog::initConnections() const
+void ServerConfigDialog::initConnections()
 {
+  connect(ui->btnFitDisplayLayout, &QPushButton::clicked, ui->computerSetupView, &ComputerSetupView::fitToContents);
+  connect(ui->computerSetupView, &ComputerSetupView::layoutEdited, this, [this] {
+    m_serverConfig.setUsesCanvas(true);
+    setButtonBoxEnabledButtons();
+  });
+  connect(ui->computerSetupView, &ComputerSetupView::computerRemoved, this, &ServerConfigDialog::onComputerRemoved);
   connect(m_buttonBox, &SettingsDialogButtonBox::accepted, this, &ServerConfigDialog::save);
   connect(m_buttonBox, &SettingsDialogButtonBox::rejected, this, &ServerConfigDialog::cancel);
   connect(m_buttonBox, &SettingsDialogButtonBox::reset, this, &ServerConfigDialog::resetFromSettings);
@@ -500,6 +544,18 @@ void ServerConfigDialog::initConnections() const
       ui->sbSwitchDoubleTap, QOverload<int>::of(&QSpinBox::valueChanged), this, &ServerConfigDialog::setSwitchDoubleTap
   );
 
+  connect(ui->sbPointerScale, &QDoubleSpinBox::valueChanged, this, [this](double value) {
+    m_pointerScale = value;
+    setButtonBoxEnabledButtons();
+  });
+  connect(ui->sbMacScrollPoints, &QDoubleSpinBox::valueChanged, this, [this](double value) {
+    m_macScrollPointsPerNotch = value;
+    setButtonBoxEnabledButtons();
+  });
+  connect(ui->cbMacPreciseScroll, &QCheckBox::toggled, this, [this](bool value) {
+    m_macPreciseScroll = value;
+    setButtonBoxEnabledButtons();
+  });
   connect(ui->cbRelativeMouseMoves, &QCheckBox::toggled, this, &ServerConfigDialog::toggleRelativeMouseMoves);
   connect(ui->cbEnableClipboard, &QCheckBox::toggled, this, &ServerConfigDialog::toggleClipboard);
   connect(ui->btnBrowseConfigFile, &QPushButton::clicked, this, &ServerConfigDialog::browseConfigFile);
@@ -531,6 +587,9 @@ void ServerConfigDialog::updateControls() const
   ui->rbProtocolBarrier->setEnabled(writable);
   ui->rbProtocolSynergy->setEnabled(writable);
   ui->cbHeartbeat->setEnabled(writable);
+  ui->sbPointerScale->setEnabled(writable);
+  ui->sbMacScrollPoints->setEnabled(writable);
+  ui->cbMacPreciseScroll->setEnabled(writable);
   ui->cbRelativeMouseMoves->setEnabled(writable);
   ui->cbSwitchDelay->setEnabled(writable);
   ui->cbWin32KeepForeground->setEnabled(writable);
@@ -546,6 +605,9 @@ void ServerConfigDialog::restoreFromDefaults()
   m_protocol = networkProtocolFromString(Settings::defaultValue(Settings::Server::Protocol).toString());
   m_enableHeartbeat = Settings::defaultValue(Settings::Server::EnableHeartbeat).toBool();
   m_heartbeatRate = Settings::defaultValue(Settings::Server::Heartbeat).toInt();
+  m_pointerScale = Settings::defaultValue(Settings::Server::PointerScale).toDouble();
+  m_macScrollPointsPerNotch = Settings::defaultValue(Settings::Server::MacScrollPointsPerNotch).toDouble();
+  m_macPreciseScroll = Settings::defaultValue(Settings::Server::MacPreciseScroll).toBool();
   m_relativeMouseMoves = Settings::defaultValue(Settings::Server::RelativeMouseMoves).toBool();
   m_win32keepForeground = Settings::defaultValue(Settings::Server::Win32KeepForeground).toBool();
   m_enableSwitchDelay = Settings::defaultValue(Settings::Server::EnableSwitchDelay).toBool();
@@ -603,6 +665,9 @@ bool ServerConfigDialog::isGeneralConfigModified() const
          m_switchDelay != Settings::value(Settings::Server::SwitchDelay).toInt() ||
          m_enableSwitchDoubleTap != Settings::value(Settings::Server::EnableSwitchDoubleTap).toBool() ||
          m_switchDoubleTap != Settings::value(Settings::Server::SwitchDoubleTap).toInt() ||
+         m_pointerScale != Settings::value(Settings::Server::PointerScale).toDouble() ||
+         m_macScrollPointsPerNotch != Settings::value(Settings::Server::MacScrollPointsPerNotch).toDouble() ||
+         m_macPreciseScroll != Settings::value(Settings::Server::MacPreciseScroll).toBool() ||
          m_relativeMouseMoves != Settings::value(Settings::Server::RelativeMouseMoves).toBool() ||
          m_win32keepForeground != Settings::value(Settings::Server::Win32KeepForeground).toBool() ||
          m_disableLockToComputer != Settings::value(Settings::Server::DisableLockToComputer).toBool() ||
@@ -622,6 +687,9 @@ bool ServerConfigDialog::isGeneralConfigDefault() const
          m_switchDelay == Settings::defaultValue(Settings::Server::SwitchDelay).toInt() &&
          m_enableSwitchDoubleTap == Settings::defaultValue(Settings::Server::EnableSwitchDoubleTap).toBool() &&
          m_switchDoubleTap == Settings::defaultValue(Settings::Server::SwitchDoubleTap).toInt() &&
+         m_pointerScale == Settings::defaultValue(Settings::Server::PointerScale).toDouble() &&
+         m_macScrollPointsPerNotch == Settings::defaultValue(Settings::Server::MacScrollPointsPerNotch).toDouble() &&
+         m_macPreciseScroll == Settings::defaultValue(Settings::Server::MacPreciseScroll).toBool() &&
          m_relativeMouseMoves == Settings::defaultValue(Settings::Server::RelativeMouseMoves).toBool() &&
          m_win32keepForeground == Settings::defaultValue(Settings::Server::Win32KeepForeground).toBool() &&
          m_disableLockToComputer == Settings::defaultValue(Settings::Server::DisableLockToComputer).toBool() &&

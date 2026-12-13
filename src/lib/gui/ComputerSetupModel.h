@@ -53,6 +53,18 @@ public:
   QStringList mimeTypes() const override;
   QMimeData *mimeData(const QModelIndexList &indexes) const override;
   bool isFull() const;
+  const ComputerList &computers() const
+  {
+    return m_computers;
+  }
+  ComputerList &computers()
+  {
+    return m_computers;
+  }
+  void notifyComputersChanged()
+  {
+    Q_EMIT computersChanged();
+  }
 
 Q_SIGNALS:
   void computersChanged();

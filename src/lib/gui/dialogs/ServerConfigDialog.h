@@ -29,6 +29,7 @@ public:
   ServerConfigDialog(QWidget *parent, ServerConfig &config);
   ~ServerConfigDialog() override;
   bool addClient(const QString &clientName);
+  void setDisplayTopology(const QString &name, const QByteArray &data);
   void message(const QString &message)
   {
     m_message = message;
@@ -90,7 +91,7 @@ private:
   void loadFromConfig();
   void resetFromSettings();
   void refreshControls();
-  void initConnections() const;
+  void initConnections();
   void updateControls() const;
   void restoreFromDefaults();
   void setServerConfig();
@@ -109,6 +110,9 @@ private:
   int m_switchDelay;
   int m_switchDoubleTap;
   uint m_clipboardSize;
+  double m_pointerScale = 1;
+  double m_macScrollPointsPerNotch = 40;
+  bool m_macPreciseScroll = false;
   bool m_relativeMouseMoves;
   bool m_enableSwitchDelay;
   bool m_enableSwitchDoubleTap;

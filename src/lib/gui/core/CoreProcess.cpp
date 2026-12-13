@@ -6,6 +6,10 @@
  */
 
 #include "CoreProcess.h"
+#include "common/DisplayTopology.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 #include "common/ExitCodes.h"
 #include "gui/ipc/CoreIpcClient.h"
@@ -463,6 +467,7 @@ void CoreProcess::start(std::optional<ProcessMode> processModeOption)
             m_coreIpcClient = nullptr;
           }
 
+          m_detailedTopologies.clear();
           m_coreIpcClient = new ipc::CoreIpcClient(this);
 
           // queued so a modal dialog opened by a handler can't block readyRead and strand later messages
@@ -470,7 +475,8 @@ void CoreProcess::start(std::optional<ProcessMode> processModeOption)
               m_coreIpcClient, &ipc::CoreIpcClient::commandReceived, this, &CoreProcess::onCoreIpcMessageReceived,
               Qt::QueuedConnection
           );
-          connect(m_coreIpcClient, &ipc::CoreIpcClient::connected, this, [] {
+          connect(m_coreIpcClient, &ipc::CoreIpcClient::connected, this, [this] {
+            m_coreIpcClient->requestDisplayTopologies();
             qDebug("connected to core ipc server");
           });
           connect(m_coreIpcClient, &ipc::CoreIpcClient::connectionFailed, this, [] {
@@ -626,7 +632,29 @@ void CoreProcess::setProcessState(ProcessState state)
 
 void CoreProcess::onCoreIpcMessageReceived(const QString &command, const QString &args)
 {
-  if (command == "connectionState") {
+  if (command == "resetDisplayTopology") {
+    const auto name = QString::fromUtf8(QByteArray::fromBase64(args.toLatin1(), QByteArray::Base64UrlEncoding));
+    m_detailedTopologies.remove(name);
+  } else if (command == "displayTopology") {
+    if (args.size() > 100000)
+      return;
+    const auto report =
+        QJsonDocument::fromJson(QByteArray::fromBase64(args.toLatin1(), QByteArray::Base64UrlEncoding)).object();
+    const auto name = report["computer"].toString();
+    const auto data = QJsonDocument(report["displays"].toArray()).toJson(QJsonDocument::Compact);
+    deskflow::DisplayList displays;
+    if (name.isEmpty() || !deskflow::decodeDisplays(data, displays))
+      return;
+    // A DINF during resize must not overwrite detailed topology from the same peer.
+    if (report["fallback"].toBool() && m_detailedTopologies.contains(name))
+      return;
+    if (!report["fallback"].toBool())
+      m_detailedTopologies.insert(name);
+    if (m_displayTopologies.value(name) == data)
+      return;
+    m_displayTopologies[name] = data;
+    Q_EMIT displayTopologyChanged(name, data);
+  } else if (command == "connectionState") {
     const auto metaEnum = QMetaEnum::fromType<ConnectionState>();
     bool ok = false;
     const auto state = static_cast<ConnectionState>(metaEnum.keyToValue(args.toUtf8().constData(), &ok));

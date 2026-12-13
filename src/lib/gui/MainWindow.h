@@ -32,6 +32,7 @@ class QLocalServer;
 class DeskflowApplication;
 class LogDock;
 class StatusBar;
+class UpdateDialog;
 
 namespace Ui {
 class MainWindow;
@@ -96,7 +97,8 @@ private:
 
   void clearSettings();
   void openAboutDialog();
-  void openGetNewVersionUrl() const;
+  void showUpdateDialog(bool checkNow);
+  void handleUpdateInstallationStarted();
   void openSettings();
   void startCore();
   void stopCore();
@@ -184,6 +186,7 @@ private:
 
   LogDock *m_logDock;
   StatusBar *m_statusBar = nullptr;
+  UpdateDialog *m_updateDialog = nullptr;
 
   // Window Menu
   QMenu *m_menuFile = nullptr;
@@ -202,6 +205,7 @@ private:
   QAction *m_actionRestartCore = nullptr;
   QAction *m_actionStopCore = nullptr;
   QAction *m_actionShowHelp = nullptr;
+  QAction *m_actionCheckUpdate = nullptr;
 
   // Network monitoring
   NetworkMonitor *m_networkMonitor = nullptr;

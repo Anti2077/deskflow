@@ -116,6 +116,9 @@ public:
     inline static const auto GridWidth = QStringLiteral("server/gridWidth");
     inline static const auto Heartbeat = QStringLiteral("server/heartbeat");
     inline static const auto Protocol = QStringLiteral("server/protocol");
+    inline static const auto PointerScale = QStringLiteral("server/pointerScale");
+    inline static const auto MacPreciseScroll = QStringLiteral("server/macPreciseScroll");
+    inline static const auto MacScrollPointsPerNotch = QStringLiteral("server/macScrollPointsPerNotch");
     inline static const auto RelativeMouseMoves = QStringLiteral("server/relativeMouseMoves");
     inline static const auto SwitchDelay = QStringLiteral("server/switchDelay");
     inline static const auto SwitchDoubleTap = QStringLiteral("server/switchDoubleTap");
@@ -333,6 +336,9 @@ private:
     , Server::GridWidth
     , Server::Heartbeat
     , Server::Protocol
+    , Server::PointerScale
+    , Server::MacPreciseScroll
+    , Server::MacScrollPointsPerNotch
     , Server::RelativeMouseMoves
     , Server::SwitchDelay
     , Server::SwitchDoubleTap
@@ -363,6 +369,7 @@ private:
     , Server::EnableSwitchDelay
     , Server::EnableSwitchDoubleTap
     , Server::ExternalConfig
+    , Server::MacPreciseScroll
     , Server::RelativeMouseMoves
     , Server::XdpClipboardRetried
   };

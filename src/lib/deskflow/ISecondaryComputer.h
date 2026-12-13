@@ -9,6 +9,7 @@
 #pragma once
 
 #include "common/Coordinate.h"
+#include "common/InputDelta.h"
 #include "common/Settings.h"
 #include "deskflow/MouseTypes.h"
 
@@ -23,9 +24,9 @@ public:
   ISecondaryComputer()
   {
     m_invertYScroll = Settings::value(Settings::Client::InvertYScroll).toBool();
-    m_yScrollScale = std::clamp(Settings::value(Settings::Client::YScrollScale).toDouble(), 0.1, 10.0);
+    m_yScrollScale = deskflow::inputScale(Settings::value(Settings::Client::YScrollScale).toDouble());
     m_invertXScroll = Settings::value(Settings::Client::InvertXScroll).toBool();
-    m_xScrollScale = std::clamp(Settings::value(Settings::Client::XScrollScale).toDouble(), 0.1, 10.0);
+    m_xScrollScale = deskflow::inputScale(Settings::value(Settings::Client::XScrollScale).toDouble());
   }
 
   virtual ~ISecondaryComputer() = default;
@@ -65,12 +66,20 @@ public:
    */
   ScrollDelta applyScrollModifier(ScrollDelta delta) const
   {
-    delta.y = static_cast<int32_t>(m_invertYScroll ? delta.y * -m_yScrollScale : delta.y * m_yScrollScale);
-    delta.x = static_cast<int32_t>(m_invertXScroll ? delta.x * -m_xScrollScale : delta.x * m_xScrollScale);
+    delta.y = m_yScrollDelta.apply(delta.y, m_invertYScroll ? -m_yScrollScale : m_yScrollScale);
+    delta.x = m_xScrollDelta.apply(delta.x, m_invertXScroll ? -m_xScrollScale : m_xScrollScale);
     return delta;
   }
 
+  void resetScrollModifiers() const
+  {
+    m_xScrollDelta.reset();
+    m_yScrollDelta.reset();
+  }
+
 private:
+  mutable deskflow::InputDelta m_xScrollDelta;
+  mutable deskflow::InputDelta m_yScrollDelta;
   /**
    * @brief this member is used to modify the verical scroll direction.
    * It is used in the applyScrollModifier method

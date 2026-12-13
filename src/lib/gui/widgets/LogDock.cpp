@@ -46,6 +46,14 @@ LogDock::LogDock(QWidget *parent)
   auto titleWidget = new QWidget(this);
   titleWidget->installEventFilter(this);
 
+  // Display-only names so the shared theme can style the dock.
+  setObjectName(QStringLiteral("logDock"));
+  titleWidget->setObjectName(QStringLiteral("logDockTitle"));
+  m_lblTitle->setObjectName(QStringLiteral("logDockTitleLabel"));
+  m_btnFloat->setObjectName(QStringLiteral("logDockButton"));
+  m_btnClose->setObjectName(QStringLiteral("logDockButton"));
+  m_searchWidget->setObjectName(QStringLiteral("logSearch"));
+
   auto titleLayout = new QHBoxLayout(titleWidget);
   titleLayout->addWidget(m_lblTitle, Qt::AlignLeft | Qt::AlignVCenter);
   titleLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Fixed));
@@ -55,12 +63,13 @@ LogDock::LogDock(QWidget *parent)
   setTitleBarWidget(titleWidget);
 
   auto bodyWidget = new QWidget(this);
+  bodyWidget->setObjectName(QStringLiteral("logDockBody"));
   auto bodyLayout = new QVBoxLayout(bodyWidget);
   bodyLayout->addWidget(m_textLog);
   setWidget(bodyWidget);
 
   setFeatures(QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetFloatable);
-  setAllowedAreas(Qt::BottomDockWidgetArea);
+
 }
 
 void LogDock::appendLine(const QString &msg)

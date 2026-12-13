@@ -16,6 +16,7 @@
 #include "gui/MainWindow.h"
 #include "gui/Messages.h"
 #include "gui/StyleUtils.h"
+#include "gui/Theme.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -125,6 +126,9 @@ int main(int argc, char *argv[])
 
   // Sets the fallback icon path and fallback theme
   updateIconTheme();
+
+  // Shared look of the GUI (type scale, cards, primary button)
+  applyApplicationTheme();
 
   qInstallMessageHandler(deskflow::gui::messages::messageHandler);
   qInfo("%s v%s", kAppName, kDisplayVersion);

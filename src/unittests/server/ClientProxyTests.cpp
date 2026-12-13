@@ -5,6 +5,10 @@
  */
 
 #include "ClientProxyTests.h"
+#include "common/DisplayTopology.h"
+#include "deskflow/DeskflowException.h"
+#include "deskflow/ProtocolUtil.h"
+#include <cstring>
 
 #include "../deskflow/MockEventQueue.h"
 #include "deskflow/AppUtil.h"
@@ -14,6 +18,7 @@
 #include "server/ClientProxy1_6.h"
 #include "server/ClientProxy1_7.h"
 #include "server/ClientProxy1_8.h"
+#include "server/ClientProxy1_9.h"
 
 #include <memory>
 #include <string>
@@ -62,9 +67,17 @@ public:
   {
   }
 
-  uint32_t read(void *, uint32_t) override
+  void feed(QByteArray input)
   {
-    return 0;
+    m_input = input;
+  }
+  uint32_t read(void *buffer, uint32_t n) override
+  {
+    const auto count = std::min(qsizetype(n), m_input.size());
+    if (buffer)
+      std::memcpy(buffer, m_input.constData(), count);
+    m_input.remove(0, count);
+    return uint32_t(count);
   }
 
   void flush() override
@@ -96,6 +109,7 @@ public:
 
 private:
   QByteArray m_buffer;
+  QByteArray m_input;
 };
 
 std::unique_ptr<ClientProxy> makeProxy(int minor, deskflow::IStream *stream, IEventQueue *events)
@@ -120,11 +134,28 @@ std::unique_ptr<ClientProxy> makeProxy(int minor, deskflow::IStream *stream, IEv
   case 8:
     proxy = std::make_unique<ClientProxy1_8>("client", stream, server, events);
     break;
+  case 9:
+    proxy = std::make_unique<ClientProxy1_9>("client", stream, server, events);
+    break;
   default:
     break;
   }
   return proxy;
 }
+
+class TopologyProxy : public ClientProxy1_9
+{
+public:
+  using ClientProxy1_9::ClientProxy1_9;
+  bool receive()
+  {
+    return parseMessage(reinterpret_cast<const uint8_t *>(kMsgDDisplays));
+  }
+  void tick()
+  {
+    requestDisplays();
+  }
+};
 
 struct ProxyUnderTest
 {
@@ -166,6 +197,7 @@ void ClientProxyTests::keyDown_data()
   QTest::newRow("1.6") << 6 << "DKDN" + QByteArray::fromHex("0061 0000 001e");
   QTest::newRow("1.7") << 7 << "DKDN" + QByteArray::fromHex("0061 0000 001e");
   QTest::newRow("1.8") << 8 << "DKDL" + QByteArray::fromHex("0061 0000 001e 00000002") + "en";
+  QTest::newRow("1.9") << 9 << "DKDL" + QByteArray::fromHex("0061 0000 001e 00000002") + "en";
 }
 
 void ClientProxyTests::keyDown()
@@ -188,6 +220,7 @@ void ClientProxyTests::keyRepeat_data()
   QTest::newRow("1.6") << 6 << "DKRP" + QByteArray::fromHex("0061 0000 0003 001e");
   QTest::newRow("1.7") << 7 << "DKRP" + QByteArray::fromHex("0061 0000 0003 001e");
   QTest::newRow("1.8") << 8 << "DKRP" + QByteArray::fromHex("0061 0000 0003 001e 00000002") + "en";
+  QTest::newRow("1.9") << 9 << "DKRP" + QByteArray::fromHex("0061 0000 0003 001e 00000002") + "en";
 }
 
 void ClientProxyTests::keyRepeat()
@@ -210,6 +243,7 @@ void ClientProxyTests::keyUp_data()
   QTest::newRow("1.6") << 6 << "DKUP" + QByteArray::fromHex("0061 0000 001e");
   QTest::newRow("1.7") << 7 << "DKUP" + QByteArray::fromHex("0061 0000 001e");
   QTest::newRow("1.8") << 8 << "DKUP" + QByteArray::fromHex("0061 0000 001e");
+  QTest::newRow("1.9") << 9 << "DKUP" + QByteArray::fromHex("0061 0000 001e");
 }
 
 void ClientProxyTests::keyUp()
@@ -220,6 +254,29 @@ void ClientProxyTests::keyUp()
   ProxyUnderTest test(minor);
   test.proxy->keyUp(kKey, kMask, kButton);
   QCOMPARE(test.stream->take(), expected);
+}
+
+void ClientProxyTests::displayTopologyNegotiationAndValidation()
+{
+  MockEventQueue events;
+  auto *stream = new CapturingStream;
+  TopologyProxy proxy("client", stream, reinterpret_cast<Server *>(0x1), &events);
+  QVERIFY(stream->take().contains("QMON"));
+  proxy.tick();
+  QCOMPARE(stream->take(), QByteArray("QMON"));
+  std::string payload = deskflow::encodeDisplays({{"portrait", QRectF(-1080, 0, 1080, 1920), true}}).toStdString();
+  ProtocolUtil::writef(stream, kMsgDDisplays, &payload);
+  auto packet = stream->take();
+  QVERIFY(packet.startsWith("DMON"));
+  stream->feed(packet.mid(4));
+  QVERIFY(proxy.receive());
+  payload = "[{\"name\":\"bad\",\"x\":0,\"y\":0,\"w\":0,\"h\":1080}]";
+  ProtocolUtil::writef(stream, kMsgDDisplays, &payload);
+  stream->feed(stream->take().mid(4));
+  QVERIFY_THROWS_EXCEPTION(BadClientException, proxy.receive());
+  auto *oldStream = new CapturingStream;
+  ClientProxy1_8 oldProxy("old", oldStream, reinterpret_cast<Server *>(0x1), &events);
+  QVERIFY(!oldStream->take().contains("QMON"));
 }
 
 QTEST_MAIN(ClientProxyTests)

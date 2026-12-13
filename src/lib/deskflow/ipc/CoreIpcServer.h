@@ -8,6 +8,7 @@
 
 #include "IpcServer.h"
 
+#include <QMap>
 #include <QObject>
 #include <QSet>
 
@@ -23,9 +24,13 @@ public:
   explicit CoreIpcServer(QObject *parent);
 
   static CoreIpcServer &instance();
+  static CoreIpcServer *instanceOrNull();
+  void publishDisplayTopology(const QString &args);
+  void resetDisplayTopology(const QString &name);
 
 private:
   void processCommand(QLocalSocket *clientSocket, const QString &command, const QStringList &parts) override;
+  QMap<QString, QString> m_displayReports;
 };
 
 } // namespace deskflow::core::ipc
