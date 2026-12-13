@@ -16,11 +16,17 @@
 #include "gui/TlsUtility.h"
 #include "gui/core/NetworkMonitor.h"
 #include "gui/widgets/SettingsDialogButtonBox.h"
+#include "kit/Filter.h"
+#include "kit/Roles.h"
+#include "kit/ScrollPage.h"
+#include "kit/SearchField.h"
+#include "kit/SidebarNav.h"
 
 #include <QComboBox>
 #include <QDir>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QVBoxLayout>
 
 using namespace deskflow::gui;
 
@@ -32,8 +38,9 @@ SettingsDialog::SettingsDialog(QWidget *parent, const ServerConfig &serverConfig
 {
 
   ui->setupUi(this);
-  layout()->addWidget(m_buttonBox);
-  ui->tabWidget->setCurrentIndex(0);
+  kit::applyRoleNames(this);
+  ui->footerLayout->addWidget(m_buttonBox);
+  buildNavigation();
 
   // these are enabled by the control next to them
   ui->lineCommandEnter->setEnabled(false);
@@ -55,10 +62,6 @@ SettingsDialog::SettingsDialog(QWidget *parent, const ServerConfig &serverConfig
   ui->rbIconMono->setIcon(QIcon::fromTheme(QStringLiteral("%1-symbolic").arg(kRevFqdnName)));
   ui->rbIconColorful->setIcon(QIcon::fromTheme(kRevFqdnName));
 
-  // force the first tab, since qt creator sets the active tab as the last one
-  // the developer was looking at, and it's easy to accidentally save that.
-  ui->tabWidget->setCurrentIndex(0);
-
   // Populate the list of IP addresses
   const auto validAddresses = NetworkMonitor::validAddresses();
   for (const auto &address : validAddresses) {
@@ -75,11 +78,6 @@ SettingsDialog::SettingsDialog(QWidget *parent, const ServerConfig &serverConfig
 
   loadFromConfig();
   logLevelChanged();
-
-  adjustSize();
-  QApplication::processEvents();
-  setFixedHeight(height());
-  setWindowFlags((windowFlags() | Qt::CustomizeWindowHint) & ~Qt::WindowMinMaxButtonsHint);
 
   setButtonBoxEnabledButtons();
   initConnections();
@@ -396,7 +394,7 @@ void SettingsDialog::updateControls()
   if (!Settings::isPortableMode()) {
     ui->groupService->setEnabled(writable);
     ui->cbElevateDaemon->setEnabled(writable && serviceChecked);
-  } else if (ui->groupService->isVisibleTo(ui->tabAdvanced)) {
+  } else {
     ui->groupService->setVisible(false);
   }
 
@@ -539,3 +537,59 @@ void SettingsDialog::setButtonBoxEnabledButtons() const
 }
 
 SettingsDialog::~SettingsDialog() = default;
+
+void SettingsDialog::buildNavigation()
+{
+  m_nav = new kit::SidebarNav(ui->navHost);
+  if (auto *hostLayout = new QVBoxLayout(ui->navHost)) {
+    hostLayout->setContentsMargins(0, 0, 0, 0);
+    hostLayout->addWidget(m_nav);
+  }
+
+  kit::wrapPageInScrollArea(ui->pagesStack, ui->tabGeneral);
+  kit::wrapPageInScrollArea(ui->pagesStack, ui->tabWindow);
+  kit::wrapPageInScrollArea(ui->pagesStack, ui->tabLog);
+  kit::wrapPageInScrollArea(ui->pagesStack, ui->tabNetwork);
+  kit::wrapPageInScrollArea(ui->pagesStack, ui->tabAdvanced);
+
+  m_pages.insert(QStringLiteral("general"), ui->tabGeneral);
+  m_pages.insert(QStringLiteral("window"), ui->tabWindow);
+  m_pages.insert(QStringLiteral("log"), ui->tabLog);
+  m_pages.insert(QStringLiteral("network"), ui->tabNetwork);
+  m_pages.insert(QStringLiteral("advanced"), ui->tabAdvanced);
+
+  m_nav->addItem(QStringLiteral("general"), tr("General"), QStringLiteral("preferences-system"));
+  m_nav->addItem(QStringLiteral("window"), tr("Window"), QStringLiteral("preferences-system-windows"));
+  m_nav->addItem(QStringLiteral("log"), tr("Log"), QStringLiteral("text-x-generic"));
+  m_nav->addItem(QStringLiteral("network"), tr("Network"), QStringLiteral("network-wired"));
+  m_nav->addItem(QStringLiteral("advanced"), tr("Advanced"), QStringLiteral("preferences-other"));
+  m_nav->addStretch();
+  m_nav->setCurrentId(QStringLiteral("general"));
+
+  m_search = new kit::SearchField(ui->searchHost);
+  if (auto *searchLayout = new QVBoxLayout(ui->searchHost)) {
+    searchLayout->setContentsMargins(0, 0, 0, 0);
+    searchLayout->addWidget(m_search);
+  }
+
+  connect(m_nav, &kit::SidebarNav::currentChanged, this, &SettingsDialog::showPage);
+  connect(m_search, &QLineEdit::textChanged, this, &SettingsDialog::applySearch);
+
+  showPage(QStringLiteral("general"));
+}
+
+void SettingsDialog::showPage(const QString &id)
+{
+  const auto page = m_pages.value(id, nullptr);
+  if (!page)
+    return;
+
+  ui->pagesStack->setCurrentWidget(kit::hostOf(page));
+  applySearch(m_search ? m_search->text() : QString());
+}
+
+void SettingsDialog::applySearch(const QString &text)
+{
+  if (auto *page = kit::pageOf(ui->pagesStack->currentWidget()))
+    kit::applyFilter(page, text);
+}

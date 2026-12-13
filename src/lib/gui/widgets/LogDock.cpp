@@ -69,7 +69,6 @@ LogDock::LogDock(QWidget *parent)
   setWidget(bodyWidget);
 
   setFeatures(QDockWidget::DockWidgetClosable | QDockWidget::DockWidgetFloatable);
-
 }
 
 void LogDock::appendLine(const QString &msg)

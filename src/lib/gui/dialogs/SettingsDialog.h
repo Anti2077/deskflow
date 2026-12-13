@@ -8,10 +8,18 @@
 
 #pragma once
 #include <QDialog>
+#include <QHash>
+#include <QString>
 
 #include "gui/config/ServerConfig.h"
 
 class SettingsDialogButtonBox;
+class QWidget;
+
+namespace deskflow::gui::kit {
+class SearchField;
+class SidebarNav;
+} // namespace deskflow::gui::kit
 
 namespace Ui {
 class SettingsDialog;
@@ -83,8 +91,20 @@ private:
    */
   void setButtonBoxEnabledButtons() const;
 
+  /// @brief Builds the sidebar navigation and the search box.
+  void buildNavigation();
+
+  /// @brief Shows the page that belongs to @p id.
+  void showPage(const QString &id);
+
+  /// @brief Hides the rows of the current page that do not match @p text.
+  void applySearch(const QString &text);
+
   bool m_interfaceSetOnLoad = false;
   std::unique_ptr<Ui::SettingsDialog> ui;
   const ServerConfig &m_serverConfig;
   SettingsDialogButtonBox *m_buttonBox = nullptr;
+  deskflow::gui::kit::SidebarNav *m_nav = nullptr;
+  deskflow::gui::kit::SearchField *m_search = nullptr;
+  QHash<QString, QWidget *> m_pages;
 };

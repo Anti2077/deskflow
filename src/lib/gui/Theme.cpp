@@ -15,6 +15,566 @@ namespace deskflow::gui {
 
 namespace {
 
+const char *const kStyleSheet = R"CSS(
+QDialog,
+QMainWindow {
+  background-color: @window@;
+}
+
+QWidget#kitSidebar {
+  background-color: @sidebar@;
+  border-right: 1px solid @border@;
+}
+
+QWidget#kitSidebarNav {
+  background-color: transparent;
+}
+
+QLabel#kitNavSection {
+  color: @muted@;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 14px 12px 4px 12px;
+}
+
+QPushButton#kitNavItem {
+  background-color: transparent;
+  border: none;
+  border-radius: 9px;
+  color: @text@;
+  font-size: 13px;
+  padding: 0px 12px;
+  text-align: left;
+}
+
+QPushButton#kitNavItem:hover {
+  background-color: @hover@;
+}
+
+QPushButton#kitNavItem:checked {
+  background-color: @accentSoft@;
+  color: @text@;
+  font-weight: 600;
+}
+
+QPushButton#kitNavItem:disabled {
+  color: @muted@;
+}
+
+QLabel#kitPageTitle {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+QLabel#kitPageDescription,
+QLabel#kitRowDescription,
+QLabel#kitCardDescription {
+  color: @muted@;
+  font-size: 12px;
+}
+
+QLabel#kitCardTitle,
+QLabel#kitRowTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+QLabel#kitSectionLabel {
+  color: @muted@;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+QFrame#kitCard,
+QFrame#modeCard,
+QFrame#serverOptions,
+QFrame#clientOptions {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 14px;
+}
+
+QFrame#kitCardFlat {
+  background-color: transparent;
+  border: none;
+}
+
+QFrame#kitSeparator,
+QFrame#serverSeparator,
+QFrame#clientSeparator {
+  background-color: @border@;
+  border: none;
+  max-height: 1px;
+}
+
+QWidget#kitRow {
+  background-color: transparent;
+}
+
+QWidget#kitRowHeader {
+  background-color: transparent;
+}
+
+QPushButton#kitPrimary {
+  background-color: @accent@;
+  border: 1px solid @accentPressed@;
+  border-radius: 10px;
+  color: @onAccent@;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 22px;
+}
+
+QPushButton#kitPrimary:hover {
+  background-color: @accentHover@;
+}
+
+QPushButton#kitPrimary:pressed {
+  background-color: @accentPressed@;
+}
+
+QPushButton#kitPrimary:disabled {
+  background-color: @track@;
+  border-color: @track@;
+  color: @muted@;
+}
+
+QPushButton#kitSecondary {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 10px;
+  color: @text@;
+  padding: 6px 14px;
+}
+
+QPushButton#kitSecondary:hover {
+  background-color: @hover@;
+}
+
+QPushButton#kitSecondary:pressed {
+  background-color: @pressed@;
+}
+
+QPushButton#kitSecondary:disabled {
+  color: @muted@;
+  border-color: @border@;
+}
+
+QPushButton#kitQuiet {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+QPushButton#kitQuiet:hover {
+  background-color: @hover@;
+}
+
+QPushButton#kitLink {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  color: @accent@;
+  padding: 4px 10px;
+  text-align: left;
+}
+
+QPushButton#kitLink:hover {
+  background-color: @accentSoft@;
+}
+
+QPushButton#kitDanger {
+  background-color: transparent;
+  border: 1px solid @dangerBorder@;
+  border-radius: 10px;
+  color: @danger@;
+  padding: 6px 14px;
+}
+
+QPushButton#kitDanger:hover {
+  background-color: @dangerSoft@;
+}
+
+QWidget#kitSegmented {
+  background-color: @track@;
+  border-radius: 10px;
+}
+
+QRadioButton#kitSegment {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: @muted@;
+  font-size: 13px;
+  padding: 6px 18px;
+}
+
+QRadioButton#kitSegment::indicator {
+  width: 0px;
+  height: 0px;
+}
+
+QRadioButton#kitSegment:hover {
+  color: @text@;
+}
+
+QRadioButton#kitSegment:checked {
+  background-color: @card@;
+  border: 1px solid @border@;
+  color: @text@;
+  font-weight: 600;
+}
+
+QLineEdit#kitSearch {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 9px;
+  padding: 4px 10px;
+}
+
+QLineEdit#kitSearch:focus {
+  border-color: @accent@;
+}
+
+QCheckBox#kitSwitch::indicator,
+QGroupBox::indicator {
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: @track@;
+  border: 1px solid @border@;
+}
+
+QCheckBox#kitSwitch::indicator:checked,
+QGroupBox::indicator:checked {
+  background-color: @accent@;
+  border-color: @accent@;
+}
+
+QCheckBox#kitSwitch::indicator:disabled,
+QGroupBox::indicator:disabled {
+  background-color: @hover@;
+  border-color: @border@;
+}
+
+QLabel#kitStatusPillRunning {
+  background-color: @successSoft@;
+  border-radius: 9px;
+  color: @success@;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+QLabel#kitStatusPillStopped {
+  background-color: @track@;
+  border-radius: 9px;
+  color: @muted@;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+QLabel#kitStatusPillWarning {
+  background-color: @warningSoft@;
+  border-radius: 9px;
+  color: @warning@;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+QGroupBox {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 14px;
+  font-weight: 600;
+  margin-top: 18px;
+  padding: 14px;
+}
+
+QGroupBox::title {
+  left: 14px;
+  padding: 0px 6px;
+  subcontrol-origin: margin;
+}
+
+QWidget#logDockTitle {
+  background-color: @sidebar@;
+  border-top: 1px solid @border@;
+}
+
+QLabel#logDockTitleLabel {
+  color: @muted@;
+  font-size: 11px;
+  font-weight: 600;
+  padding-left: 12px;
+}
+
+QPushButton#logDockButton,
+QWidget#logSearch QPushButton {
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+}
+
+QPushButton#logDockButton:hover,
+QWidget#logSearch QPushButton:hover {
+  background-color: @hover@;
+}
+
+QWidget#logSearch QLineEdit {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 7px;
+  padding: 2px 8px;
+}
+
+QWidget#logDockBody,
+QWidget#logDockBody QAbstractScrollArea,
+QWidget#logDockBody QPlainTextEdit,
+QWidget#logDockBody QTextEdit {
+  background-color: @consoleBg@;
+  border: none;
+  color: @consoleText@;
+  font-family: monospace;
+}
+
+QWidget#statusBar {
+  background-color: @sidebar@;
+  border-top: 1px solid @border@;
+}
+
+QLabel#statusLabel {
+  color: @muted@;
+  font-size: 12px;
+}
+
+QPushButton#statusButton {
+  background-color: transparent;
+  border: none;
+  border-radius: 7px;
+  color: @text@;
+  padding: 3px 8px;
+}
+
+QPushButton#statusButton:hover {
+  background-color: @hover@;
+}
+
+QLineEdit,
+QComboBox,
+QSpinBox,
+QDoubleSpinBox,
+QPlainTextEdit,
+QTextEdit {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 8px;
+  padding: 3px 8px;
+  selection-background-color: @accent@;
+}
+
+QLineEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+  border-color: @accent@;
+}
+
+QLineEdit:disabled,
+QComboBox:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled {
+  color: @muted@;
+}
+
+QComboBox::drop-down {
+  border: none;
+  width: 22px;
+}
+
+QListWidget {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+QListWidget::item {
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+QListWidget::item:selected {
+  background-color: @accentSoft@;
+  color: @text@;
+}
+
+QPushButton {
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+
+QDialogButtonBox QPushButton {
+  min-width: 84px;
+}
+
+QScrollArea {
+  background-color: transparent;
+  border: none;
+}
+
+QScrollArea > QWidget > QWidget {
+  background-color: transparent;
+}
+
+QTabWidget::pane {
+  border: none;
+}
+
+QLabel#lblDialogTitle,
+QLabel#lblContentTitle {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+QLabel#lblContentSubtitle,
+QLabel#lblNoMode,
+QLabel#lblIpAddresses,
+QLabel#lblServerDesc,
+QLabel#lblServerExportDesc,
+QLabel#lblClientDesc,
+QLabel#lblClientConfigDesc {
+  color: @muted@;
+  font-size: 12px;
+}
+
+QLabel#lblComputerName {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+QLabel#modeTitle,
+QLabel#lblRowServerConfig,
+QLabel#lblRowServerExport,
+QLabel#lblRowClientHost,
+QLabel#lblRowClientConfig {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+QLabel#sidebarSectionLabel {
+  color: @muted@;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 10px 12px 2px 12px;
+}
+
+QPushButton#btnToggleCore {
+  background-color: @accent@;
+  border: 1px solid @accentPressed@;
+  border-radius: 12px;
+  color: @onAccent@;
+  font-size: 14px;
+  font-weight: 600;
+  icon-size: 0px;
+  padding: 0px 22px;
+}
+
+QPushButton#btnToggleCore:hover {
+  background-color: @accentHover@;
+}
+
+QPushButton#btnToggleCore:pressed {
+  background-color: @accentPressed@;
+}
+
+QPushButton#btnToggleCore:disabled {
+  background-color: @track@;
+  border-color: @track@;
+  color: @muted@;
+}
+
+QPushButton#btnRestartCore,
+QPushButton#btnSaveServerConfig {
+  background-color: @card@;
+  border: 1px solid @border@;
+  border-radius: 23px;
+  padding: 0px;
+}
+
+QPushButton#btnRestartCore:hover,
+QPushButton#btnSaveServerConfig:hover {
+  background-color: @hover@;
+}
+
+QPushButton#btnRestartCore:pressed,
+QPushButton#btnSaveServerConfig:pressed {
+  background-color: @pressed@;
+}
+
+QPushButton#btnRestartCore:disabled,
+QPushButton#btnSaveServerConfig:disabled {
+  border-color: @border@;
+  color: @muted@;
+}
+
+QPushButton#btnConfigureServer,
+QPushButton#btnConfigureClient,
+QPushButton#btnOpenSettings,
+QPushButton#btnCheckUpdates,
+QPushButton#btnAbout {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  color: @accent@;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+QPushButton#btnConfigureServer:hover,
+QPushButton#btnConfigureClient:hover,
+QPushButton#btnOpenSettings:hover,
+QPushButton#btnCheckUpdates:hover,
+QPushButton#btnAbout:hover {
+  background-color: @accentSoft@;
+}
+
+QPushButton#btnConfigureServer:disabled,
+QPushButton#btnConfigureClient:disabled,
+QPushButton#btnOpenSettings:disabled,
+QPushButton#btnCheckUpdates:disabled,
+QPushButton#btnAbout:disabled {
+  color: @muted@;
+}
+
+QPushButton#btnAppIcon,
+QPushButton#btnAppIcon:hover,
+QPushButton#btnAppIcon:pressed,
+QPushButton#btnEditName {
+  background-color: transparent;
+  border: none;
+  padding: 0px;
+}
+
+QPushButton#btnEditName {
+  border-radius: 14px;
+}
+
+QPushButton#btnEditName:hover {
+  background-color: @hover@;
+}
+
+QToolTip {
+  background-color: @card@;
+  border: 1px solid @border@;
+  color: @text@;
+  padding: 4px 8px;
+}
+)CSS";
+
 QString cssColor(const QColor &color)
 {
   return color.name(QColor::HexRgb);
@@ -52,315 +612,51 @@ void applyApplicationTheme()
 
   const QPalette palette = qApp->palette();
   const QColor window = palette.color(QPalette::Window);
-  const QColor base = palette.color(QPalette::Base);
+  const QColor card = palette.color(QPalette::Base);
   const QColor text = palette.color(QPalette::WindowText);
-  const QColor mid = palette.color(QPalette::Mid);
   const QColor accent = palette.color(QPalette::Highlight);
   const QColor onAccent = palette.color(QPalette::HighlightedText);
 
-  QString css = QStringLiteral(R"(
-QWidget#topLevelWidget,
-QWidget#sidebar {
-  background-color: @sidebar@;
-}
+  const QColor sidebar = mix(window, text, 0.04);
+  const QColor border = mix(window, text, 0.16);
+  const QColor muted = mix(window, text, 0.55);
+  const QColor hover = mix(window, text, 0.07);
+  const QColor pressed = mix(window, text, 0.13);
+  const QColor track = mix(window, text, 0.10);
+  const QString accentSoft = cssColor(accent, 0.16);
+  const QColor accentHover = mix(accent, QColor(Qt::white), 0.12);
+  const QColor accentPressed = mix(accent, QColor(Qt::black), 0.14);
+  const QColor danger = mix(QColor(0xd64545), window, 0.10);
+  const QString dangerBorder = cssColor(danger, 0.45);
+  const QString dangerSoft = cssColor(danger, 0.12);
+  const QColor success = mix(QColor(0x2f9e5f), window, 0.10);
+  const QString successSoft = cssColor(success, 0.16);
+  const QColor warning = mix(QColor(0xc2812a), window, 0.10);
+  const QString warningSoft = cssColor(warning, 0.16);
 
-QWidget#contentArea {
-  background-color: @sheet@;
-  border: 1px solid @sheetBorder@;
-  border-radius: 12px;
-}
+  QString css = QString::fromUtf8(kStyleSheet);
 
-QMainWindow::separator {
-  background-color: @hairline@;
-  width: 1px;
-  height: 1px;
-}
-
-QLabel#lblComputerName {
-  font-size: 13pt;
-  font-weight: 600;
-  padding-left: 2px;
-}
-
-QLabel#lblIpAddresses {
-  color: @secondary@;
-  font-size: 10pt;
-  padding-left: 2px;
-}
-
-QLabel#sidebarSectionLabel {
-  color: @tertiary@;
-  font-size: 10pt;
-  font-weight: 600;
-  padding: 10px 0px 4px 12px;
-}
-
-QRadioButton#rbModeServer,
-QRadioButton#rbModeClient {
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 13pt;
-  text-align: left;
-}
-
-QRadioButton#rbModeServer::indicator,
-QRadioButton#rbModeClient::indicator {
-  width: 0px;
-  height: 0px;
-}
-
-QRadioButton#rbModeServer:hover,
-QRadioButton#rbModeClient:hover {
-  background-color: @rowHover@;
-}
-
-QRadioButton#rbModeServer:checked,
-QRadioButton#rbModeClient:checked {
-  background-color: @accent@;
-  border-color: @accent@;
-  color: @onAccent@;
-  font-weight: 600;
-}
-
-QLabel#lblContentTitle {
-  font-size: 20pt;
-  font-weight: 600;
-}
-
-QLabel#modeTitle,
-QLabel#lblServerDesc,
-QLabel#lblClientDesc {
-  color: @secondary@;
-  font-size: 12pt;
-}
-
-QLabel#lblNoMode {
-  color: @tertiary@;
-  font-size: 12pt;
-}
-
-QLabel#lblRowServerConfig,
-QLabel#lblRowServerExport,
-QLabel#lblRowClientConfig,
-QLabel#m_pLabelServerName {
-  font-size: 12pt;
-}
-
-QFrame#serverCard,
-QFrame#clientCard {
-  background-color: @card@;
-  border: 1px solid @cardBorder@;
-  border-radius: 10px;
-}
-
-QFrame#lineServer,
-QFrame#lineClient {
-  background-color: @hairline@;
-  border: none;
-  max-height: 1px;
-}
-
-QPushButton#btnAppIcon,
-QPushButton#btnAppIcon:hover,
-QPushButton#btnAppIcon:pressed {
-  border: none;
-  background-color: transparent;
-  padding: 0px;
-}
-
-QPushButton#btnEditName {
-  border: none;
-  border-radius: 13px;
-  background-color: transparent;
-  padding: 0px;
-}
-
-QPushButton#btnEditName:hover {
-  background-color: @rowHover@;
-}
-
-QLineEdit#lineEditName,
-QComboBox#cbHostname {
-  background-color: @field@;
-  border: 1px solid @controlBorder@;
-  border-radius: 7px;
-  padding: 4px 10px;
-  font-size: 12pt;
-}
-
-QLineEdit#lineEditName:focus,
-QComboBox#cbHostname:focus {
-  border-color: @accent@;
-}
-
-QComboBox#cbHostname::drop-down {
-  border: none;
-  width: 22px;
-}
-QPushButton#btnConfigureServer,
-QPushButton#btnConfigureClient {
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: @accent@;
-  font-size: 12pt;
-  padding: 2px 10px;
-}
-
-QPushButton#btnConfigureServer:hover,
-QPushButton#btnConfigureClient:hover {
-  background-color: @accentSoft@;
-}
-
-QPushButton#btnConfigureServer:pressed,
-QPushButton#btnConfigureClient:pressed {
-  background-color: @accentSofter@;
-}
-
-QPushButton#btnSaveServerConfig,
-QPushButton#btnRestartCore {
-  background-color: @field@;
-  border: 1px solid @controlBorder@;
-  border-radius: 15px;
-  padding: 0px;
-}
-
-QPushButton#btnRestartCore {
-  border-radius: 22px;
-}
-
-QPushButton#btnSaveServerConfig:hover,
-QPushButton#btnRestartCore:hover {
-  background-color: @fieldHover@;
-}
-
-QPushButton#btnSaveServerConfig:pressed,
-QPushButton#btnRestartCore:pressed {
-  background-color: @fieldPressed@;
-}
-
-QPushButton#btnSaveServerConfig:disabled,
-QPushButton#btnRestartCore:disabled,
-QPushButton#btnConfigureServer:disabled,
-QPushButton#btnConfigureClient:disabled {
-  color: @tertiary@;
-  border-color: @hairline@;
-}
-
-QPushButton#btnToggleCore {
-  background-color: @accent@;
-  border: 1px solid @accentPressed@;
-  border-radius: 22px;
-  color: @onAccent@;
-  font-size: 14pt;
-  font-weight: 600;
-  padding: 0px 24px;
-  icon-size: 0px;
-}
-
-QPushButton#btnToggleCore:hover {
-  background-color: @accentHover@;
-}
-
-QPushButton#btnToggleCore:pressed {
-  background-color: @accentPressed@;
-}
-
-QPushButton#btnToggleCore:disabled {
-  background-color: @track@;
-  border-color: @track@;
-  color: @tertiary@;
-}
-
-QWidget#logDockTitle {
-  background-color: @logTitle@;
-  border-top: 1px solid @hairline@;
-}
-
-QLabel#logDockTitleLabel {
-  color: @secondary@;
-  font-size: 10pt;
-  font-weight: 600;
-  padding-left: 12px;
-}
-
-QPushButton#logDockButton,
-QWidget#logSearch QPushButton {
-  border: none;
-  background-color: transparent;
-  border-radius: 6px;
-}
-
-QPushButton#logDockButton:hover,
-QWidget#logSearch QPushButton:hover {
-  background-color: @rowHover@;
-}
-
-QWidget#logSearch QLineEdit {
-  background-color: @field@;
-  border: 1px solid @controlBorder@;
-  border-radius: 7px;
-  padding: 2px 8px;
-  font-size: 10pt;
-}
-
-QWidget#logDockBody {
-  background-color: @consoleBg@;
-}
-
-QWidget#logDockBody QPlainTextEdit {
-  background-color: @consoleBg@;
-  color: @consoleText@;
-  border: none;
-  padding: 8px 14px;
-  selection-background-color: @accent@;
-}
-
-QStatusBar#statusBar {
-  background-color: @sidebar@;
-  border-top: 1px solid @hairline@;
-}
-
-QLabel#statusLabel {
-  color: @secondary@;
-  font-size: 10pt;
-  padding-left: 8px;
-}
-
-QPushButton#statusButton {
-  border: none;
-  background-color: transparent;
-  border-radius: 6px;
-}
-
-QPushButton#statusButton:hover {
-  background-color: @rowHover@;
-}
-)");
-
-  setToken(css, "@sidebar@", cssColor(mix(window, mid, 0.10)));
-  setToken(css, "@sheet@", cssColor(base));
-  setToken(css, "@sheetBorder@", cssColor(mid, 0.26));
-  setToken(css, "@secondary@", cssColor(text, 0.62));
-  setToken(css, "@tertiary@", cssColor(text, 0.45));
-  setToken(css, "@hairline@", cssColor(mid, 0.32));
-  setToken(css, "@controlBorder@", cssColor(mid, 0.58));
-  setToken(css, "@rowHover@", cssColor(mid, 0.22));
+  setToken(css, "@window@", cssColor(window));
+  setToken(css, "@card@", cssColor(card));
+  setToken(css, "@sidebar@", cssColor(sidebar));
+  setToken(css, "@text@", cssColor(text));
+  setToken(css, "@muted@", cssColor(muted));
+  setToken(css, "@border@", cssColor(border));
+  setToken(css, "@hover@", cssColor(hover));
+  setToken(css, "@pressed@", cssColor(pressed));
+  setToken(css, "@track@", cssColor(track));
   setToken(css, "@accent@", cssColor(accent));
   setToken(css, "@onAccent@", cssColor(onAccent));
-  setToken(css, "@accentHover@", cssColor(accent.lighter(112)));
-  setToken(css, "@accentPressed@", cssColor(accent.darker(112)));
-  setToken(css, "@accentSoft@", cssColor(accent, 0.12));
-  setToken(css, "@accentSofter@", cssColor(accent, 0.22));
-  setToken(css, "@card@", cssColor(mix(window, base, 0.45)));
-  setToken(css, "@cardBorder@", cssColor(mid, 0.20));
-  setToken(css, "@field@", cssColor(base));
-  setToken(css, "@fieldHover@", cssColor(mix(base, mid, 0.12)));
-  setToken(css, "@fieldPressed@", cssColor(mix(base, mid, 0.24)));
-  setToken(css, "@track@", cssColor(mix(window, mid, 0.30)));
-  setToken(css, "@logTitle@", cssColor(mix(window, mid, 0.30)));
+  setToken(css, "@accentSoft@", accentSoft);
+  setToken(css, "@accentHover@", cssColor(accentHover));
+  setToken(css, "@accentPressed@", cssColor(accentPressed));
+  setToken(css, "@danger@", cssColor(danger));
+  setToken(css, "@dangerBorder@", dangerBorder);
+  setToken(css, "@dangerSoft@", dangerSoft);
+  setToken(css, "@success@", cssColor(success));
+  setToken(css, "@successSoft@", successSoft);
+  setToken(css, "@warning@", cssColor(warning));
+  setToken(css, "@warningSoft@", warningSoft);
   setToken(css, "@consoleBg@", QStringLiteral("#1d1f23"));
   setToken(css, "@consoleText@", QStringLiteral("#d5d9df"));
 

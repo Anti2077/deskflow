@@ -68,14 +68,16 @@ QByteArray encodeDisplays(const DisplayList &displays)
   QJsonArray array;
   for (const auto &display : displays) {
     const auto &g = display.geometry;
-    array.append(QJsonObject{
-        {"name", display.name},
-        {"x", g.x()},
-        {"y", g.y()},
-        {"w", g.width()},
-        {"h", g.height()},
-        {"primary", display.primary}
-    });
+    array.append(
+        QJsonObject{
+            {"name", display.name},
+            {"x", g.x()},
+            {"y", g.y()},
+            {"w", g.width()},
+            {"h", g.height()},
+            {"primary", display.primary}
+        }
+    );
   }
   return QJsonDocument(array).toJson(QJsonDocument::Compact);
 }

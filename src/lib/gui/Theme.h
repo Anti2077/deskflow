@@ -9,13 +9,14 @@
 namespace deskflow::gui {
 
 /**
- * @brief Applies the shared look of the GUI: type scale, grouped cards and the
- * primary action button.
+ * @brief Applies the shared look of the whole GUI.
  *
- * Every rule is scoped to an object name, so widgets that are not listed keep
- * the native appearance of the platform style. Colors are derived from the
- * current palette, which keeps light and dark mode correct without a second
- * stylesheet.
+ * One stylesheet drives every window: the sidebar navigation, the cards, the
+ * setting rows, the primary action, the log console and the standard controls.
+ * Rules are scoped by object name (kitSidebar, kitCard, kitRow, kitPrimary, ...)
+ * so a widget that is not named keeps the native appearance of the platform
+ * style. Colors come from the current palette, which keeps light and dark mode
+ * correct without a second stylesheet.
  */
 void applyApplicationTheme();
 

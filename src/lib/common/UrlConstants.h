@@ -18,7 +18,8 @@ const auto kUrlApp = QStringLiteral("https://%1").arg(kOrgDomain);
 const auto kUrlHelp = QStringLiteral("%1/help?%2").arg(kUrlApp, kUrlSourceQuery);
 const auto kUrlDownload = QStringLiteral("https://github.com/Anti2077/deskflow/releases");
 const auto kUrlWiki = QStringLiteral("%1/wiki?%2").arg(kUrlApp, kUrlSourceQuery);
-const auto kUrlUpdateCheck = QStringLiteral("https://github.com/Anti2077/deskflow/releases/download/fork-preview/update.json");
+const auto kUrlUpdateCheck =
+    QStringLiteral("https://github.com/Anti2077/deskflow/releases/download/fork-preview/update.json");
 
 #if defined(Q_OS_LINUX)
 const auto kUrlGnomeTrayFix = QStringLiteral("https://extensions.gnome.org/extension/615/appindicator-support/");

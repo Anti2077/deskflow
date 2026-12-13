@@ -41,9 +41,11 @@ public:
     setPen(Qt::NoPen);
     setFlags(ItemIsMovable | ItemIsSelectable);
     setCursor(Qt::OpenHandCursor);
-    setToolTip(QObject::tr("%1\n%2 display(s)\nDouble click to edit. Delete to remove.")
-                   .arg(computer.name())
-                   .arg(computer.displays().size()));
+    setToolTip(
+        QObject::tr("%1\n%2 display(s)\nDouble click to edit. Delete to remove.")
+            .arg(computer.name())
+            .arg(computer.displays().size())
+    );
   }
   QPainterPath shape() const override
   {
@@ -112,8 +114,10 @@ ComputerSetupView::ComputerSetupView(QWidget *parent) : QGraphicsView(parent)
   setTransformationAnchor(AnchorUnderMouse);
   setBackgroundBrush(palette().brush(QPalette::Window));
   setAccessibleName(tr("Display layout"));
-  setAccessibleDescription(tr("Drag computers to align their display edges. Use arrow keys to move, Delete to remove, "
-                              "and the mouse wheel to zoom."));
+  setAccessibleDescription(
+      tr("Drag computers to align their display edges. Use arrow keys to move, Delete to remove, "
+         "and the mouse wheel to zoom.")
+  );
 }
 
 void ComputerSetupView::setModel(QAbstractItemModel *newModel)

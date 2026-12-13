@@ -17,10 +17,16 @@
 #include "dialogs/ComputerSettingsDialog.h"
 #include "dialogs/HotkeyDialog.h"
 #include "gui/widgets/SettingsDialogButtonBox.h"
+#include "kit/Filter.h"
+#include "kit/Roles.h"
+#include "kit/ScrollPage.h"
+#include "kit/SearchField.h"
+#include "kit/SidebarNav.h"
 
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QTimer>
+#include <QVBoxLayout>
 
 using enum ComputerConfig::SwitchCorner;
 
@@ -37,8 +43,9 @@ ServerConfigDialog::ServerConfigDialog(QWidget *parent, ServerConfig &config)
       m_buttonBox{new SettingsDialogButtonBox(this)}
 {
   ui->setupUi(this);
-  ui->tabWidget->setCurrentIndex(0);
-  layout()->addWidget(m_buttonBox);
+  deskflow::gui::kit::applyRoleNames(this);
+  ui->footerLayout->addWidget(m_buttonBox);
+  buildNavigation();
 
   loadFromConfig();
 
@@ -69,7 +76,8 @@ void ServerConfigDialog::save()
   if (ui->groupExternalConfig->isChecked() && !QFile::exists(ui->lineConfigFile->text())) {
 
     auto selectedButton = QMessageBox::warning(
-        this, "Filename invalid", "Please select a valid configuration file.", QMessageBox::Ok | QMessageBox::Ignore
+        this, tr("Filename invalid"), tr("Please select a valid configuration file."),
+        QMessageBox::Ok | QMessageBox::Ignore
     );
 
     if (selectedButton != QMessageBox::Ok || !browseConfigFile()) {
@@ -377,8 +385,10 @@ void ServerConfigDialog::onComputerRemoved()
 void ServerConfigDialog::toggleExternalConfig(bool checked)
 {
   ui->widgetExternalConfigControls->setEnabled(checked);
-  ui->tabWidget->setTabEnabled(0, !checked);
-  ui->tabWidget->setTabEnabled(1, !checked);
+  if (m_nav) {
+    m_nav->setItemEnabled(QStringLiteral("computers"), !checked);
+    m_nav->setItemEnabled(QStringLiteral("hotkeys"), !checked);
+  }
   serverConfig().setUseExternalConfig(checked);
   setButtonBoxEnabledButtons();
 }
@@ -468,7 +478,7 @@ void ServerConfigDialog::resetFromSettings()
   m_serverConfig.setConfigFile(m_originalServerConfigUsesExternalFile);
   m_serverConfig.setUseExternalConfig(m_originalServerConfigIsExternal);
   loadFromConfig();
-  if (ui->tabWidget->currentWidget() == ui->tabComputers) {
+  if (deskflow::gui::kit::pageOf(ui->pagesStack->currentWidget()) == ui->tabComputers) {
     ui->computerSetupView->reset();
     ui->computerSetupView->update();
   }
@@ -513,7 +523,9 @@ void ServerConfigDialog::initConnections()
   connect(m_buttonBox, &SettingsDialogButtonBox::rejected, this, &ServerConfigDialog::cancel);
   connect(m_buttonBox, &SettingsDialogButtonBox::reset, this, &ServerConfigDialog::resetFromSettings);
   connect(m_buttonBox, &SettingsDialogButtonBox::restoreDefault, this, &ServerConfigDialog::restoreFromDefaults);
-  connect(ui->tabWidget, &QTabWidget::currentChanged, this, &ServerConfigDialog::setButtonBoxEnabledButtons);
+  connect(m_nav, &deskflow::gui::kit::SidebarNav::currentChanged, this, [this](const QString &) {
+    setButtonBoxEnabledButtons();
+  });
   connect(ui->lblRemoveComputer, &RemoveComputerWidget::computerRemoved, this, &ServerConfigDialog::onComputerRemoved);
   connect(ui->btnNewHotkey, &QPushButton::clicked, this, &ServerConfigDialog::addHotkey);
   connect(ui->btnEditHotkey, &QPushButton::clicked, this, &ServerConfigDialog::editHotkey);
@@ -701,5 +713,57 @@ void ServerConfigDialog::setButtonBoxEnabledButtons() const
   const bool writable = Settings::isWritable();
   m_buttonBox->enableSave(writable && (isGeneralConfigModified() || !(m_originalServerConfig == m_serverConfig)));
   m_buttonBox->enableReset(writable && (isGeneralConfigModified() || !(m_originalServerConfig == m_serverConfig)));
-  m_buttonBox->enableRestoreDefaults(writable && !isGeneralConfigDefault() && ui->tabWidget->currentIndex() == 2);
+  m_buttonBox->enableRestoreDefaults(
+      writable && !isGeneralConfigDefault() &&
+      deskflow::gui::kit::pageOf(ui->pagesStack->currentWidget()) == ui->tabAdvanced
+  );
+}
+
+void ServerConfigDialog::buildNavigation()
+{
+  m_nav = new deskflow::gui::kit::SidebarNav(ui->navHost);
+  if (auto *hostLayout = new QVBoxLayout(ui->navHost)) {
+    hostLayout->setContentsMargins(0, 0, 0, 0);
+    hostLayout->addWidget(m_nav);
+  }
+
+  deskflow::gui::kit::wrapPageInScrollArea(ui->pagesStack, ui->tabHotkeys);
+  deskflow::gui::kit::wrapPageInScrollArea(ui->pagesStack, ui->tabAdvanced);
+
+  m_pages.insert(QStringLiteral("computers"), ui->tabComputers);
+  m_pages.insert(QStringLiteral("hotkeys"), ui->tabHotkeys);
+  m_pages.insert(QStringLiteral("advanced"), ui->tabAdvanced);
+
+  m_nav->addItem(QStringLiteral("computers"), tr("Computers"), QStringLiteral("video-display"));
+  m_nav->addItem(QStringLiteral("hotkeys"), tr("Hotkeys and actions"), QStringLiteral("input-keyboard"));
+  m_nav->addItem(QStringLiteral("advanced"), tr("Advanced"), QStringLiteral("preferences-other"));
+  m_nav->addStretch();
+  m_nav->setCurrentId(QStringLiteral("computers"));
+
+  m_search = new deskflow::gui::kit::SearchField(ui->searchHost);
+  if (auto *searchLayout = new QVBoxLayout(ui->searchHost)) {
+    searchLayout->setContentsMargins(0, 0, 0, 0);
+    searchLayout->addWidget(m_search);
+  }
+
+  connect(m_nav, &deskflow::gui::kit::SidebarNav::currentChanged, this, &ServerConfigDialog::showPage);
+  connect(m_search, &QLineEdit::textChanged, this, &ServerConfigDialog::applySearch);
+
+  showPage(QStringLiteral("computers"));
+}
+
+void ServerConfigDialog::showPage(const QString &id)
+{
+  const auto page = m_pages.value(id, nullptr);
+  if (!page)
+    return;
+
+  ui->pagesStack->setCurrentWidget(deskflow::gui::kit::hostOf(page));
+  applySearch(m_search ? m_search->text() : QString());
+}
+
+void ServerConfigDialog::applySearch(const QString &text)
+{
+  if (auto *page = deskflow::gui::kit::pageOf(ui->pagesStack->currentWidget()))
+    deskflow::gui::kit::applyFilter(page, text);
 }

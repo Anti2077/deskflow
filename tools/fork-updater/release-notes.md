@@ -1,6 +1,7 @@
-Deskflow Anti2077 Preview 1.27.0.38
+# Deskflow Anti2077 1.27.0.39
 
-- Redesigned the main window and improved the dark log console.
-- Includes the in-app update flow. Install this package once; later preview versions can be installed from Help > Check for Updates on this branch.
-- On Windows, Deskflow requests the highest privileges available when it starts, so an administrator can approve elevation before controlling elevated applications. UAC secure-desktop prompts still require local approval.
-- Existing fine scrolling behavior is retained.
+- Rebuild the main window, preferences and configuration dialogs with consistent navigation and spacing.
+- Complete Simplified Chinese UI strings and load Qt standard-button translations correctly.
+- Retain the in-app updater and Windows elevation request from 1.27.0.38.
+
+Windows administrator applications, UAC secure-desktop control and an actual in-app upgrade have not been verified on physical Windows hardware. UAC prompts still require local confirmation.

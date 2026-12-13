@@ -1,874 +1,1256 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <ui version="4.0">
  <class>SettingsDialog</class>
  <widget class="QDialog" name="SettingsDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>490</width>
-    <height>326</height>
-   </rect>
-  </property>
-  <property name="sizePolicy">
-   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
-    <horstretch>0</horstretch>
-    <verstretch>0</verstretch>
-   </sizepolicy>
-  </property>
-  <property name="windowTitle">
-   <string>Preferences</string>
-  </property>
-  <property name="modal">
-   <bool>true</bool>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout_3">
-   <item>
-    <widget class="QTabWidget" name="tabWidget">
-     <widget class="QWidget" name="tabGeneral">
-      <attribute name="title">
-       <string>&amp;General</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_6">
-       <property name="spacing">
-        <number>9</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>12</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <spacer name="verticalSpacer_6">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_3">
-         <item>
-          <widget class="QLabel" name="lblLanguage">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="text">
-            <string>Language</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="comboLanguage"/>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbAutoUpdate">
-         <property name="text">
-          <string>Check for updates on startup</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbPreventSleep">
-         <property name="text">
-          <string>Prevent this computer from going to sleep</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QFormLayout" name="formLayout">
-         <item row="1" column="1">
-          <widget class="QRadioButton" name="rbIconColorful">
-           <property name="text">
-            <string>Colorful</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QRadioButton" name="rbIconMono">
-           <property name="text">
-            <string>Monocolor</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="0">
-          <widget class="QLabel" name="lblTrayIconStyle">
-           <property name="text">
-            <string>Tray icon style</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_3">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="tabWindow">
-      <attribute name="title">
-       <string>&amp;Window</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_14">
-       <property name="spacing">
-        <number>9</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>12</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <spacer name="verticalSpacer_7">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <layout class="QFormLayout" name="formLayout_2">
-         <property name="labelAlignment">
-          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-         </property>
-         <item row="0" column="0">
-          <widget class="QLabel" name="label_3">
-           <property name="text">
-            <string>When the application starts</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QWidget" name="widget" native="true">
-           <layout class="QVBoxLayout" name="verticalLayout_2">
-            <item>
-             <widget class="QRadioButton" name="rbShowOnStart">
-              <property name="text">
-               <string>Show the main window</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QRadioButton" name="rbAutoHide">
-              <property name="text">
-               <string>Send to background</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLabel" name="label">
-           <property name="text">
-            <string>When the main window is closed</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QWidget" name="widget_2" native="true">
-           <layout class="QVBoxLayout" name="verticalLayout_13">
-            <item>
-             <widget class="QRadioButton" name="rbExitOnClose">
-              <property name="text">
-               <string>Exit</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QRadioButton" name="rbCloseToTray">
-              <property name="text">
-               <string>Send to background</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbShowVersion">
-         <property name="text">
-          <string>Include version in the window title</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_11">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="tabLog">
-      <attribute name="title">
-       <string>&amp;Logs</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout">
-       <property name="spacing">
-        <number>9</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>12</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <spacer name="verticalSpacer_8">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_4">
-         <item>
-          <widget class="QLabel" name="lblLogLevel">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="text">
-            <string>Level</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="comboLogLevel"/>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QLabel" name="lblDebugWarning">
-         <property name="text">
-          <string>Using a log level higher than Info may affect performance.</string>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupLogToFile">
-         <property name="title">
-          <string>Log to file</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <layout class="QHBoxLayout" name="horizontalLayout_2">
-          <item>
-           <widget class="QWidget" name="widgetLogFilename" native="true">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <layout class="QHBoxLayout" name="_4">
-             <property name="spacing">
-              <number>3</number>
-             </property>
-             <property name="leftMargin">
-              <number>0</number>
-             </property>
-             <property name="topMargin">
-              <number>0</number>
-             </property>
-             <property name="rightMargin">
-              <number>0</number>
-             </property>
-             <property name="bottomMargin">
-              <number>0</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="labelLogPath">
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-               <property name="text">
-                <string>Log path</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <spacer name="horizontalSpacer_7">
-               <property name="orientation">
-                <enum>Qt::Orientation::Horizontal</enum>
-               </property>
-               <property name="sizeType">
-                <enum>QSizePolicy::Policy::Minimum</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>17</width>
-                 <height>25</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="lineLogFilename">
-               <property name="enabled">
-                <bool>true</bool>
-               </property>
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btnBrowseLog">
-               <property name="enabled">
-                <bool>true</bool>
-               </property>
-               <property name="cursor">
-                <cursorShape>PointingHandCursor</cursorShape>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="QIcon::ThemeIcon::DocumentOpen"/>
-               </property>
-               <property name="flat">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbGuiDebug">
-         <property name="text">
-          <string>Enable GUI debug messages</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_4">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="tabNetwork">
-      <attribute name="title">
-       <string>&amp;Network</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_7">
-       <property name="spacing">
-        <number>9</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>12</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <spacer name="verticalSpacer_9">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout">
-         <item>
-          <widget class="QLabel" name="lblNetworkIp">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="text">
-            <string>Network IP</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="comboInterface">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <item>
-            <property name="text">
-             <string>Automatic</string>
-            </property>
-           </item>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer">
-           <property name="orientation">
-            <enum>Qt::Orientation::Horizontal</enum>
-           </property>
-           <property name="sizeType">
-            <enum>QSizePolicy::Policy::Expanding</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>25</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_6">
-         <item>
-          <widget class="QLabel" name="lblPort">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="text">
-            <string>Port</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QSpinBox" name="sbPort">
-           <property name="enabled">
-            <bool>true</bool>
-           </property>
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="maximum">
-            <number>65535</number>
-           </property>
-           <property name="value">
-            <number>24800</number>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_3">
-           <property name="orientation">
-            <enum>Qt::Orientation::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupSecurity">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="title">
-          <string>Enable TLS Encryption</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="checked">
-          <bool>false</bool>
-         </property>
-         <layout class="QVBoxLayout" name="_11">
-          <item>
-           <widget class="QWidget" name="widgetTlsCert" native="true">
-            <layout class="QHBoxLayout" name="_12">
-             <property name="leftMargin">
-              <number>0</number>
-             </property>
-             <property name="topMargin">
-              <number>0</number>
-             </property>
-             <property name="rightMargin">
-              <number>0</number>
-             </property>
-             <property name="bottomMargin">
-              <number>0</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="lblTlsCertInfo">
-               <property name="text">
-                <string notr="true"/>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="lblTlsCert">
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-               <property name="text">
-                <string>Certificate</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="lineTlsCertPath">
-               <property name="minimumSize">
-                <size>
-                 <width>0</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btnTlsCertPath">
-               <property name="cursor">
-                <cursorShape>PointingHandCursor</cursorShape>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="QIcon::ThemeIcon::DocumentOpen"/>
-               </property>
-               <property name="flat">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_5">
-            <property name="topMargin">
-             <number>0</number>
-            </property>
-            <item>
-             <widget class="QLabel" name="lblTlsKeyLength">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string>Key length</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QComboBox" name="comboTlsKeyLength">
-              <item>
-               <property name="text">
-                <string notr="true">2048</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string notr="true">4096</string>
-               </property>
-              </item>
-             </widget>
-            </item>
-            <item>
-             <spacer name="horizontalSpacer_2">
-              <property name="orientation">
-               <enum>Qt::Orientation::Horizontal</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>40</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnTlsRegenCert">
-              <property name="text">
-               <string>Regenerate certificate</string>
-              </property>
-              <property name="icon">
-               <iconset theme="QIcon::ThemeIcon::ViewRefresh"/>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QCheckBox" name="cbRequireClientCert">
-            <property name="text">
-             <string>Require client certificates</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <spacer name="verticalSpacer_2">
-            <property name="orientation">
-             <enum>Qt::Orientation::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>0</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_5">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="tabAdvanced">
-      <attribute name="title">
-       <string>&amp;Advanced</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
-       <property name="spacing">
-        <number>9</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>12</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <spacer name="verticalSpacer_10">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupService">
-         <property name="enabled">
-          <bool>true</bool>
-         </property>
-         <property name="title">
-          <string>Use background service (daemon)</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="checked">
-          <bool>false</bool>
-         </property>
-         <layout class="QGridLayout" name="_6">
-          <item row="1" column="0">
-           <widget class="QCheckBox" name="cbElevateDaemon">
-            <property name="text">
-             <string>Run as system (service mode; UAC approval stays local)</string>
-            </property>
-            <property name="toolTip">
-             <string>Runs the background service and core with system privileges. UAC secure-desktop prompts must be approved on this computer.</string>
-            </property>
-            <property name="autoExclusive">
-             <bool>false</bool>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <layout class="QFormLayout" name="formLayout_3">
-         <property name="fieldGrowthPolicy">
-          <enum>QFormLayout::FieldGrowthPolicy::ExpandingFieldsGrow</enum>
-         </property>
-         <property name="rowWrapPolicy">
-          <enum>QFormLayout::RowWrapPolicy::DontWrapRows</enum>
-         </property>
-         <property name="labelAlignment">
-          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
-         </property>
-         <property name="formAlignment">
-          <set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop</set>
-         </property>
-         <item row="0" column="0">
-          <widget class="QCheckBox" name="cbRunEnterCommand">
-           <property name="text">
-            <string>Run command on enter</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLineEdit" name="lineCommandEnter"/>
-         </item>
-         <item row="1" column="0">
-          <widget class="QCheckBox" name="cbRunExitCommand">
-           <property name="text">
-            <string>Run command on exit</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QLineEdit" name="lineCommandExit"/>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <spacer name="verticalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btnClearAllSettings">
-         <property name="text">
-          <string>Remove all settings</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </widget>
-   </item>
-  </layout>
+   <property name="geometry">
+    <rect><x>0</x><y>0</y><width>960</width><height>660</height></rect>
+   </property>
+   <property name="minimumSize">
+    <size><width>900</width><height>600</height></size>
+   </property>
+   <property name="windowTitle">
+    <string>Settings</string>
+   </property>
+   <layout class="QHBoxLayout" name="rootLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QWidget" name="kitSidebar">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <property name="minimumSize">
+    <size><width>264</width><height>0</height></size>
+   </property>
+   <property name="maximumSize">
+    <size><width>264</width><height>16777215</height></size>
+   </property>
+   <layout class="QVBoxLayout" name="sidebarLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>18</number></property>
+    <property name="rightMargin"><number>12</number></property>
+    <property name="bottomMargin"><number>16</number></property>
+  <item>
+   <widget class="QLabel" name="lblDialogTitle">
+    <property name="text"><string>Settings</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="navHost">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="contentHost">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="contentLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>28</number></property>
+    <property name="topMargin"><number>22</number></property>
+    <property name="rightMargin"><number>28</number></property>
+    <property name="bottomMargin"><number>18</number></property>
+  <item>
+   <widget class="QWidget" name="searchHost">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <property name="minimumSize">
+    <size><width>0</width><height>36</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QStackedWidget" name="pagesStack">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+  <widget class="QWidget" name="tabGeneral">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="tabGeneralLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>General</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Language, updates and the tray icon.</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="kitCard">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <layout class="QVBoxLayout" name="generalCardLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+  <item>
+   <widget class="QWidget" name="kitRowLanguage">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowLanguageLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowLanguageText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Language</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>The language of the interface. Restart Deskflow to apply a change.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QComboBox" name="comboLanguage">
+   <property name="minimumSize">
+    <size><width>220</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="generalSeparator1">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowAutoUpdate">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowAutoUpdateLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowAutoUpdateText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Check for updates on startup</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Look for a newer build of this branch when Deskflow starts.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QCheckBox" name="cbAutoUpdate">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="generalSeparator2">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowPreventSleep">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowPreventSleepLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowPreventSleepText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Prevent sleep</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Keep this computer awake while it shares the keyboard and mouse.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QCheckBox" name="cbPreventSleep">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="generalSeparator3">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowTrayIcon">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowTrayIconLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowTrayIconText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Tray icon style</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Use the monochrome icon when your system theme is dark.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QWidget" name="trayIconStyle">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="trayIconStyleLayout">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QRadioButton" name="rbIconColorful">
+   <property name="text">
+    <string>Colorful</string>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QRadioButton" name="rbIconMono">
+   <property name="text">
+    <string>Monocolor</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <spacer name="tabGeneralSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+   </layout>
+   </widget>
+  <widget class="QWidget" name="tabWindow">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="tabWindowLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>Window</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>How Deskflow starts, closes and presents itself.</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="kitCard">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <layout class="QVBoxLayout" name="windowCardLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+  <item>
+   <widget class="QWidget" name="kitRowStart">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowStartLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowStartText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>When the application starts</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Show the window or start quietly in the tray.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QWidget" name="startBehaviour">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="startBehaviourLayout">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QRadioButton" name="rbShowOnStart">
+   <property name="text">
+    <string>Show the main window</string>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QRadioButton" name="rbAutoHide">
+   <property name="text">
+    <string>Send to background</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="windowSeparator1">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowClose">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowCloseLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowCloseText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>When the main window is closed</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Exit Deskflow or keep it running in the tray.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QWidget" name="closeBehaviour">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="closeBehaviourLayout">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QRadioButton" name="rbExitOnClose">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QRadioButton" name="rbCloseToTray">
+   <property name="text">
+    <string>Send to background</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="windowSeparator2">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowShowVersion">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowShowVersionLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowShowVersionText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Include version in the window title</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Show the build number next to the application name.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QCheckBox" name="cbShowVersion">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <spacer name="tabWindowSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+   </layout>
+   </widget>
+  <widget class="QWidget" name="tabLog">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="tabLogLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>Log</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>What Deskflow writes, and where it writes it.</string></property>
+   </widget>
+  </item>
+  <item><widget class="QFrame" name="kitCard">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <layout class="QVBoxLayout" name="logCardLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+  <item>
+   <widget class="QWidget" name="kitRowLogLevel">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowLogLevelLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowLogLevelText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Log level</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>How much detail Deskflow writes to the log.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QComboBox" name="comboLogLevel">
+   <property name="minimumSize">
+    <size><width>200</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="logSeparator1">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowGuiDebug">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowGuiDebugLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowGuiDebugText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>GUI debug messages</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Also log messages from the interface itself.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QCheckBox" name="cbGuiDebug">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item><widget class="QGroupBox" name="groupLogToFile">
+   <property name="title">
+    <string>Write the log to a file</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <layout class="QVBoxLayout" name="groupLogToFileLayout">
+    <property name="spacing"><number>8</number></property>
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>16</number></property>
+    <property name="bottomMargin"><number>12</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+    <property name="text"><string>Log path</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="widgetLogFilename">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="logFilenameLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLineEdit" name="lineLogFilename">
+   <property name="minimumSize">
+    <size><width>280</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QPushButton" name="btnBrowseLog">
+   <property name="text">
+    <string>Browse…</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item><widget class="QLabel" name="lblDebugWarning">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Using a log level higher than Info may slow down the application.</string></property>
+   </widget>
+  </item><item>
+   <spacer name="tabLogSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+   </layout>
+   </widget>
+  <widget class="QWidget" name="tabNetwork">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="tabNetworkLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>Network</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>The address and port this computer listens on, and how the connection is secured.</string></property>
+   </widget>
+  </item>
+  <item><widget class="QFrame" name="kitCard">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <layout class="QVBoxLayout" name="networkCardLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+  <item>
+   <widget class="QWidget" name="kitRowInterface">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowInterfaceLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowInterfaceText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Network IP</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>The address other computers use to reach this one. Leave empty to accept any.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QComboBox" name="comboInterface">
+   <property name="minimumSize">
+    <size><width>240</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="networkSeparator1">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowPort">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowPortLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowPortText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Port</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>The network port Deskflow listens on.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QSpinBox" name="sbPort">
+   <property name="minimumSize">
+    <size><width>120</width><height>32</height></size>
+   </property>
+   <property name="maximum">
+    <number>65535</number>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item><widget class="QGroupBox" name="groupSecurity">
+   <property name="title">
+    <string>Encrypt the connection (TLS)</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <layout class="QVBoxLayout" name="groupSecurityLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>16</number></property>
+    <property name="bottomMargin"><number>12</number></property>
+  <item>
+   <widget class="QWidget" name="widgetTlsCert">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="tlsCertLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="lblTlsCertInfo">
+   <property name="text">
+    <string notr="true" />
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="lblTlsCert">
+   <property name="text">
+    <string>Certificate</string>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLineEdit" name="lineTlsCertPath">
+   <property name="minimumSize">
+    <size><width>240</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QPushButton" name="btnTlsCertPath">
+   <property name="text">
+    <string>Browse…</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <layout class="QHBoxLayout" name="tlsKeyLengthLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="lblTlsKeyLength">
+   <property name="text">
+    <string>Key length</string>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QComboBox" name="comboTlsKeyLength">
+   <property name="minimumSize">
+    <size><width>160</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <spacer name="tlsKeyLengthSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+  <item>
+   <widget class="QPushButton" name="btnTlsRegenCert">
+   <property name="text">
+    <string>Regenerate certificate</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QCheckBox" name="cbRequireClientCert">
+   <property name="text">
+    <string>Require client certificates</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item>
+   <spacer name="tabNetworkSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+   </layout>
+   </widget>
+  <widget class="QWidget" name="tabAdvanced">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="tabAdvancedLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>Advanced</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Service mode, commands and the reset switch.</string></property>
+   </widget>
+  </item>
+  <item><widget class="QGroupBox" name="groupService">
+   <property name="title">
+    <string>Run as a system service</string>
+   </property>
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <layout class="QVBoxLayout" name="groupServiceLayout">
+    <property name="spacing"><number>8</number></property>
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>16</number></property>
+    <property name="bottomMargin"><number>12</number></property>
+  <item>
+   <widget class="QCheckBox" name="cbElevateDaemon">
+   <property name="text">
+    <string>Run as system (service mode; UAC approval required on Windows)</string>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item><widget class="QFrame" name="kitCard">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <layout class="QVBoxLayout" name="advancedCardLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>20</number></property>
+    <property name="topMargin"><number>8</number></property>
+    <property name="rightMargin"><number>20</number></property>
+    <property name="bottomMargin"><number>8</number></property>
+  <item>
+   <widget class="QWidget" name="kitRowEnterCommand">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowEnterCommandLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowEnterCommandText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Command on enter</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Run a shell command when the cursor enters this computer.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QWidget" name="enterCommand">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="enterCommandLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QCheckBox" name="cbRunEnterCommand">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLineEdit" name="lineCommandEnter">
+   <property name="minimumSize">
+    <size><width>220</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="advancedSeparator1">
+   <property name="frameShape">
+    <enum>QFrame::Shape::NoFrame</enum>
+   </property>
+   <property name="maximumSize">
+    <size><width>16777215</width><height>1</height></size>
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QWidget" name="kitRowExitCommand">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="kitRowExitCommandLayout">
+    <property name="spacing"><number>16</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+  <item>
+   <layout class="QVBoxLayout" name="kitRowExitCommandText">
+    <property name="spacing"><number>2</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QLabel" name="kitRowTitle">
+    <property name="text"><string>Command on exit</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitRowDescription">
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
+    <property name="text"><string>Run a shell command when the cursor leaves this computer.</string></property>
+   </widget>
+  </item>
+   </layout>
+  </item>
+  <item>
+   <widget class="QWidget" name="exitCommand">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+   </property>
+   <layout class="QHBoxLayout" name="exitCommandLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+  <item>
+   <widget class="QCheckBox" name="cbRunExitCommand">
+   <property name="text">
+    <string />
+   </property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLineEdit" name="lineCommandExit">
+   <property name="minimumSize">
+    <size><width>220</width><height>32</height></size>
+   </property>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
+   </widget>
+  </item><item><widget class="QPushButton" name="btnClearAllSettings">
+   <property name="text">
+    <string>Remove all settings</string>
+   </property>
+   </widget>
+  </item><item>
+   <spacer name="tabAdvancedSpacer">
+    <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+    <property name="sizeHint" stdset="0">
+    <size><width>20</width><height>20</height></size>
+    </property>
+   </spacer>
+  </item>
+   </layout>
+   </widget>
+  </widget>
+  </item>
+  <item>
+   <layout class="QHBoxLayout" name="footerLayout">
+    <property name="spacing"><number>8</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+
+   </layout>
+  </item>
+   </layout>
+   </widget>
+  </item>
+   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

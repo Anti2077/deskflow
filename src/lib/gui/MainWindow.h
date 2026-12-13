@@ -19,6 +19,7 @@
 #include "config/ServerConfig.h"
 #include "gui/core/CoreProcess.h"
 #include "gui/core/NetworkMonitor.h"
+#include "gui/kit/StatusPill.h"
 #include "net/Fingerprint.h"
 
 #ifdef Q_OS_MACOS
@@ -112,6 +113,7 @@ private:
   void coreModeToggled(bool checked);
   void updateModeControls();
   void updateModeControlLabels();
+  void updateStatusPill();
   std::unique_ptr<Ui::MainWindow> ui;
 
   void createMenuBar();
@@ -183,6 +185,8 @@ private:
   QSystemTrayIcon *m_trayIcon = nullptr;
   QLocalServer *m_guiDupeChecker = nullptr;
   deskflow::gui::ipc::DaemonIpcClient *m_daemonIpcClient = nullptr;
+
+  deskflow::gui::kit::StatusPill *m_statusPill = nullptr;
 
   LogDock *m_logDock;
   StatusBar *m_statusBar = nullptr;

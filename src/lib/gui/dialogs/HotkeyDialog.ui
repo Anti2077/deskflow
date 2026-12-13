@@ -1,39 +1,56 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <ui version="4.0">
  <class>HotkeyDialog</class>
  <widget class="QDialog" name="HotkeyDialog">
   <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>344</width>
-    <height>86</height>
-   </rect>
+   <rect><x>0</x><y>0</y><width>520</width><height>230</height></rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>460</width><height>200</height></size>
   </property>
   <property name="windowTitle">
    <string>Hotkey</string>
   </property>
-  <layout class="QVBoxLayout">
-   <item>
-    <widget class="QLabel" name="label">
-     <property name="text">
-      <string>Enter the specification for the hotkey:</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="KeySequenceWidget" name="m_pKeySequenceWidgetHotkey"/>
-   </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-     <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
-     </property>
-    </widget>
-   </item>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>16</number></property>
+  <item>
+   <widget class="QLabel" name="kitPageTitle">
+    <property name="text"><string>Hotkey</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QLabel" name="kitPageDescription">
+    <property name="wordWrap"><bool>true</bool></property>
+    <property name="text"><string>Enter the specification for the hotkey:</string></property>
+   </widget>
+  </item>
+  <item>
+   <widget class="QFrame" name="kitCard">
+    <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+    <layout class="QVBoxLayout" name="cardLayout">
+     <property name="spacing"><number>0</number></property>
+     <property name="leftMargin"><number>20</number></property>
+     <property name="topMargin"><number>14</number></property>
+     <property name="rightMargin"><number>20</number></property>
+     <property name="bottomMargin"><number>14</number></property>
+    <item>
+     <widget class="KeySequenceWidget" name="m_pKeySequenceWidgetHotkey">
+      <property name="minimumSize"><size><width>0</width><height>36</height></size></property>
+     </widget>
+    </item>
+    </layout>
+   </widget>
+  </item>
+  <item>
+   <widget class="QDialogButtonBox" name="buttonBox">
+    <property name="orientation"><enum>Qt::Horizontal</enum></property>
+    <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+   </widget>
+  </item>
   </layout>
  </widget>
  <customwidgets>
@@ -50,32 +67,12 @@
    <signal>accepted()</signal>
    <receiver>HotkeyDialog</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>HotkeyDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

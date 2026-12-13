@@ -36,11 +36,11 @@
 #include <AppKit/NSEvent.h>
 #include <AvailabilityMacros.h>
 #include <IOKit/hidsystem/event_status_driver.h>
+#include <cmath>
 #include <dispatch/dispatch.h>
 #include <libproc.h>
 #include <mach-o/dyld.h>
 #include <math.h>
-#include <cmath>
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -1708,8 +1708,7 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
   case kCGEventScrollWheel: {
     @autoreleasepool {
       NSEvent *scroll = [NSEvent eventWithCGEvent:event];
-      const bool precise = scroll != nil && scroll.hasPreciseScrollingDeltas &&
-                           computer->m_usePreciseScroll;
+      const bool precise = scroll != nil && scroll.hasPreciseScrollingDeltas && computer->m_usePreciseScroll;
       const auto generation = computer->m_scrollGeneration.load(std::memory_order_relaxed);
       if (generation != computer->m_seenScrollGeneration || precise != computer->m_lastScrollWasPrecise ||
           (scroll.phase & (NSEventPhaseBegan | NSEventPhaseCancelled)) != 0) {

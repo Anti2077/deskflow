@@ -13,8 +13,16 @@
 #include "config/ServerConfig.h"
 
 #include <QDialog>
+#include <QHash>
+#include <QString>
 
 class SettingsDialogButtonBox;
+class QWidget;
+
+namespace deskflow::gui::kit {
+class SearchField;
+class SidebarNav;
+} // namespace deskflow::gui::kit
 class QItemSelection;
 
 namespace Ui {
@@ -98,6 +106,15 @@ private:
   bool isGeneralConfigModified() const;
   bool isGeneralConfigDefault() const;
   void setButtonBoxEnabledButtons() const;
+
+  /// @brief Builds the sidebar navigation and the search box.
+  void buildNavigation();
+
+  /// @brief Shows the page that belongs to @p id.
+  void showPage(const QString &id);
+
+  /// @brief Hides the rows of the current page that do not match @p text.
+  void applySearch(const QString &text);
   std::unique_ptr<Ui::ServerConfigDialog> ui;
   QString m_message = "";
   int m_columns;
@@ -124,4 +141,7 @@ private:
   ServerConfig m_serverConfig;
   ComputerSetupModel m_computerSetupModel;
   SettingsDialogButtonBox *m_buttonBox = nullptr;
+  deskflow::gui::kit::SidebarNav *m_nav = nullptr;
+  deskflow::gui::kit::SearchField *m_search = nullptr;
+  QHash<QString, QWidget *> m_pages;
 };

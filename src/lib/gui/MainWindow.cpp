@@ -20,6 +20,7 @@
 #include "dialogs/ServerConfigDialog.h"
 #include "dialogs/SettingsDialog.h"
 #include "dialogs/UpdateDialog.h"
+#include "kit/StatusPill.h"
 
 #include "common/PlatformInfo.h"
 #include "common/Settings.h"
@@ -39,6 +40,7 @@
 #include <QComboBox>
 #include <QDesktopServices>
 #include <QFileDialog>
+#include <QHBoxLayout>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QMenu>
@@ -87,6 +89,12 @@ MainWindow::MainWindow()
       m_networkMonitor{new NetworkMonitor(this)}
 {
   ui->setupUi(this);
+
+  m_statusPill = new kit::StatusPill(ui->statusHost);
+  if (auto *hostLayout = new QHBoxLayout(ui->statusHost)) {
+    hostLayout->setContentsMargins(0, 0, 0, 0);
+    hostLayout->addWidget(m_statusPill);
+  }
 
   setWindowIcon(QIcon::fromTheme(kRevFqdnName));
 
@@ -298,6 +306,9 @@ void MainWindow::connectSlots()
 
   connect(ui->btnSaveServerConfig, &QPushButton::clicked, this, &MainWindow::saveServerConfig);
   connect(ui->btnConfigureServer, &QPushButton::clicked, this, [this] { showConfigureServer(""); });
+  connect(ui->btnOpenSettings, &QPushButton::clicked, this, &MainWindow::openSettings);
+  connect(ui->btnCheckUpdates, &QPushButton::clicked, this, [this] { showUpdateDialog(true); });
+  connect(ui->btnAbout, &QPushButton::clicked, this, &MainWindow::openAboutDialog);
   connect(ui->btnConfigureClient, &QPushButton::clicked, this, [this] { showConfigureClient(); });
   connect(ui->lblComputerName, &QLabel::linkActivated, this, &MainWindow::openSettings);
 
@@ -607,6 +618,28 @@ void MainWindow::updateModeControls()
 
   if (isServer || isClient)
     updateModeControlLabels();
+
+  updateStatusPill();
+}
+
+void MainWindow::updateStatusPill()
+{
+  if (!m_statusPill)
+    return;
+
+  const auto mode = m_coreProcess.mode();
+  if (mode == Settings::CoreMode::None) {
+    m_statusPill->setState(kit::StatusPill::State::Stopped, tr("No mode selected"));
+    return;
+  }
+
+  const bool isServer = mode == Settings::CoreMode::Server;
+  if (m_coreProcess.isStarted() && (isServer || m_coreProcess.connectionState() == ConnectionState::Connected)) {
+    m_statusPill->setState(kit::StatusPill::State::Running, isServer ? tr("Sharing") : tr("Connected"));
+    return;
+  }
+
+  m_statusPill->setState(kit::StatusPill::State::Stopped, isServer ? tr("Not sharing") : tr("Not connected"));
 }
 
 void MainWindow::updateModeControlLabels()

@@ -22,10 +22,18 @@
 class SecondaryInput : public ISecondaryComputer
 {
 public:
-  void fakeMouseButton(ButtonID, bool) override {}
-  void fakeMouseMove(int32_t, int32_t) override {}
-  void fakeMouseRelativeMove(int32_t, int32_t) const override {}
-  void fakeMouseWheel(ScrollDelta) const override {}
+  void fakeMouseButton(ButtonID, bool) override
+  {
+  }
+  void fakeMouseMove(int32_t, int32_t) override
+  {
+  }
+  void fakeMouseRelativeMove(int32_t, int32_t) const override
+  {
+  }
+  void fakeMouseWheel(ScrollDelta) const override
+  {
+  }
 };
 
 class InputDeltaTests : public QObject

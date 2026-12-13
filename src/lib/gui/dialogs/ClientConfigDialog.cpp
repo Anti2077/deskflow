@@ -9,6 +9,7 @@
 
 #include "common/Settings.h"
 #include "gui/widgets/SettingsDialogButtonBox.h"
+#include "kit/Roles.h"
 
 #include <QPushButton>
 
@@ -18,7 +19,8 @@ ClientConfigDialog::ClientConfigDialog(QWidget *parent)
       m_buttonBox{new SettingsDialogButtonBox(this)}
 {
   ui->setupUi(this);
-  layout()->addWidget(m_buttonBox);
+  deskflow::gui::kit::applyRoleNames(this);
+  ui->footerLayout->addWidget(m_buttonBox);
   ui->btnClearServerHistory->setIcon(QIcon::fromTheme(QStringLiteral("edit-clear-all")));
   initConnections();
   load();

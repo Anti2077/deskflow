@@ -30,9 +30,10 @@ ClientProxy1_0::ClientProxy1_0(const std::string &name, deskflow::IStream *strea
       m_events(events)
 {
   ipcSendToClient(
-      "resetDisplayTopology", QString::fromLatin1(QByteArray::fromStdString(name).toBase64(
-                                  QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals
-                              ))
+      "resetDisplayTopology",
+      QString::fromLatin1(
+          QByteArray::fromStdString(name).toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals)
+      )
   );
   // install event handlers
   m_events->addHandler(EventTypes::StreamInputReady, stream->getEventTarget(), [this](const auto &) { handleData(); });

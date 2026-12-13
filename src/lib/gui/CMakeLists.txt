@@ -31,6 +31,19 @@ add_library(${target} STATIC
   StyleUtils.h
   Theme.cpp
   Theme.h
+  kit/Filter.cpp
+  kit/Filter.h
+  kit/Roles.cpp
+  kit/Roles.h
+  kit/ScrollPage.cpp
+  kit/ScrollPage.h
+  kit/SearchField.cpp
+  kit/SearchField.h
+  kit/SidebarNav.cpp
+  kit/SidebarNav.h
+  kit/StatusPill.cpp
+  kit/StatusPill.h
+  kit/Tokens.h
   TlsUtility.cpp
   TlsUtility.h
   VersionChecker.cpp

@@ -65,7 +65,7 @@ I18N::I18N(QObject *parent) : QObject{parent}
       {QStringLiteral("/usr/share/%2/translations").arg(qt6)},
       {QStringLiteral("/usr/share/%2/translations").arg(qt)}
   };
-  const QStringList qtTrFilter{QStringLiteral("qt_*.qm")};
+  const QStringList qtTrFilter{QStringLiteral("qt_*.qm"), QStringLiteral("qtbase_*.qm")};
 
   for (const auto &dir : qtTrDirs) {
     if (!dir.entryList(qtTrFilter, QDir::Files, QDir::Name).isEmpty()) {
@@ -94,7 +94,9 @@ I18N::I18N(QObject *parent) : QObject{parent}
       m_currentLang = QStringLiteral("en");
 
     auto qtTranslator = new QTranslator(this);
-    if (qtTranslator->load(QLocale(), QStringLiteral("qt"), s_prefix, m_qtTrPath)) {
+    // Use the same resolved Qt translation file as detectLanguages() picked, it skips Qt's empty stubs.
+    const auto qtTranslation = m_translations.value(m_currentLang).value(1);
+    if (!qtTranslation.isEmpty() && qtTranslator->load(qtTranslation)) {
       m_currentTranslations.append(qtTranslator);
       QCoreApplication::installTranslator(qtTranslator);
     }
@@ -175,7 +177,6 @@ void I18N::detectLanguages()
 
   QStringList nameFilter = {QStringLiteral("%1_*.qm").arg(kAppId)};
   QMap<QString, QString> appTranslations;
-  QStringList detectedLangCodes;
   QDir dir(m_appTrPath);
   QStringList langList = dir.entryList(nameFilter, QDir::Files, QDir::Name);
 
@@ -197,17 +198,20 @@ void I18N::detectLanguages()
 
     appTranslations.insert(shortCode, translator.filePath());
     m_nameMap.insert(shortCode, nativeLang);
-    detectedLangCodes.append(QStringLiteral("qt_%1.qm").arg(shortCode));
   }
 
   dir.setPath(m_qtTrPath);
-  const static auto qtTrNameLen = 3; // length of qt_
-  langList = dir.entryList(detectedLangCodes, QDir::Files, QDir::Name);
-
   QMap<QString, QString> qtTranslations;
-  for (const QString &translation : std::as_const(langList)) {
-    QString lang = translation.mid(qtTrNameLen, translation.lastIndexOf(QLatin1Char('.')) - qtTrNameLen);
-    qtTranslations.insert(lang, QStringLiteral("%1/%2").arg(m_qtTrPath, translation));
+  for (auto it = appTranslations.cbegin(); it != appTranslations.cend(); ++it) {
+    const QString lang = it.key();
+    const QStringList prefixes{QStringLiteral("qtbase"), QStringLiteral("qt")};
+    for (const QString &prefix : prefixes) {
+      QTranslator translator;
+      if (translator.load(QLocale(lang), prefix, QStringLiteral("_"), dir.absolutePath()) && !translator.isEmpty()) {
+        qtTranslations.insert(lang, translator.filePath());
+        break;
+      }
+    }
   }
 
   const QStringList keys = appTranslations.keys();
