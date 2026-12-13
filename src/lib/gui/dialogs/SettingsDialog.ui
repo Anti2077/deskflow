@@ -794,10 +794,10 @@
           <item row="1" column="0">
            <widget class="QCheckBox" name="cbElevateDaemon">
             <property name="text">
-             <string>Run core elevated (admin apps; UAC prompts remain local)</string>
+             <string>Run as system (service mode; UAC approval stays local)</string>
             </property>
             <property name="toolTip">
-             <string>Allows Deskflow to send input to elevated applications. UAC consent prompts on the secure desktop must still be approved locally.</string>
+             <string>Runs the background service and core with system privileges. UAC secure-desktop prompts must be approved on this computer.</string>
             </property>
             <property name="autoExclusive">
              <bool>false</bool>
