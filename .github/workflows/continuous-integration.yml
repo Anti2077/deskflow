@@ -270,13 +270,39 @@ jobs:
       - name: Get version
         uses: ./.github/actions/get-version
 
+      - name: Check Apple signing configuration
+        id: apple-signing
+        if: runner.os == 'macOS' && ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v')))
+        shell: bash
+        env:
+          APPLE_CODESIGN_DEV: ${{ secrets.APPLE_CODESIGN_DEV }}
+          APPLE_CODESIGN_P12: ${{ secrets.APPLE_CODESIGN_P12 }}
+          APPLE_NOTARIZE_ID: ${{ secrets.APPLE_NOTARIZE_ID }}
+          APPLE_NOTARIZE_PWD: ${{ secrets.APPLE_NOTARIZE_PWD }}
+        run: |
+          codesign=false
+          notarize=false
+          if [[ -n "$APPLE_CODESIGN_DEV" && -n "$APPLE_CODESIGN_P12" ]]; then
+            codesign=true
+            if [[ -n "$APPLE_NOTARIZE_ID" && -n "$APPLE_NOTARIZE_PWD" ]]; then
+              notarize=true
+            fi
+          fi
+          echo "codesign=$codesign" >> "$GITHUB_OUTPUT"
+          echo "notarize=$notarize" >> "$GITHUB_OUTPUT"
+          if [[ "$codesign" != true ]]; then
+            echo "Apple signing is not configured; building without Developer ID signing."
+          elif [[ "$notarize" != true ]]; then
+            echo "Apple notarization is not configured; building with signing only."
+          fi
+
       - name: Configure
         env:
-          APPLE_CODESIGN_DEV: ${{ ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v'))) && secrets.APPLE_CODESIGN_DEV || '' }}
+          APPLE_CODESIGN_DEV: ${{ steps.apple-signing.outputs.codesign == 'true' && secrets.APPLE_CODESIGN_DEV || '' }}
         run: ${{env.CMAKE_CONFIGURE}} ${{ matrix.target.config-args }} ${{ steps.get-deps.outputs.vcpkg-cmake-config }} -DPACKAGE_VERSION_LABEL="${{env.DESKFLOW_PACKAGE_VERSION}}"
 
       - name: Import code-signing certificate
-        if: runner.os == 'macOS' && ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v')))
+        if: steps.apple-signing.outputs.codesign == 'true'
         uses: ./.github/actions/codesign-keychain
         with:
           action: import
@@ -320,7 +346,7 @@ jobs:
           fi
 
       - name: Notarize (macOS)
-        if: runner.os == 'macOS' && ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v')))
+        if: steps.apple-signing.outputs.notarize == 'true'
         shell: bash
         env:
           APPLE_NOTARIZE_ID: ${{ secrets.APPLE_NOTARIZE_ID }}
@@ -342,7 +368,7 @@ jobs:
           xcrun stapler staple build/deskflow[-_]*.dmg
 
       - name: Clean up keychain
-        if: always() && runner.os == 'macOS' && ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v')))
+        if: always() && steps.apple-signing.outputs.codesign == 'true'
         uses: ./.github/actions/codesign-keychain
         with:
           action: cleanup
