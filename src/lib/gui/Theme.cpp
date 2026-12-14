@@ -338,7 +338,6 @@ QWidget#logDockBody QTextEdit {
   background-color: @consoleBg@;
   border: none;
   color: @consoleText@;
-  font-family: monospace;
 }
 
 QWidget#statusBar {

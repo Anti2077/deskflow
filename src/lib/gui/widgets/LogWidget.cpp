@@ -25,7 +25,12 @@ LogWidget::LogWidget(QWidget *parent) : QWidget{parent}, m_textLog{new QPlainTex
 
   setLayout(layout);
 
-  connect(deskflow::gui::Logger::instance(), &deskflow::gui::Logger::newLine, this, &LogWidget::appendLine);
+  // Qt can log while polishing fonts or laying out this document. A direct
+  // append would re-enter that layout; always deliver logs on the next event turn.
+  connect(
+      deskflow::gui::Logger::instance(), &deskflow::gui::Logger::newLine, this, &LogWidget::appendLine,
+      Qt::QueuedConnection
+  );
 }
 
 void LogWidget::appendLine(const QString &msg)
