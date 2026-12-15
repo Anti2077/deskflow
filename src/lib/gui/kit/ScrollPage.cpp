@@ -7,6 +7,7 @@
 #include "kit/ScrollPage.h"
 
 #include <QFrame>
+#include <QLayout>
 #include <QScrollArea>
 #include <QStackedWidget>
 
@@ -26,6 +27,10 @@ void wrapPageInScrollArea(QStackedWidget *stack, QWidget *page)
   area->setFrameShape(QFrame::NoFrame);
   area->setWidgetResizable(true);
   area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+  // Keep labels and rows at their layout minimum instead of clipping them
+  // when the available height is smaller than the settings page.
+  if (page->layout())
+    page->layout()->setSizeConstraint(QLayout::SetMinimumSize);
   area->setWidget(page);
   stack->insertWidget(index, area);
   stack->removeWidget(page);

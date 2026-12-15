@@ -237,27 +237,6 @@ QLineEdit#kitSearch:focus {
   border-color: @accent@;
 }
 
-QCheckBox#kitSwitch::indicator,
-QGroupBox::indicator {
-  width: 34px;
-  height: 20px;
-  border-radius: 10px;
-  background-color: @track@;
-  border: 1px solid @border@;
-}
-
-QCheckBox#kitSwitch::indicator:checked,
-QGroupBox::indicator:checked {
-  background-color: @accent@;
-  border-color: @accent@;
-}
-
-QCheckBox#kitSwitch::indicator:disabled,
-QGroupBox::indicator:disabled {
-  background-color: @hover@;
-  border-color: @border@;
-}
-
 QLabel#kitStatusPillRunning {
   background-color: @successSoft@;
   border-radius: 9px;
@@ -364,8 +343,6 @@ QPushButton#statusButton:hover {
 
 QLineEdit,
 QComboBox,
-QSpinBox,
-QDoubleSpinBox,
 QPlainTextEdit,
 QTextEdit {
   background-color: @card@;
@@ -376,16 +353,12 @@ QTextEdit {
 }
 
 QLineEdit:focus,
-QComboBox:focus,
-QSpinBox:focus,
-QDoubleSpinBox:focus {
+QComboBox:focus {
   border-color: @accent@;
 }
 
 QLineEdit:disabled,
-QComboBox:disabled,
-QSpinBox:disabled,
-QDoubleSpinBox:disabled {
+QComboBox:disabled {
   color: @muted@;
 }
 
@@ -418,6 +391,64 @@ QPushButton {
 
 QDialogButtonBox QPushButton {
   min-width: 84px;
+}
+
+QScrollBar:vertical {
+  background: transparent;
+  width: 10px;
+  margin: 2px 0px;
+}
+
+QScrollBar::handle:vertical {
+  background: @border@;
+  border-radius: 4px;
+  min-height: 32px;
+  margin: 0px 2px;
+}
+
+QScrollBar::handle:vertical:hover {
+  background: @muted@;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+  height: 0px;
+  border: none;
+  background: transparent;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+  background: transparent;
+}
+
+QScrollBar:horizontal {
+  background: transparent;
+  height: 10px;
+  margin: 0px 2px;
+}
+
+QScrollBar::handle:horizontal {
+  background: @border@;
+  border-radius: 4px;
+  min-width: 32px;
+  margin: 2px 0px;
+}
+
+QScrollBar::handle:horizontal:hover {
+  background: @muted@;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+  width: 0px;
+  border: none;
+  background: transparent;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+  background: transparent;
 }
 
 QScrollArea {

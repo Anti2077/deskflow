@@ -75,25 +75,36 @@ public:
       const QSizeF size = area.size() * scale;
       painter->setClipRect(QRectF(QPointF(), size).adjusted(4, 4, -4, -4));
       auto font = QApplication::font();
-      font.setBold(true);
-      painter->setFont(font);
+      const QFontMetrics metrics(font);
+      const qreal lineHeight = metrics.height();
+      const qreal textWidth = std::max(qreal(0), size.width() - 16);
       painter->setPen(m_palette.color(QPalette::Text));
       const QString heading = QString::number(++number) + (display.primary ? QObject::tr(" · Primary") : QString());
-      painter->drawText(QRectF(8, 8, size.width() - 16, 24), Qt::AlignCenter, heading);
-      font.setBold(false);
-      painter->setFont(font);
-      painter->drawText(
-          QRectF(8, 32, size.width() - 16, std::max(qreal(16), size.height() - 64)), Qt::AlignCenter | Qt::TextWordWrap,
-          painter->fontMetrics().elidedText(m_computer.name(), Qt::ElideMiddle, int(size.width() - 16))
-      );
-      if (size.height() > 88) {
-        const auto detail = m_computer.displays().isEmpty()
-                                ? QObject::tr("Awaiting display information")
-                                : QString("%1 × %2%3")
-                                      .arg(display.geometry.width())
-                                      .arg(display.geometry.height())
-                                      .arg(display.name.isEmpty() ? QObject::tr(" · Desktop") : QString());
-        painter->drawText(QRectF(8, size.height() - 32, size.width() - 16, 24), Qt::AlignCenter, detail);
+      // Labels stay in screen coordinates. At small zoom levels show only the
+      // computer name; never draw several fixed-height lines on top of it.
+      if (textWidth > 0 && size.height() >= lineHeight + 12) {
+        if (size.height() >= 3 * lineHeight + 32) {
+          font.setBold(true);
+          painter->setFont(font);
+          painter->drawText(
+              QRectF(8, 8, textWidth, lineHeight), Qt::AlignCenter,
+              QFontMetrics(font).elidedText(heading, Qt::ElideRight, int(textWidth))
+          );
+          font.setBold(false);
+          painter->setFont(font);
+          const auto detail = m_computer.displays().isEmpty()
+                                  ? QObject::tr("Awaiting display information")
+                                  : QString("%1 × %2").arg(display.geometry.width()).arg(display.geometry.height());
+          painter->drawText(
+              QRectF(8, size.height() - lineHeight - 8, textWidth, lineHeight), Qt::AlignCenter,
+              metrics.elidedText(detail, Qt::ElideRight, int(textWidth))
+          );
+        }
+        painter->setFont(font);
+        painter->drawText(
+            QRectF(8, (size.height() - lineHeight) / 2, textWidth, lineHeight), Qt::AlignCenter,
+            metrics.elidedText(m_computer.name(), Qt::ElideMiddle, int(textWidth))
+        );
       }
       painter->restore();
     }

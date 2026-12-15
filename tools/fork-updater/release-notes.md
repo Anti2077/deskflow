@@ -1,8 +1,11 @@
-# Deskflow Anti2077 1.27.0.40
+# Deskflow Anti2077 1.27.0.41
 
-- Defer GUI log delivery to prevent re-entering Qt text layout during startup.
-- Keep the system fixed-width log font instead of overriding it with a stylesheet font family.
-- Add log-layout regression coverage, including a native Cocoa run before macOS packaging.
-- Retain the rebuilt UI, Chinese translations, updater and Windows elevation request.
+- Restore native number controls and check indicators; remove incomplete stylesheet arrows and switch tracks.
+- Use slim scrollbars without boxed arrow buttons.
+- Let the computer layout canvas fill its page; adapt labels to the available zoom level.
+- Keep settings headings and rows at their minimum height inside scrolling pages.
+- Restore the input ranges, steps and MB/ms units lost during the UI rebuild.
+- Add server settings regressions on both platforms and a native Cocoa run before Mac packaging.
+- Retain the .40 deferred logging startup fix, Chinese translations, updater and Windows elevation request.
 
-The macOS 27.2.1 crash reported for 1.27.0.39 still requires confirmation on the affected machine. Windows administrator input and an actual in-app upgrade remain unverified. UAC prompts require local confirmation.
+Native CI checks do not replace acceptance on the affected macOS 27.2.1 machine. Windows administrator input and an actual in-app upgrade remain unverified. UAC prompts require local confirmation.

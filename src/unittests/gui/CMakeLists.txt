@@ -17,3 +17,10 @@ create_test(
   SOURCE LogWidgetTests.cpp
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
 )
+
+create_test(
+  NAME ServerConfigDialogTests
+  DEPENDS gui
+  SOURCE ServerConfigDialogTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
+)
