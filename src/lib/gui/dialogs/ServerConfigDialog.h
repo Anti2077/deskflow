@@ -8,9 +8,9 @@
 
 #pragma once
 
-#include "ComputerSetupModel.h"
 #include "common/NetworkProtocol.h"
-#include "config/ServerConfig.h"
+#include "gui/ComputerSetupModel.h"
+#include "gui/config/ServerConfig.h"
 
 #include <QDialog>
 #include <QHash>

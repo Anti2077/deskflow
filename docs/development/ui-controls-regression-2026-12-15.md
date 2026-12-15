@@ -22,3 +22,9 @@ Chinese screenshots were inspected locally. Translation refresh is stable on a s
 The preview workflow runs the new tests on Windows and Mac, with a separate native Cocoa run before packaging. Cocoa screenshots are retained in deskflow-macos-ui-regression. At the time of this local record the new native run has not completed. Linux screenshots do not establish Mac appearance or affected-machine acceptance.
 
 Still pending: installation and UI acceptance on the reported macOS 27.2.1 machine, Windows administrator/UAC behavior, and an actual in-app upgrade.
+
+## Build integration correction
+
+The initial .41 CI (49465772915 and 49465699696) failed compiling the new test because ServerConfigDialog.h depended on the GUI library's private include directory. Windows, Debian and FreeBSD logs all report missing ComputerSetupModel.h. The local review executable had that directory on its include path and masked the issue.
+
+Use includes rooted at src/lib in ServerConfigDialog.h so consumers can compile it using the exported include path. Verify the test translation unit with the GUI-private include directory omitted before rebuilding.
