@@ -190,10 +190,6 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>How this computer connects to the server and how scrolling behaves.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Connection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -247,6 +243,10 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connection, remote keyboard shortcuts and scrolling on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1794,6 +1794,97 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     <message>
         <source>Reset to default values</source>
         <translation type="unfinished">Restablecer valores predeterminados</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutSettingsWidget</name>
+    <message>
+        <source>Shortcut habits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translate shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am used to Windows shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am used to Mac shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished">Cerca</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep original shortcuts in these apps (process names separated by semicolons):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available on the Windows receiving computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translation is off: keep the original shortcuts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

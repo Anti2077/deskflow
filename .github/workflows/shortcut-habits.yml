@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
+# SPDX-License-Identifier: MIT
+name: Shortcut habits native checks
+on:
+  push:
+    branches: ['feat/shortcut-habits-20261215']
+permissions:
+  contents: read
+concurrency:
+  group: shortcut-habits-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: amd64
+          spectre: true
+      - uses: ./.github/actions/install-dependencies
+        id: deps
+        with:
+          qt-version: 6.8.3
+          vcpkg-triplet: x64-windows-release
+      - name: Build and verify Windows receiver
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON -DBUILD_INSTALLER=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR=ON ${{ steps.deps.outputs.vcpkg-cmake-config }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build -j 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:SHORTCUT_SCREENSHOT = "$env:RUNNER_TEMP/shortcut-windows.png"
+          ctest --test-dir build/src/unittests -R '^(ShortcutTranslatorTests|ClientConfigDialogTests|ServerProxyTests|KeyStateTests|SettingsTests)$' --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shortcut-windows-evidence
+          path: |
+            build/src/unittests/Testing/Temporary/LastTest.log
+            ${{ runner.temp }}/shortcut-windows.png
+          if-no-files-found: warn
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/install-dependencies
+        with:
+          qt-version: 6.8.3
+      - name: Build and verify Mac compatibility
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON -DBUILD_INSTALLER=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR=ON -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+          cmake --build build -j 4
+          ctest --test-dir build/src/unittests -R '^(ShortcutTranslatorTests|ClientConfigDialogTests|ServerProxyTests|KeyStateTests|SettingsTests)$' --output-on-failure
+          SHORTCUT_SCREENSHOT="$RUNNER_TEMP/shortcut-macos.png" QT_QPA_PLATFORM=cocoa ctest --test-dir build/src/unittests -R '^ClientConfigDialogTests$' --output-on-failure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shortcut-macos-evidence
+          path: |
+            build/src/unittests/Testing/Temporary/LastTest.log
+            ${{ runner.temp }}/shortcut-macos.png
+          if-no-files-found: warn

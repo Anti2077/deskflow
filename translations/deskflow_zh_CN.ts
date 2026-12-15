@@ -191,7 +191,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>How this computer connects to the server and how scrolling behaves.</source>
-        <translation>这台计算机如何连接服务器，以及滚动如何表现。</translation>
+        <translation type="vanished">这台计算机如何连接服务器，以及滚动如何表现。</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -248,6 +248,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Clear</source>
         <translation>清除</translation>
+    </message>
+    <message>
+        <source>Connection, remote keyboard shortcuts and scrolling on this computer.</source>
+        <translation>设置这台电脑的连接、远端快捷键和滚动方式。</translation>
     </message>
 </context>
 <context>
@@ -1826,6 +1830,97 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Reset to default values</source>
         <translation>恢复默认值</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutSettingsWidget</name>
+    <message>
+        <source>Shortcut habits</source>
+        <translation>快捷键习惯</translation>
+    </message>
+    <message>
+        <source>Use familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation>从 Mac 控制这台 Windows 电脑时，使用你熟悉的快捷键。</translation>
+    </message>
+    <message>
+        <source>Translate shortcuts</source>
+        <translation>启用快捷键翻译</translation>
+    </message>
+    <message>
+        <source>I am used to Windows shortcuts</source>
+        <translation>我习惯 Windows 键位</translation>
+    </message>
+    <message>
+        <source>I am used to Mac shortcuts</source>
+        <translation>我习惯 Mac 键位</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>全选</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>打印</translation>
+    </message>
+    <message>
+        <source>New tab</source>
+        <translation>新建标签页</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1（%2）</translation>
+    </message>
+    <message>
+        <source>Keep original shortcuts in these apps (process names separated by semicolons):</source>
+        <translation>在这些应用中保持原始快捷键（进程名用英文分号分隔）：</translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation>仅作用于远端输入。未勾选的规则和其他组合键保持原样。默认排除终端窗口和系统远程桌面。本版不转换重做、应用切换和退出快捷键。保存后会重启连接；使用新设置前请松开已按住的键。</translation>
+    </message>
+    <message>
+        <source>Available on the Windows receiving computer.</source>
+        <translation>请在 Windows 接收端电脑上设置。</translation>
+    </message>
+    <message>
+        <source>Translation is off: keep the original shortcuts.</source>
+        <translation>翻译已关闭：保持原始快捷键。</translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
+        <translation>复制：⌘C → Ctrl+C。直接按 Ctrl+C 时保持原意。</translation>
+    </message>
+    <message>
+        <source>Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.</source>
+        <translation>复制：Ctrl+C → Ctrl+C。Windows 快捷键保持原样。</translation>
     </message>
 </context>
 <context>

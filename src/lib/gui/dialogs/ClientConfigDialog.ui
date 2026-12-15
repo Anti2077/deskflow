@@ -25,7 +25,7 @@
   <item>
    <widget class="QLabel" name="kitPageDescription">
     <property name="wordWrap"><bool>true</bool></property>
-    <property name="text"><string>How this computer connects to the server and how scrolling behaves.</string></property>
+    <property name="text"><string>Connection, remote keyboard shortcuts and scrolling on this computer.</string></property>
    </widget>
   </item>
   <item>
@@ -151,7 +151,7 @@
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
       </property>
-      <layout class="QHBoxLayout" name="kitRowHScrollLayout">
+      <layout class="QVBoxLayout" name="kitRowHScrollLayout">
        <property name="spacing"><number>16</number></property>
        <property name="leftMargin"><number>0</number></property>
        <property name="topMargin"><number>10</number></property>
@@ -178,6 +178,8 @@
        </layout>
       </item>
       <item>
+       <layout class="QHBoxLayout" name="kitRowHScrollLayoutControls">
+      <item>
        <widget class="QCheckBox" name="cbXScrollInvert">
         <property name="text"><string>Invert</string></property>
        </widget>
@@ -198,6 +200,8 @@
         <property name="value"><double>1.000000000000000</double></property>
        </widget>
       </item>
+       </layout>
+      </item>
       </layout>
      </widget>
     </item>
@@ -212,7 +216,7 @@
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Minimum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
       </property>
-      <layout class="QHBoxLayout" name="kitRowVScrollLayout">
+      <layout class="QVBoxLayout" name="kitRowVScrollLayout">
        <property name="spacing"><number>16</number></property>
        <property name="leftMargin"><number>0</number></property>
        <property name="topMargin"><number>10</number></property>
@@ -239,6 +243,8 @@
        </layout>
       </item>
       <item>
+       <layout class="QHBoxLayout" name="kitRowVScrollLayoutControls">
+      <item>
        <widget class="QCheckBox" name="cbYScrollInvert">
         <property name="text"><string>Invert</string></property>
        </widget>
@@ -258,6 +264,8 @@
         <property name="singleStep"><double>0.010000000000000</double></property>
         <property name="value"><double>1.000000000000000</double></property>
        </widget>
+      </item>
+       </layout>
       </item>
       </layout>
      </widget>

@@ -67,6 +67,8 @@ add_library(${target} STATIC
   dialogs/ActionDialog.cpp
   dialogs/ActionDialog.h
   dialogs/ActionDialog.ui
+  widgets/ShortcutSettingsWidget.h
+  widgets/ShortcutSettingsWidget.cpp
   dialogs/ClientConfigDialog.h
   dialogs/ClientConfigDialog.cpp
   dialogs/ClientConfigDialog.ui

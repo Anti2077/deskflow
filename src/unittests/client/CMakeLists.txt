@@ -12,3 +12,10 @@ create_test(
   SOURCE ServerProxyTests.cpp
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/client"
 )
+
+create_test(
+  NAME ShortcutTranslatorTests
+  DEPENDS client
+  SOURCE ShortcutTranslatorTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/client"
+)

@@ -366,6 +366,21 @@ QVariant Settings::defaultValue(const QString &key)
   if (key == Daemon::LogFile)
     return QStringLiteral("%1/%2-daemon.log").arg(Settings::settingsPath(), kAppId);
 
+  if (key == Client::ShortcutTranslation)
+    return false;
+
+  if (key == Client::ShortcutHabit)
+    return QStringLiteral("windows");
+
+  if (key == Client::ShortcutExcludedApps)
+    return QStringList{
+        QStringLiteral("WindowsTerminal.exe"), QStringLiteral("OpenConsole.exe"), QStringLiteral("conhost.exe"),
+        QStringLiteral("mintty.exe"), QStringLiteral("mstsc.exe")
+    };
+
+  if (key == Client::ShortcutDisabledKeys)
+    return QStringList();
+
   if (key == Client::YScrollScale || key == Client::XScrollScale)
     return 1.0;
 

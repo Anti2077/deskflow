@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: MIT
 
 add_library(client STATIC
+  ShortcutTranslator.cpp
+  ShortcutTranslator.h
   Client.cpp
   Client.h
   ServerProxy.cpp
