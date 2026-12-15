@@ -9,9 +9,29 @@
 #include <QFrame>
 #include <QLayout>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QStackedWidget>
 
 namespace deskflow::gui::kit {
+namespace {
+
+class PageScrollArea : public QScrollArea
+{
+public:
+  QSize minimumSizeHint() const override
+  {
+    auto hint = QScrollArea::minimumSizeHint();
+    if (const auto *page = widget()) {
+      // The horizontal scrollbar is hidden, so the containing dialog must
+      // reserve the page's minimum width, including room for vertical scrolling.
+      const int width = qMax(page->minimumSizeHint().width(), page->minimumWidth());
+      hint.setWidth(qMax(hint.width(), width + 2 * frameWidth() + verticalScrollBar()->sizeHint().width()));
+    }
+    return hint;
+  }
+};
+
+} // namespace
 
 void wrapPageInScrollArea(QStackedWidget *stack, QWidget *page)
 {
@@ -22,7 +42,7 @@ void wrapPageInScrollArea(QStackedWidget *stack, QWidget *page)
   if (index < 0)
     return;
 
-  auto *area = new QScrollArea;
+  auto *area = new PageScrollArea;
   area->setObjectName(QStringLiteral("kitScrollArea"));
   area->setFrameShape(QFrame::NoFrame);
   area->setWidgetResizable(true);

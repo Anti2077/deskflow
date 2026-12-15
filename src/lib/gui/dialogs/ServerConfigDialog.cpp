@@ -56,6 +56,9 @@ ServerConfigDialog::ServerConfigDialog(QWidget *parent, ServerConfig &config)
 
   if (!deskflow::platform::isWindows())
     ui->cbWin32KeepForeground->setVisible(false);
+  // The .ui minimum is a baseline; larger fonts and translations may need
+  // more width to keep scroll pages usable without horizontal clipping.
+  setMinimumSize(minimumSize().expandedTo(minimumSizeHint()));
   initConnections();
   auto *displayTimer = new QTimer(this);
   connect(displayTimer, &QTimer::timeout, this, [this] {

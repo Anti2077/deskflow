@@ -28,3 +28,14 @@ Still pending: installation and UI acceptance on the reported macOS 27.2.1 machi
 The initial .41 CI (49465772915 and 49465699696) failed compiling the new test because ServerConfigDialog.h depended on the GUI library's private include directory. Windows, Debian and FreeBSD logs all report missing ComputerSetupModel.h. The local review executable had that directory on its include path and masked the issue.
 
 Use includes rooted at src/lib in ServerConfigDialog.h so consumers can compile it using the exported include path. Verify the test translation unit with the GUI-private include directory omitted before rebuilding.
+
+
+## Minimum-width correction after CI 49468030976
+
+Windows x64/ARM64, FreeBSD, Debian and other completed non-Flatpak jobs now build and test successfully. The preview Mac ARM job did not acquire a runner; annotations explicitly report capacity constraints. It was retried separately.
+
+Both Flatpak architectures compile successfully but fail the existing advanced-page regression under Qt 6.11.3 / QPA minimal: horizontal range 82, expected zero. This was reproduced exactly on local Qt 6.8.3 with QPA minimal; the offscreen-only local run had missed it. The hidden horizontal scrollbar did not propagate the page's minimum width, and the explicit dialog minimum prevented automatic growth.
+
+Forward the page minimum width and vertical-scrollbar allowance through the scroll area's minimumSizeHint, then expand the server dialog's baseline minimum to its content minimum after loading controls. Keep the existing zero-overflow assertion.
+
+Executed locally: the unchanged baseline fails with 82 pixels of horizontal overflow; all three behavioral cases pass on the corrected code under minimal and offscreen, in English and Chinese (initialization/cleanup are separate). This is a focused local executable using the production sources; full repository configuration was attempted but the local toolchain lacks OpenSSL development dependencies, so the actual repository test target remains for CI verification. No translation strings changed; lrelease reports 419 finished, zero unfinished. Native Cocoa, package verification, affected-machine acceptance and the other platform limitations above remain pending.
