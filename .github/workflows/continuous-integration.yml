@@ -492,7 +492,8 @@ jobs:
 
   release:
     needs: ci-passed
-    if: (github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v'))
+    # Fork builds publish through fork-preview.yml; this job updates upstream releases and Homebrew.
+    if: github.repository == 'deskflow/deskflow' && ((github.ref == 'refs/heads/master') || (contains(github.ref, '/tags/v')))
     runs-on: ubuntu-latest
 
     steps:
