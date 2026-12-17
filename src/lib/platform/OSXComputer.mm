@@ -1712,8 +1712,7 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
       const auto generation = computer->m_scrollGeneration.load(std::memory_order_relaxed);
       if (generation != computer->m_seenScrollGeneration || precise != computer->m_lastScrollWasPrecise ||
           (scroll.phase & (NSEventPhaseBegan | NSEventPhaseCancelled)) != 0) {
-        computer->m_preciseScrollX.reset();
-        computer->m_preciseScrollY.reset();
+        computer->m_scrollDelta.reset();
       }
       computer->m_seenScrollGeneration = generation;
       computer->m_lastScrollWasPrecise = precise;
@@ -1721,15 +1720,15 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
         // DMWM uses signed 16-bit wheel units. 120 units is one wheel notch;
         // points per notch is user calibration, not a native pixel mapping.
         const double unitsPerPoint = 120.0 / computer->m_scrollPointsPerNotch;
-        computer->onMouseWheel(
-            computer->m_preciseScrollX.apply(scroll.scrollingDeltaX, unitsPerPoint, INT16_MAX),
-            computer->m_preciseScrollY.apply(scroll.scrollingDeltaY, unitsPerPoint, INT16_MAX)
-        );
+        const auto [x, y] =
+            computer->m_scrollDelta.precise(scroll.scrollingDeltaX, scroll.scrollingDeltaY, unitsPerPoint);
+        computer->onMouseWheel(x, y);
       } else {
-        computer->onMouseWheel(
+        const auto [x, y] = deskflow::OSXScrollDelta::wheel(
             computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis2)),
             computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis1))
         );
+        computer->onMouseWheel(x, y);
       }
     }
     break;

@@ -11,6 +11,12 @@ if (WIN32)
   )
 elseif(APPLE)
   create_test(
+    NAME OSXScrollDirectionTests
+    DEPENDS platform
+    SOURCE OSXScrollDirectionTests.mm
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/platform"
+  )
+  create_test(
     NAME OSXClipboardTests
     DEPENDS platform
     LIBS base arch

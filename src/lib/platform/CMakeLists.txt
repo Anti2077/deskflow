@@ -93,6 +93,7 @@ elseif(APPLE)
     OSXCocoaApp.h
     OSXCocoaApp.m
     OSXComputer.h
+    OSXScrollDelta.h
     OSXComputer.mm
     OSXEventQueueBuffer.cpp
     OSXEventQueueBuffer.h

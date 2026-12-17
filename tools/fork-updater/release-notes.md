@@ -1,12 +1,8 @@
-# Deskflow Anti2077 1.27.0.42
+# Deskflow Anti2077 1.27.0.43
 
-- Restore native number controls and check indicators; remove incomplete stylesheet arrows and switch tracks.
-- Use slim scrollbars without boxed arrow buttons.
-- Let the computer layout canvas fill its page; adapt labels to the available zoom level.
-- Keep settings headings and rows at their minimum height inside scrolling pages.
-- Reserve settings-page width for the active font and translation, preventing clipping with hidden horizontal scrollbars.
-- Restore the input ranges, steps and MB/ms units lost during the UI rebuild.
-- Add server settings regressions on both platforms and a native Cocoa run before Mac packaging.
-- Retain the .40 deferred logging startup fix, Chinese translations, updater and Windows elevation request.
+- 修正 Mac 向 Windows 发送横向滚动时方向相反的问题，覆盖精细触控板和普通滚轮路径。
+- 保留纵向方向、精细滚动的小增量累积、速度校准与惯性事件处理。
+- 不更改系统自然滚动选项或接收端的手动反向设置；如曾用接收端“反向横向滚动”补偿旧问题，请在更新后恢复该选项。
+- 延续 .42 的界面修正、应用内更新、日志启动修复和 Windows 提权入口。
 
-Native CI checks do not replace acceptance on the affected macOS 27.2.1 machine. Windows administrator input and an actual in-app upgrade remain unverified. UAC prompts require local confirmation.
+本版不包含尚未发布的快捷键习惯翻译、原生触控板手势或141逻辑像素逐屏切换修复。Windows管理员窗口和真实应用内安装后的权限延续仍需实测；UAC安全桌面继续由本机确认。

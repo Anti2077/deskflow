@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "common/InputDelta.h"
+#include "platform/OSXScrollDelta.h"
 #include <atomic>
 
 #include "deskflow/PlatformComputer.h"
@@ -228,8 +228,7 @@ private:
   bool m_isOnComputer;
   bool m_usePreciseScroll = false;
   double m_scrollPointsPerNotch = 40.0;
-  deskflow::InputDelta m_preciseScrollX;
-  deskflow::InputDelta m_preciseScrollY;
+  deskflow::OSXScrollDelta m_scrollDelta;
   bool m_lastScrollWasPrecise = false;
   std::atomic<uint64_t> m_scrollGeneration{0};
   uint64_t m_seenScrollGeneration = 0;

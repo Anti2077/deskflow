@@ -35,3 +35,10 @@ create_test(
   SOURCE InputDeltaTests.cpp
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/common"
 )
+
+create_test(
+  NAME OSXScrollDeltaTests
+  DEPENDS common
+  SOURCE OSXScrollDeltaTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/common"
+)
