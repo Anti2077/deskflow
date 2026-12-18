@@ -191,7 +191,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>How this computer connects to the server and how scrolling behaves.</source>
-        <translation>这台计算机如何连接服务器，以及滚动如何表现。</translation>
+        <translation type="vanished">这台计算机如何连接服务器，以及滚动如何表现。</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -248,6 +248,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Clear</source>
         <translation>清除</translation>
+    </message>
+    <message>
+        <source>Connection, remote keyboard shortcuts and scrolling on this computer.</source>
+        <translation>设置这台电脑的连接、远端快捷键和滚动方式。</translation>
     </message>
 </context>
 <context>
@@ -942,6 +946,52 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <source>Not connected</source>
         <translation>未连接</translation>
     </message>
+    <message>
+        <source>Administrator</source>
+        <translation>管理员</translation>
+    </message>
+    <message>
+        <source>Standard user</source>
+        <translation>普通用户</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>未核实</translation>
+    </message>
+    <message>
+        <source>Windows input permissions</source>
+        <translation>Windows 输入权限</translation>
+    </message>
+    <message>
+        <source>Deskflow window: %1
+Desktop input process: %2
+
+Windows blocks input from a standard process to administrator windows. Restart Deskflow as administrator and confirm the Windows prompt locally. The service elevation setting only applies when a system service is installed. UAC secure desktop prompts still require local input.</source>
+        <translation>Deskflow 窗口：%1
+桌面输入进程：%2
+
+Windows 会阻止普通权限进程向管理员窗口注入输入。请以管理员身份重启 Deskflow，并在 Windows 本机确认授权。服务提权设置仅在安装了系统服务时生效。UAC 安全桌面提示仍需本机操作。</translation>
+    </message>
+    <message>
+        <source>Restart as administrator</source>
+        <translation>以管理员身份重启</translation>
+    </message>
+    <message>
+        <source>Administrator restart</source>
+        <translation>管理员重启</translation>
+    </message>
+    <message>
+        <source>Administrator permission was cancelled. Deskflow is still running with its current permissions.</source>
+        <translation>已取消管理员授权。Deskflow 继续以当前权限运行。</translation>
+    </message>
+    <message>
+        <source>Could not start Deskflow as administrator (Windows error %1). The current connection has been kept.</source>
+        <translation>无法以管理员身份启动 Deskflow（Windows 错误 %1），已保留当前连接。</translation>
+    </message>
+    <message>
+        <source>Windows input permissions...</source>
+        <translation>Windows 输入权限…</translation>
+    </message>
 </context>
 <context>
     <name>NewComputerWidget</name>
@@ -1141,6 +1191,10 @@ Double click to edit. Delete to remove.</source>
     <message>
         <source> · Desktop</source>
         <translation type="vanished"> · 整个桌面</translation>
+    </message>
+    <message>
+        <source>Administrator restart could not finish. Close Deskflow and start it as administrator on this Windows computer.</source>
+        <translation>未能完成管理员重启。请在这台 Windows 电脑上关闭 Deskflow，再以管理员身份启动。</translation>
     </message>
 </context>
 <context>
@@ -1826,6 +1880,101 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Reset to default values</source>
         <translation>恢复默认值</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutSettingsWidget</name>
+    <message>
+        <source>Shortcut habits (experimental)</source>
+        <translation>快捷键习惯（实验性）</translation>
+    </message>
+    <message>
+        <source>Use familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation type="vanished">从 Mac 控制这台 Windows 电脑时，使用你熟悉的快捷键。</translation>
+    </message>
+    <message>
+        <source>Translate shortcuts</source>
+        <translation>启用快捷键翻译</translation>
+    </message>
+    <message>
+        <source>I am used to Windows shortcuts</source>
+        <translation>我习惯 Windows 键位</translation>
+    </message>
+    <message>
+        <source>I am used to Mac shortcuts</source>
+        <translation>我习惯 Mac 键位</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>全选</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>打印</translation>
+    </message>
+    <message>
+        <source>New tab</source>
+        <translation>新建标签页</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1（%2）</translation>
+    </message>
+    <message>
+        <source>Keep original shortcuts in these apps (process names separated by semicolons):</source>
+        <translation>在这些应用中保持原始快捷键（进程名用英文分号分隔）：</translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation>仅作用于远端输入。未勾选的规则和其他组合键保持原样。默认排除终端窗口和系统远程桌面。本版不转换重做、应用切换和退出快捷键。保存后会重启连接；使用新设置前请松开已按住的键。</translation>
+    </message>
+    <message>
+        <source>Available on the Windows receiving computer.</source>
+        <translation>请在 Windows 接收端电脑上设置。</translation>
+    </message>
+    <message>
+        <source>Translation is off: keep the original shortcuts.</source>
+        <translation>翻译已关闭：保持原始快捷键。</translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
+        <translation>复制：⌘C → Ctrl+C。直接按 Ctrl+C 时保持原意。</translation>
+    </message>
+    <message>
+        <source>Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.</source>
+        <translation>复制：Ctrl+C → Ctrl+C。Windows 快捷键保持原样。</translation>
+    </message>
+    <message>
+        <source>Experimental and off by default. Enable familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation>实验性功能，默认关闭。启用后，从 Mac 控制这台 Windows 电脑时可使用熟悉的快捷键。</translation>
     </message>
 </context>
 <context>

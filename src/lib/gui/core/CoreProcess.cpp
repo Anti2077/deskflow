@@ -7,6 +7,7 @@
 
 #include "CoreProcess.h"
 #include "common/DisplayTopology.h"
+#include "gui/WindowsElevation.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -152,7 +153,19 @@ void CoreProcess::checkExistingProcess()
   qInfo("checking existing core");
 
   auto *client = new ipc::CoreIpcClient(this);
-  connect(client, &ipc::CoreIpcClient::connected, this, [client] {
+  connect(client, &ipc::CoreIpcClient::connected, this, [this, client] {
+#ifdef Q_OS_WIN
+    // A surviving same-version desktop core may still have the old, standard token.
+    // Restart it through IPC so the replacement inherits this elevated GUI's token.
+    if (Settings::value(Settings::Core::ProcessMode).value<ProcessMode>() == ProcessMode::Desktop &&
+        windows::processElevation() == windows::Elevation::Elevated) {
+      qInfo("replacing existing desktop core to inherit administrator permissions");
+      client->sendStop();
+      return;
+    }
+#else
+    Q_UNUSED(this)
+#endif
     qInfo("existing core has matching version, leaving it running");
     client->deleteLater();
   });
@@ -239,6 +252,18 @@ void CoreProcess::startForegroundProcess(const QStringList &args)
   m_process->start(m_appPath, args);
 
   if (m_process->waitForStarted()) {
+#ifdef Q_OS_WIN
+    const auto elevation = windows::processElevation(m_process->processId());
+    qInfo(
+        "Windows desktop input process elevation: %s", elevation == windows::Elevation::Elevated   ? "administrator"
+                                                       : elevation == windows::Elevation::Standard ? "standard user"
+                                                                                                   : "not verified"
+    );
+    if (elevation == windows::Elevation::Standard)
+      qWarning(
+          "Administrator windows may reject input. Use File > Windows input permissions to restart as administrator."
+      );
+#endif
     setProcessState(Started);
   } else {
     setProcessState(Stopped);

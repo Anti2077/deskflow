@@ -100,6 +100,7 @@ private:
   void openAboutDialog();
   void showUpdateDialog(bool checkNow);
   void handleUpdateInstallationStarted();
+  void showWindowsInputPermissions();
   void openSettings();
   void startCore();
   void stopCore();
@@ -210,6 +211,7 @@ private:
   QAction *m_actionStopCore = nullptr;
   QAction *m_actionShowHelp = nullptr;
   QAction *m_actionCheckUpdate = nullptr;
+  QAction *m_actionWindowsInputPermissions = nullptr;
 
   // Network monitoring
   NetworkMonitor *m_networkMonitor = nullptr;

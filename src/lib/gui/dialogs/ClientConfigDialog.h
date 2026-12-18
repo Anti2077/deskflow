@@ -9,6 +9,7 @@
 #include <QDialog>
 
 class SettingsDialogButtonBox;
+class ShortcutSettingsWidget;
 
 namespace Ui {
 class ClientConfigDialog;
@@ -76,6 +77,7 @@ private:
 
   void clearServerHistory();
 
+  ShortcutSettingsWidget *m_shortcuts = nullptr;
   Ui::ClientConfigDialog *ui = nullptr;
   SettingsDialogButtonBox *m_buttonBox = nullptr;
 };

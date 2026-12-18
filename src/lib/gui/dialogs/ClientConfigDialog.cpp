@@ -11,7 +11,11 @@
 #include "gui/widgets/SettingsDialogButtonBox.h"
 #include "kit/Roles.h"
 
+#include "gui/widgets/ShortcutSettingsWidget.h"
+
 #include <QPushButton>
+#include <QScrollArea>
+#include <QVBoxLayout>
 
 ClientConfigDialog::ClientConfigDialog(QWidget *parent)
     : QDialog(parent),
@@ -19,6 +23,24 @@ ClientConfigDialog::ClientConfigDialog(QWidget *parent)
       m_buttonBox{new SettingsDialogButtonBox(this)}
 {
   ui->setupUi(this);
+  // Keep the footer visible while the connection, keyboard and scroll cards can scroll.
+  auto content = new QWidget(this);
+  auto contentLayout = new QVBoxLayout(content);
+  contentLayout->setContentsMargins(0, 0, 0, 0);
+  contentLayout->setSpacing(14);
+  m_shortcuts = new ShortcutSettingsWidget(content);
+  contentLayout->addWidget(m_shortcuts);
+  while (ui->rootLayout->count() > 3) {
+    auto item = ui->rootLayout->takeAt(2);
+    contentLayout->addWidget(item->widget());
+    delete item;
+  }
+  contentLayout->addStretch();
+  auto scroll = new QScrollArea(this);
+  scroll->setFrameShape(QFrame::NoFrame);
+  scroll->setWidgetResizable(true);
+  scroll->setWidget(content);
+  ui->rootLayout->insertWidget(2, scroll, 1);
   deskflow::gui::kit::applyRoleNames(this);
   ui->footerLayout->addWidget(m_buttonBox);
   ui->btnClearServerHistory->setIcon(QIcon::fromTheme(QStringLiteral("edit-clear-all")));
@@ -42,6 +64,7 @@ void ClientConfigDialog::changeEvent(QEvent *e)
 
 void ClientConfigDialog::updateControls() const
 {
+  m_shortcuts->updateControls();
   const auto writable = Settings::isWritable();
   ui->cbDynamicConnectTime->setEnabled(writable);
   ui->cbLanguageSync->setEnabled(writable);
@@ -56,6 +79,7 @@ void ClientConfigDialog::updateControls() const
 
 void ClientConfigDialog::initConnections() const
 {
+  connect(m_shortcuts, &ShortcutSettingsWidget::edited, this, &ClientConfigDialog::setButtonBoxEnabledButtons);
   connect(m_buttonBox, &SettingsDialogButtonBox::accepted, this, &ClientConfigDialog::save);
   connect(m_buttonBox, &SettingsDialogButtonBox::rejected, this, &QDialog::reject);
   connect(m_buttonBox, &SettingsDialogButtonBox::reset, this, &ClientConfigDialog::load);
@@ -75,7 +99,8 @@ void ClientConfigDialog::initConnections() const
 
 bool ClientConfigDialog::isModified() const
 {
-  return (ui->cbDynamicConnectTime->isChecked() != Settings::value(Settings::Client::DynamicConnectionRetry).toBool()
+  return m_shortcuts->isModified() ||
+         (ui->cbDynamicConnectTime->isChecked() != Settings::value(Settings::Client::DynamicConnectionRetry).toBool()
          ) ||
          (ui->cbLanguageSync->isChecked() != Settings::value(Settings::Client::LanguageSync).toBool()) ||
          (ui->cbYScrollInvert->isChecked() != Settings::value(Settings::Client::InvertYScroll).toBool()) ||
@@ -86,7 +111,8 @@ bool ClientConfigDialog::isModified() const
 
 bool ClientConfigDialog::isDefault() const
 {
-  return (ui->cbDynamicConnectTime->isChecked() ==
+  return !m_shortcuts->isModified(true) &&
+         (ui->cbDynamicConnectTime->isChecked() ==
           Settings::defaultValue(Settings::Client::DynamicConnectionRetry).toBool()) &&
          (ui->cbLanguageSync->isChecked() == Settings::defaultValue(Settings::Client::LanguageSync).toBool()) &&
          (ui->cbYScrollInvert->isChecked() == Settings::defaultValue(Settings::Client::InvertYScroll).toBool()) &&
@@ -105,6 +131,7 @@ void ClientConfigDialog::setButtonBoxEnabledButtons() const
 
 void ClientConfigDialog::load()
 {
+  m_shortcuts->load();
   ui->cbDynamicConnectTime->setChecked(Settings::value(Settings::Client::DynamicConnectionRetry).toBool());
   ui->cbLanguageSync->setChecked(Settings::value(Settings::Client::LanguageSync).toBool());
   ui->cbYScrollInvert->setChecked(Settings::value(Settings::Client::InvertYScroll).toBool());
@@ -116,6 +143,7 @@ void ClientConfigDialog::load()
 
 void ClientConfigDialog::resetToDefault()
 {
+  m_shortcuts->load(true);
   ui->cbDynamicConnectTime->setChecked(Settings::defaultValue(Settings::Client::DynamicConnectionRetry).toBool());
   ui->cbLanguageSync->setChecked(Settings::defaultValue(Settings::Client::LanguageSync).toBool());
   ui->cbYScrollInvert->setChecked(Settings::defaultValue(Settings::Client::InvertYScroll).toBool());
@@ -126,6 +154,7 @@ void ClientConfigDialog::resetToDefault()
 
 void ClientConfigDialog::save()
 {
+  m_shortcuts->save();
   Settings::setValue(Settings::Client::DynamicConnectionRetry, ui->cbDynamicConnectTime->isChecked());
   Settings::setValue(Settings::Client::LanguageSync, ui->cbLanguageSync->isChecked());
   Settings::setValue(Settings::Client::InvertYScroll, ui->cbYScrollInvert->isChecked());

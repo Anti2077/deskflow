@@ -544,6 +544,7 @@ void Client::cleanupConnection()
 void Client::cleanupComputer()
 {
   if (m_server != nullptr) {
+    m_server->releaseShortcutKeys();
     if (m_ready) {
       m_computer->disable();
       m_ready = false;

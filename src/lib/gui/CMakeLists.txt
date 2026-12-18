@@ -19,6 +19,8 @@ add_library(${target} STATIC
   ComputerSetupModel.h
   Diagnostic.cpp
   Diagnostic.h
+  WindowsElevation.cpp
+  WindowsElevation.h
   FileTail.cpp
   FileTail.h
   Logger.cpp
@@ -67,6 +69,8 @@ add_library(${target} STATIC
   dialogs/ActionDialog.cpp
   dialogs/ActionDialog.h
   dialogs/ActionDialog.ui
+  widgets/ShortcutSettingsWidget.h
+  widgets/ShortcutSettingsWidget.cpp
   dialogs/ClientConfigDialog.h
   dialogs/ClientConfigDialog.cpp
   dialogs/ClientConfigDialog.ui
@@ -149,3 +153,7 @@ target_sources(gui PRIVATE
 )
 
 target_link_libraries(gui PUBLIC Qt6::Network)
+
+if(WIN32)
+  target_link_libraries(gui PUBLIC advapi32 shell32)
+endif()

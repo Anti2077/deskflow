@@ -81,6 +81,24 @@
 // enable; <unused>
 #define DESKFLOW_MSG_FAKE_INPUT DESKFLOW_HOOK_LAST_MSG + 12
 
+static void send_input(INPUT &input)
+{
+  static thread_local ULONGLONG nextWarning = 0;
+  SetLastError(ERROR_SUCCESS);
+  if (SendInput(1, &input, sizeof(input)) != 1) {
+    const auto error = GetLastError();
+    const auto now = GetTickCount64();
+    if (now >= nextWarning) {
+      LOG_WARN(
+          "Windows rejected injected input (error %lu). Check File > Windows input permissions; administrator windows "
+          "may require an elevated input process. UAC secure desktop requires local input.",
+          error
+      );
+      nextWarning = now + 10000;
+    }
+  }
+}
+
 static void send_keyboard_input(WORD wVk, WORD wScan, DWORD dwFlags)
 {
   INPUT inp;
@@ -90,7 +108,7 @@ static void send_keyboard_input(WORD wVk, WORD wScan, DWORD dwFlags)
   inp.ki.dwFlags = dwFlags & 0xF;
   inp.ki.time = 0;
   inp.ki.dwExtraInfo = 0;
-  SendInput(1, &inp, sizeof(inp));
+  send_input(inp);
 }
 
 static void send_mouse_input(DWORD dwFlags, DWORD dx, DWORD dy, DWORD dwData)
@@ -103,7 +121,7 @@ static void send_mouse_input(DWORD dwFlags, DWORD dx, DWORD dy, DWORD dwData)
   inp.mi.mouseData = dwData;
   inp.mi.time = 0;
   inp.mi.dwExtraInfo = 0;
-  SendInput(1, &inp, sizeof(inp));
+  send_input(inp);
 }
 
 //

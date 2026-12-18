@@ -41,6 +41,10 @@ public:
     inline static const auto InvertXScroll = QStringLiteral("client/invertXScroll");
     inline static const auto YScrollScale = QStringLiteral("client/yScrollScale");
     inline static const auto XScrollScale = QStringLiteral("client/xScrollScale");
+    inline static const auto ShortcutTranslation = QStringLiteral("client/shortcutTranslation");
+    inline static const auto ShortcutHabit = QStringLiteral("client/shortcutHabit");
+    inline static const auto ShortcutExcludedApps = QStringLiteral("client/shortcutExcludedApps");
+    inline static const auto ShortcutDisabledKeys = QStringLiteral("client/shortcutDisabledKeys");
     inline static const auto LanguageSync = QStringLiteral("client/languageSync");
     inline static const auto RemoteHost = QStringLiteral("client/remoteHost");
     inline static const auto RecentRemoteHosts = QStringLiteral("client/recentRemoteHosts");
@@ -204,6 +208,7 @@ public:
   static bool isWritable();
   static bool isPortableMode();
   static QString settingsFile();
+  static QString stateFile();
   static QString settingsPath();
   static QString serverConfigFile();
   static QString tlsDir();
@@ -280,6 +285,10 @@ private:
       Client::DynamicConnectionRetry
     , Client::InvertYScroll
     , Client::InvertXScroll
+    , Client::ShortcutTranslation
+    , Client::ShortcutHabit
+    , Client::ShortcutExcludedApps
+    , Client::ShortcutDisabledKeys
     , Client::LanguageSync
     , Client::RemoteHost
     , Client::RecentRemoteHosts
@@ -359,6 +368,10 @@ private:
     , Client::DynamicConnectionRetry
     , Client::InvertYScroll
     , Client::InvertXScroll
+    , Client::ShortcutTranslation
+    , Client::ShortcutHabit
+    , Client::ShortcutExcludedApps
+    , Client::ShortcutDisabledKeys
     , Client::LanguageSync
     , Client::XdpClipboardRetried
     , Log::ToFile

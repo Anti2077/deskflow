@@ -11,6 +11,13 @@
 #include "base/IEventQueue.h"
 #include "base/Log.h"
 #include "client/Client.h"
+#include "common/Settings.h"
+
+#if defined(Q_OS_WIN)
+#define WIN32_LEAN_AND_MEAN
+#include <QFileInfo>
+#include <Windows.h>
+#endif
 #include "deskflow/Clipboard.h"
 #include "deskflow/ClipboardChunk.h"
 #include "deskflow/DeskflowException.h"
@@ -33,6 +40,20 @@ ServerProxy::ServerProxy(Client *client, deskflow::IStream *stream, IEventQueue 
 {
   assert(m_client != nullptr);
   assert(m_stream != nullptr);
+
+#if defined(Q_OS_WIN)
+  if (Settings::value(Settings::Client::ShortcutTranslation).toBool()) {
+    std::set<KeyID> disabled;
+    for (const auto &key : Settings::value(Settings::Client::ShortcutDisabledKeys).toStringList()) {
+      if (key.size() == 1)
+        disabled.insert(key.front().toLower().unicode());
+    }
+    const auto habit = Settings::value(Settings::Client::ShortcutHabit).toString() == QStringLiteral("mac")
+                           ? deskflow::ShortcutTranslator::Habit::Mac
+                           : deskflow::ShortcutTranslator::Habit::Windows;
+    m_shortcuts = std::make_unique<deskflow::ShortcutTranslator>(habit, std::move(disabled));
+  }
+#endif
 
   // initialize modifier translation table
   for (KeyModifierID id = 0; id < kKeyModifierIDLast; ++id)
@@ -514,7 +535,14 @@ void ServerProxy::enter()
   m_seqNum = seqNum;
 
   // forward
-  m_client->enter(x, y, seqNum, static_cast<KeyModifierMask>(mask), false);
+  if (m_shortcuts) {
+    sendShortcutEvents(m_shortcuts->reset());
+    m_shortcuts->enter(mask);
+  }
+  // Only lock/toggle state is inherited in translation mode. A chord started on another
+  // computer must be released before use here; do not inject its unknown prefix.
+  const auto entryMask = m_shortcuts ? mask & (KeyModifierCapsLock | KeyModifierNumLock | KeyModifierScrollLock) : mask;
+  m_client->enter(x, y, seqNum, static_cast<KeyModifierMask>(entryMask), false);
 }
 
 void ServerProxy::leave()
@@ -526,6 +554,8 @@ void ServerProxy::leave()
   flushCompressedMouse();
 
   // forward
+  if (m_shortcuts)
+    sendShortcutEvents(m_shortcuts->reset());
   m_client->leave();
 }
 
@@ -575,10 +605,69 @@ void ServerProxy::grabClipboard()
   m_client->grabClipboard(id);
 }
 
+bool ServerProxy::allowShortcutTranslation() const
+{
+#if defined(Q_OS_WIN)
+  // Match locally: the Mac's foreground application says nothing about the remote Windows app.
+  DWORD pid = 0;
+  GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+  HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+  if (process == nullptr)
+    return false;
+  std::array<wchar_t, 32768> path{};
+  DWORD size = static_cast<DWORD>(path.size());
+  const bool found = QueryFullProcessImageNameW(process, 0, path.data(), &size) != FALSE;
+  CloseHandle(process);
+  if (!found)
+    return false;
+  const auto name = QFileInfo(QString::fromWCharArray(path.data(), static_cast<int>(size))).fileName();
+  const auto excluded = Settings::value(Settings::Client::ShortcutExcludedApps).toStringList();
+  return !excluded.contains(name, Qt::CaseInsensitive);
+#else
+  return false;
+#endif
+}
+
+void ServerProxy::releaseShortcutKeys()
+{
+  if (m_shortcuts)
+    sendShortcutEvents(m_shortcuts->reset());
+}
+
+void ServerProxy::sendShortcutEvents(const deskflow::ShortcutTranslator::Events &events)
+{
+  using Type = deskflow::ShortcutTranslator::Type;
+  for (const auto &event : events) {
+    switch (event.type) {
+    case Type::Down:
+      m_client->keyDown(event.key, event.mask, event.button, event.language);
+      break;
+    case Type::Repeat:
+      m_client->keyRepeat(event.key, event.mask, event.count, event.button, event.language);
+      break;
+    case Type::Up:
+      m_client->keyUp(event.key, event.mask, event.button);
+      break;
+    }
+  }
+}
+
+void ServerProxy::flushShortcutModifiers()
+{
+  if (m_shortcuts)
+    sendShortcutEvents(m_shortcuts->pointer());
+}
+
 void ServerProxy::keyDown(uint16_t id, uint16_t mask, uint16_t button, const std::string &lang)
 {
   flushCompressedMouse();
 
+  if (m_shortcuts) {
+    sendShortcutEvents(m_shortcuts->key(
+        deskflow::ShortcutTranslator::Type::Down, id, mask, button, 1, lang, allowShortcutTranslation()
+    ));
+    return;
+  }
   KeyID id2 = translateKey(static_cast<KeyID>(id));
   KeyModifierMask mask2 = translateModifierMask(static_cast<KeyModifierMask>(mask));
   if (id2 != static_cast<KeyID>(id) || mask2 != static_cast<KeyModifierMask>(mask))
@@ -591,6 +680,10 @@ void ServerProxy::keyRepeat(uint16_t id, uint16_t mask, uint16_t count, uint16_t
 {
   flushCompressedMouse();
 
+  if (m_shortcuts) {
+    sendShortcutEvents(m_shortcuts->key(deskflow::ShortcutTranslator::Type::Repeat, id, mask, button, count, lang));
+    return;
+  }
   KeyID id2 = translateKey(static_cast<KeyID>(id));
   KeyModifierMask mask2 = translateModifierMask(static_cast<KeyModifierMask>(mask));
   if (id2 != static_cast<KeyID>(id) || mask2 != static_cast<KeyModifierMask>(mask))
@@ -612,6 +705,10 @@ void ServerProxy::keyUp()
   LOG_VERBOSE("recv key up id=0x%08x, mask=0x%04x, button=0x%04x", id, mask, button);
 
   // translate
+  if (m_shortcuts) {
+    sendShortcutEvents(m_shortcuts->key(deskflow::ShortcutTranslator::Type::Up, id, mask, button));
+    return;
+  }
   KeyID id2 = translateKey(static_cast<KeyID>(id));
   KeyModifierMask mask2 = translateModifierMask(static_cast<KeyModifierMask>(mask));
   if (id2 != static_cast<KeyID>(id) || mask2 != static_cast<KeyModifierMask>(mask))
@@ -623,6 +720,7 @@ void ServerProxy::keyUp()
 
 void ServerProxy::mouseDown()
 {
+  flushShortcutModifiers();
   // get mouse up to date
   flushCompressedMouse();
 
@@ -637,6 +735,7 @@ void ServerProxy::mouseDown()
 
 void ServerProxy::mouseUp()
 {
+  flushShortcutModifiers();
   // get mouse up to date
   flushCompressedMouse();
 
@@ -714,6 +813,7 @@ void ServerProxy::mouseRelativeMove()
 
 void ServerProxy::mouseWheel()
 {
+  flushShortcutModifiers();
   // get mouse up to date
   flushCompressedMouse();
 

@@ -8,6 +8,7 @@
  */
 
 #include "MainWindow.h"
+#include "WindowsElevation.h"
 #include "ui_MainWindow.h"
 
 #include "Diagnostic.h"
@@ -86,6 +87,7 @@ MainWindow::MainWindow()
       m_actionStopCore{new QAction(this)},
       m_actionShowHelp{new QAction(this)},
       m_actionCheckUpdate{new QAction(this)},
+      m_actionWindowsInputPermissions{new QAction(this)},
       m_networkMonitor{new NetworkMonitor(this)}
 {
   ui->setupUi(this);
@@ -273,6 +275,7 @@ void MainWindow::connectSlots()
   connect(&m_coreProcess, &CoreProcess::securityLevelChanged, m_statusBar, &StatusBar::setSecurityLevel);
 
   connect(m_actionAbout, &QAction::triggered, this, &MainWindow::openAboutDialog);
+  connect(m_actionWindowsInputPermissions, &QAction::triggered, this, &MainWindow::showWindowsInputPermissions);
   connect(m_actionMinimize, &QAction::triggered, this, &MainWindow::hide);
 
   connect(m_actionQuit, &QAction::triggered, this, &MainWindow::close);
@@ -537,6 +540,61 @@ void MainWindow::handleUpdateInstallationStarted()
   close();
 }
 
+void MainWindow::showWindowsInputPermissions()
+{
+#ifdef Q_OS_WIN
+  using namespace deskflow::gui::windows;
+  const auto guiElevation = processElevation();
+  const auto pid = m_coreProcess.desktopProcessId();
+  const auto coreElevation = pid > 0 ? processElevation(pid) : Elevation::Unknown;
+  auto text = [this](Elevation state) {
+    switch (state) {
+    case Elevation::Elevated:
+      return tr("Administrator");
+    case Elevation::Standard:
+      return tr("Standard user");
+    default:
+      return tr("Not verified");
+    }
+  };
+  QMessageBox dialog(
+      QMessageBox::Information, tr("Windows input permissions"),
+      tr("Deskflow window: %1\nDesktop input process: %2\n\n"
+         "Windows blocks input from a standard process to administrator windows. "
+         "Restart Deskflow as administrator and confirm the Windows prompt locally. "
+         "The service elevation setting only applies when a system service is installed. "
+         "UAC secure desktop prompts still require local input.")
+          .arg(text(guiElevation), text(coreElevation)),
+      QMessageBox::Close, this
+  );
+  QPushButton *restart = nullptr;
+  const bool desktop =
+      Settings::value(Settings::Core::ProcessMode).value<Settings::ProcessMode>() == Settings::ProcessMode::Desktop;
+  if (desktop && (guiElevation != Elevation::Elevated || coreElevation != Elevation::Elevated))
+    restart = dialog.addButton(tr("Restart as administrator"), QMessageBox::ActionRole);
+  dialog.exec();
+  if (!restart || dialog.clickedButton() != restart)
+    return;
+  const auto result = requestElevatedRestart(Settings::settingsFile(), Settings::stateFile());
+  if (!result.started) {
+    QMessageBox::warning(
+        this, tr("Administrator restart"),
+        result.cancelled
+            ? tr("Administrator permission was cancelled. Deskflow is still running with its current permissions.")
+            : tr("Could not start Deskflow as administrator (Windows error %1). The current connection has been kept.")
+                  .arg(result.error)
+    );
+    return;
+  }
+  Settings::setValue(Settings::Gui::WindowGeometry, geometry());
+  Settings::setValue(Settings::Gui::AutoStartCore, m_coreProcess.isStarted());
+  saveSettings();
+  m_saveOnExit = false;
+  stopCore();
+  close();
+#endif
+}
+
 void MainWindow::openSettings()
 {
   auto dialog = SettingsDialog(this, m_serverConfig);
@@ -756,6 +814,9 @@ void MainWindow::createMenuBar()
   m_menuFile->addAction(m_actionStartCore);
   m_menuFile->addAction(m_actionRestartCore);
   m_menuFile->addAction(m_actionStopCore);
+#ifdef Q_OS_WIN
+  m_menuFile->addAction(m_actionWindowsInputPermissions);
+#endif
   m_menuFile->addSeparator();
   m_menuFile->addAction(m_actionQuit);
 
@@ -1187,6 +1248,7 @@ void MainWindow::updateText()
 
   m_actionShowHelp->setText(tr("View &Help"));
   m_actionCheckUpdate->setText(tr("Check for &Updates on this branch"));
+  m_actionWindowsInputPermissions->setText(tr("Windows input permissions..."));
 
   //: start / restart core shortcut
   m_actionStartCore->setShortcut(QKeySequence(tr("Ctrl+S")));

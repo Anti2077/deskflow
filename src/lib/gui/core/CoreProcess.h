@@ -72,6 +72,11 @@ public:
     return m_connectionState;
   }
 
+  qint64 desktopProcessId() const
+  {
+    return m_process ? m_process->processId() : 0;
+  }
+
   // setters
   void setAddress(const QString &address)
   {

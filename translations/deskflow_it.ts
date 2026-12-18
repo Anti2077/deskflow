@@ -190,10 +190,6 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>How this computer connects to the server and how scrolling behaves.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Connection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -247,6 +243,10 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connection, remote keyboard shortcuts and scrolling on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -942,6 +942,49 @@ Inoltre, verifica di poter %1 il file di configurazione del server: %2</translat
         <source>Check for &amp;Updates on this branch</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard user</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Windows input permissions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deskflow window: %1
+Desktop input process: %2
+
+Windows blocks input from a standard process to administrator windows. Restart Deskflow as administrator and confirm the Windows prompt locally. The service elevation setting only applies when a system service is installed. UAC secure desktop prompts still require local input.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart as administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Administrator restart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Administrator permission was cancelled. Deskflow is still running with its current permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not start Deskflow as administrator (Windows error %1). The current connection has been kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Windows input permissions...</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>NewComputerWidget</name>
@@ -1132,6 +1175,10 @@ Double click to edit. Delete to remove.</source>
     </message>
     <message>
         <source>Awaiting display information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Administrator restart could not finish. Close Deskflow and start it as administrator on this Windows computer.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1794,6 +1841,97 @@ L&apos;abilitazione di questa impostazione disabiliterà l&apos;interfaccia graf
     <message>
         <source>Reset to default values</source>
         <translation type="unfinished">Ripristina i valori predefiniti</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutSettingsWidget</name>
+    <message>
+        <source>Translate shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am used to Windows shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am used to Mac shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished">Vicino</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep original shortcuts in these apps (process names separated by semicolons):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available on the Windows receiving computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translation is off: keep the original shortcuts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shortcut habits (experimental)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Experimental and off by default. Enable familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -17,6 +17,8 @@
 #include "gui/Messages.h"
 #include "gui/StyleUtils.h"
 #include "gui/Theme.h"
+#include "gui/WindowsElevation.h"
+#include <QFileInfo>
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -65,9 +67,6 @@ int main(int argc, char *argv[])
 
   QApplication app(argc, argv);
 
-  // Ensure the I18N object is made before strings
-  QTextStream(stdout) << "initial language: " << I18N::currentLanguage() << '\n';
-
   // Add Command Line Options
   auto helpOption = QCommandLineOption({"h", "help"}, "Display Help on the command line");
   auto versionOption = QCommandLineOption({"v", "version"}, "Display version information");
@@ -78,12 +77,46 @@ int main(int argc, char *argv[])
   parser.addOption(helpOption);
   parser.addOption(versionOption);
   parser.addOption(resetOption);
+#ifdef Q_OS_WIN
+  QCommandLineOption parentOption("wait-for-elevated-parent", "Internal administrator restart", "pid");
+  QCommandLineOption settingsOption("elevated-settings", "Internal settings path", "path");
+  QCommandLineOption stateOption("elevated-state", "Internal state path", "path");
+  for (auto option : {&parentOption, &settingsOption, &stateOption}) {
+    option->setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(*option);
+  }
+#endif
   parser.parse(QCoreApplication::arguments());
 
   if (!parser.errorText().isEmpty()) {
     qCritical().noquote() << parser.errorText() << "\nUse --help for more information.";
     return s_exitArgs;
   }
+
+#ifdef Q_OS_WIN
+  if (parser.isSet(parentOption) || parser.isSet(settingsOption) || parser.isSet(stateOption)) {
+    bool validPid = false;
+    const auto pid = parser.value(parentOption).toLongLong(&validPid);
+    // Wait before opening the profile or checking for another GUI, otherwise the new process
+    // would only activate the old unelevated GUI and then exit.
+    if (!validPid || !QFileInfo(parser.value(settingsOption)).isAbsolute() ||
+        !QFileInfo(parser.value(stateOption)).isAbsolute() ||
+        windows::processElevation() != windows::Elevation::Elevated || !windows::waitForParentExit(pid)) {
+      QMessageBox::warning(
+          nullptr, kAppName,
+          QObject::tr(
+              "Administrator restart could not finish. Close Deskflow and start it as administrator on this Windows "
+              "computer."
+          )
+      );
+      return 1;
+    }
+    Settings::setSettingsFile(parser.value(settingsOption));
+    Settings::setStateFile(parser.value(stateOption));
+  }
+#endif
+  // Initialize the translator after restoring the original profile during an elevated restart.
+  QTextStream(stdout) << "initial language: " << I18N::currentLanguage() << '\n';
 
   if (parser.isSet(helpOption)) {
     QTextStream(stdout) << kHeader << QStringLiteral("  %1\n\n").arg(kAppDescription)

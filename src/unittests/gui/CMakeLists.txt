@@ -24,3 +24,17 @@ create_test(
   SOURCE ServerConfigDialogTests.cpp
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
 )
+
+create_test(
+  NAME ClientConfigDialogTests
+  DEPENDS gui
+  SOURCE ClientConfigDialogTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
+)
+
+create_test(
+  NAME WindowsElevationTests
+  DEPENDS gui
+  SOURCE WindowsElevationTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
+)

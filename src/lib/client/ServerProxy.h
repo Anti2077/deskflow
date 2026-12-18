@@ -8,10 +8,13 @@
 
 #pragma once
 
+#include "client/ShortcutTranslator.h"
 #include "common/Enums.h"
+
 #include "deskflow/ClipboardChunk.h"
 #include "deskflow/ClipboardTypes.h"
 #include "deskflow/KeyTypes.h"
+#include <memory>
 
 class Client;
 class ClientInfo;
@@ -47,6 +50,7 @@ public:
   //! @name manipulators
   //@{
 
+  void releaseShortcutKeys();
   void onInfoChanged();
   bool onGrabClipboard(ClipboardID);
   void onClipboardChanged(ClipboardID, const IClipboard *);
@@ -83,6 +87,10 @@ private:
   void resetKeepAliveAlarm();
   void setKeepAliveRate(double);
 
+  void sendShortcutEvents(const deskflow::ShortcutTranslator::Events &events);
+  void flushShortcutModifiers();
+  bool allowShortcutTranslation() const;
+
   // modifier key translation
   KeyID translateKey(KeyID) const;
   KeyModifierMask translateModifierMask(KeyModifierMask) const;
@@ -114,6 +122,7 @@ private:
 private:
   using MessageParser = ConnectionResult (ServerProxy::*)(const uint8_t *);
 
+  std::unique_ptr<deskflow::ShortcutTranslator> m_shortcuts;
   Client *m_client = nullptr;
   deskflow::IStream *m_stream = nullptr;
 
