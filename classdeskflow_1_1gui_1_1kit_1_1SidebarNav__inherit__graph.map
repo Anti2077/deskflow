@@ -1,0 +1,5 @@
+<map id="deskflow::gui::kit::SidebarNav" name="deskflow::gui::kit::SidebarNav">
+<area shape="rect" id="Node000001" title="The sidebar used by the settings and server configuration windows." alt="" coords="5,78,125,117"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,5,101,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,44,68,78,62,77,63,48"/>
+</map>

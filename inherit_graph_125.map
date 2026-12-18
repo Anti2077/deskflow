@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,55,68,79"/>
+<area shape="rect" id="Node000001" href="$classNewComputerWidget.html" title=" " alt="" coords="126,5,272,30"/>
+<area shape="poly" id="edge155_Node000000_Node000001" title=" " alt="" coords="81,51,157,28,154,33,84,56"/>
+<area shape="rect" id="Node000002" href="$classRemoveComputerWidget.html" title=" " alt="" coords="116,55,282,79"/>
+<area shape="poly" id="edge156_Node000000_Node000002" title=" " alt="" coords="83,64,117,66,113,68,84,70"/>
+<area shape="rect" id="Node000003" href="$classdeskflow_1_1gui_1_1kit_1_1StatusPill.html" title="A small rounded label that reports the state of the connection." alt="" coords="139,104,258,142"/>
+<area shape="poly" id="edge157_Node000000_Node000003" title=" " alt="" coords="83,80,143,102,138,104,82,85"/>
+</map>

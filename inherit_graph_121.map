@@ -1,0 +1,25 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,252,74,277"/>
+<area shape="rect" id="Node000001" href="$classAboutDialog.html" title=" " alt="" coords="165,5,258,30"/>
+<area shape="poly" id="edge141_Node000000_Node000001" title=" " alt="" coords="40,236,47,194,61,141,84,88,100,63,120,41,141,28,166,20,163,24,143,32,123,45,104,66,89,90,66,143,52,195,46,237"/>
+<area shape="rect" id="Node000002" href="$classActionDialog.html" title=" " alt="" coords="164,55,259,79"/>
+<area shape="poly" id="edge142_Node000000_Node000002" title=" " alt="" coords="44,237,53,203,68,164,90,124,120,90,140,78,165,71,161,75,143,83,123,94,94,127,73,166,58,205,49,238"/>
+<area shape="rect" id="Node000003" href="$classClientConfigDialog.html" title="The ClientConfigDialog class Simple dialog to allow users to configure the Client settings." alt="" coords="146,104,276,129"/>
+<area shape="poly" id="edge143_Node000000_Node000003" title=" " alt="" coords="49,237,77,187,96,161,120,139,147,127,144,131,123,144,100,165,81,190,54,239"/>
+<area shape="rect" id="Node000004" href="$classComputerSettingsDialog.html" title=" " alt="" coords="130,153,293,178"/>
+<area shape="poly" id="edge144_Node000000_Node000004" title=" " alt="" coords="59,239,87,212,120,189,152,177,149,181,123,193,90,216,64,242"/>
+<area shape="rect" id="Node000005" href="$classFingerprintDialog.html" title=" " alt="" coords="151,203,272,227"/>
+<area shape="poly" id="edge145_Node000000_Node000005" title=" " alt="" coords="87,248,121,238,166,226,163,230,122,243,91,252"/>
+<area shape="rect" id="Node000006" href="$classHelpDialog.html" title=" " alt="" coords="169,252,254,277"/>
+<area shape="poly" id="edge146_Node000000_Node000006" title=" " alt="" coords="88,262,170,262,166,266,90,267"/>
+<area shape="rect" id="Node000007" href="$classHotkeyDialog.html" title=" " alt="" coords="162,301,261,326"/>
+<area shape="poly" id="edge147_Node000000_Node000007" title=" " alt="" coords="88,276,122,286,167,299,162,302,121,291,90,281"/>
+<area shape="rect" id="Node000008" href="$classServerConfigDialog.html" title=" " alt="" coords="144,351,278,375"/>
+<area shape="poly" id="edge148_Node000000_Node000008" title=" " alt="" coords="61,286,90,312,123,335,153,349,148,351,120,340,87,316,62,291"/>
+<area shape="rect" id="Node000009" href="$classSettingsDialog.html" title=" " alt="" coords="158,400,264,425"/>
+<area shape="poly" id="edge149_Node000000_Node000009" title=" " alt="" coords="52,288,81,339,100,364,123,385,160,403,155,405,120,389,96,367,77,342,52,294"/>
+<area shape="rect" id="Node000010" href="$classUpdateDialog.html" title="本分支更新窗口：检查更新、显示纯文本更新说明、下载、取消/重试， 只有用户明确点击&quot;安装并重启&quot;后才调用 UpdateManager::startInstallation()。" alt="" coords="161,449,262,474"/>
+<area shape="poly" id="edge150_Node000000_Node000010" title=" " alt="" coords="46,289,58,324,73,363,94,401,123,434,141,445,163,455,158,456,139,450,120,438,90,404,68,365,53,326,46,294"/>
+<area shape="rect" id="Node000011" href="$classdeskflow_1_1gui_1_1AccessibilityDialog.html" title=" " alt="" coords="122,498,301,537"/>
+<area shape="poly" id="edge151_Node000000_Node000011" title=" " alt="" coords="44,289,53,334,67,385,90,438,105,462,123,484,140,498,135,498,120,488,101,465,85,440,62,387,48,335,43,295"/>
+</map>

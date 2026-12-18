@@ -1,0 +1,26 @@
+<map id="src/lib/client/ShortcutTranslator.h" name="src/lib/client/ShortcutTranslator.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="124,5,337,30"/>
+<area shape="rect" id="Node000002" href="$ServerProxy_8h.html" title=" " alt="" coords="28,78,206,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,41,137,79,134,76,200,36"/>
+<area shape="rect" id="Node000011" href="$ShortcutTranslator_8cpp.html" title=" " alt="" coords="230,78,457,103"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="262,36,327,77,322,78,262,41"/>
+<area shape="rect" id="Node000003" href="$Client_8cpp.html" title=" " alt="" coords="72,404,226,428"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="58,112,33,128,11,152,8,163,11,175,39,246,76,312,113,366,142,403,136,403,109,369,71,315,34,248,6,176,3,163,7,149,29,124,61,107"/>
+<area shape="rect" id="Node000004" href="$ServerProxy_8cpp.html" title=" " alt="" coords="21,151,213,175"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="117,116,119,151,114,150,116,121"/>
+<area shape="rect" id="Node000005" href="$ServerProxy1__7_8h.html" title=" " alt="" coords="237,151,437,175"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="167,105,303,149,298,152,168,110"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="220,178,183,196,165,209,151,225,139,247,132,271,130,322,138,369,147,404,142,403,132,370,125,323,127,270,134,245,147,222,162,205,180,192,224,174"/>
+<area shape="rect" id="Node000006" href="$ServerProxy1__7_8cpp.html" title=" " alt="" coords="160,223,335,262"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="314,184,271,225,267,221,310,187"/>
+<area shape="rect" id="Node000007" href="$ServerProxy1__8_8h.html" title=" " alt="" coords="359,230,558,255"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="368,181,442,229,437,230,367,186"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="367,260,271,283,229,297,201,312,182,334,168,359,153,405,149,402,163,357,178,331,198,308,227,292,270,278,372,257"/>
+<area shape="rect" id="Node000008" href="$ServerProxy1__8_8cpp.html" title=" " alt="" coords="211,310,385,349"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="426,261,335,312,332,307,421,263"/>
+<area shape="rect" id="Node000009" href="$ServerProxy1__9_8h.html" title=" " alt="" coords="409,317,609,342"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="474,266,505,318,500,316,472,270"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="445,348,199,406,198,400,443,343"/>
+<area shape="rect" id="Node000010" href="$ServerProxy1__9_8cpp.html" title=" " alt="" coords="422,397,596,435"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="511,355,511,398,507,395,507,359"/>
+</map>

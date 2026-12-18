@@ -1,0 +1,5 @@
+<map id="UpdateDialog" name="UpdateDialog">
+<area shape="rect" id="Node000001" title="本分支更新窗口：检查更新、显示纯文本更新说明、下载、取消/重试， 只有用户明确点击&quot;安装并重启&quot;后才调用 UpdateManager::startInstallation()。" alt="" coords="5,78,106,103"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="21,5,90,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,44,58,78,53,77,53,48"/>
+</map>

@@ -1,0 +1,23 @@
+<map id="src/lib/gui/update/UpdateManifest.cpp" name="src/lib/gui/update/UpdateManifest.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="491,5,633,44"/>
+<area shape="rect" id="Node000002" href="$UpdateManifest_8h.html" title=" " alt="" coords="152,92,276,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="488,43,282,91,280,86,493,41"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="300,92,419,117"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="515,44,405,89,403,84,510,45"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="443,92,540,117"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="547,43,514,83,511,78,543,46"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="564,92,704,117"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="580,42,615,81,610,80,579,47"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="728,92,849,117"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="617,42,743,86,738,87,617,47"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="873,92,931,117"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="633,38,861,91,856,91,633,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,165,95,189"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="188,119,92,161,90,156,185,115"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="119,165,208,189"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="208,116,182,154,179,150,203,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="232,165,297,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="224,115,250,153,245,152,221,120"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="322,165,370,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="236,115,313,157,308,157,235,120"/>
+</map>

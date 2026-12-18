@@ -1,0 +1,20 @@
+<map id="src/lib/client/ShortcutTranslator.h" name="src/lib/client/ShortcutTranslator.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="270,5,483,30"/>
+<area shape="rect" id="Node000002" href="$KeyTypes_8h.html" title=" " alt="" coords="77,78,222,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,32,203,75,201,70,341,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="246,78,296,103"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="361,29,302,71,299,67,357,32"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="320,78,366,103"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="373,29,357,66,353,62,369,32"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="390,78,429,103"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="383,28,400,65,395,63,381,33"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="454,78,507,103"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="394,28,453,69,448,69,393,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="531,78,587,103"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="407,28,519,72,514,73,406,33"/>
+<area shape="rect" id="Node000003" href="$KeyModifierID_8h.html" title=" " alt="" coords="5,151,174,175"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="141,101,111,141,107,137,138,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="118,223,181,248"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="160,100,176,123,188,150,190,167,186,183,171,213,167,209,181,181,184,166,183,151,171,125,158,106"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="101,173,133,211,127,212,98,178"/>
+</map>
