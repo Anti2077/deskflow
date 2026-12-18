@@ -12,8 +12,10 @@
 #include <limits>
 
 #ifdef Q_OS_WIN
-#include <shellapi.h>
 #include <windows.h>
+
+// shellapi.h requires Windows types and declarations from windows.h.
+#include <shellapi.h>
 #endif
 
 namespace deskflow::gui::windows {
