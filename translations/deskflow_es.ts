@@ -2087,6 +2087,45 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
 </context>
 <context>
+    <name>deskflow::gui::AccessibilityDialog</name>
+    <message>
+        <source>Accessibility permission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Deskflow in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Keep this window open: Deskflow will continue automatically after permission is granted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open System Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clear old Deskflow permission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quit Deskflow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Waiting for permission. You do not need to quit or reopen Deskflow.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not clear the old Deskflow permission. Try again, or remove Deskflow from the Accessibility list in System Settings and enable it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The permission was cleared, but its update record could not be saved. Check that your home folder is writable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>deskflow::gui::kit::SearchField</name>
     <message>
         <source>Search</source>

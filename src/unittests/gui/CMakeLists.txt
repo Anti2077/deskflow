@@ -38,3 +38,10 @@ create_test(
   SOURCE WindowsElevationTests.cpp
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
 )
+
+create_test(
+  NAME AccessibilityDialogTests
+  DEPENDS gui
+  SOURCE AccessibilityDialogTests.cpp
+  WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/lib/gui"
+)

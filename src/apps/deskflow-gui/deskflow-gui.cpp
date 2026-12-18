@@ -28,7 +28,7 @@
 #include <QSharedMemory>
 
 #if defined(Q_OS_MACOS)
-#include <Carbon/Carbon.h>
+#include "gui/MacAccessibility.h"
 #include <cstdlib>
 #endif
 
@@ -37,10 +37,6 @@
 #endif
 
 using namespace deskflow::gui;
-
-#if defined(Q_OS_MACOS)
-bool checkMacAssistiveDevices();
-#endif
 
 const static auto kHeader = QStringLiteral("%1: %2\n").arg(kAppName, kDisplayVersion);
 
@@ -177,7 +173,7 @@ int main(int argc, char *argv[])
     return 1;
   }
 
-  if (!checkMacAssistiveDevices()) {
+  if (!ensureMacAccessibility(kVersion, Settings::value(Settings::Core::LastVersion).toString())) {
     return 1;
   }
 #endif
@@ -192,26 +188,3 @@ int main(int argc, char *argv[])
 
   return QApplication::exec();
 }
-
-#if defined(Q_OS_MACOS)
-bool checkMacAssistiveDevices()
-{
-  // new in mavericks, applications are trusted individually
-  // with use of the accessibility api. this call will show a
-  // prompt which can show the security/privacy/accessibility
-  // tab, with a list of allowed applications. deskflow should
-  // show up there automatically, but will be unchecked.
-
-  if (AXIsProcessTrusted()) {
-    return true;
-  }
-
-  const void *keys[] = {kAXTrustedCheckOptionPrompt};
-  const void *trueValue[] = {kCFBooleanTrue};
-  CFDictionaryRef options = CFDictionaryCreate(nullptr, keys, trueValue, 1, nullptr, nullptr);
-
-  bool result = AXIsProcessTrustedWithOptions(options);
-  CFRelease(options);
-  return result;
-}
-#endif

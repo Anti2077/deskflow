@@ -8,6 +8,8 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 if(APPLE)
   set (platform_sources
+    MacAccessibility.h
+    MacAccessibility.mm
     OSXHelpers.h
     OSXHelpers.mm
   )
@@ -63,6 +65,8 @@ add_library(${target} STATIC
   core/CoreProcess.h
   core/NetworkMonitor.cpp
   core/NetworkMonitor.h
+  dialogs/AccessibilityDialog.h
+  dialogs/AccessibilityDialog.cpp
   dialogs/AboutDialog.cpp
   dialogs/AboutDialog.h
   dialogs/AboutDialog.ui

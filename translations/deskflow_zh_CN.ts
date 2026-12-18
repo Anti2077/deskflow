@@ -2129,6 +2129,45 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
 </context>
 <context>
+    <name>deskflow::gui::AccessibilityDialog</name>
+    <message>
+        <source>Accessibility permission</source>
+        <translation>辅助功能权限</translation>
+    </message>
+    <message>
+        <source>Enable Deskflow in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Keep this window open: Deskflow will continue automatically after permission is granted.</source>
+        <translation>请在“系统设置 → 隐私与安全性 → 辅助功能”中启用 Deskflow。保持此窗口打开，授权后 Deskflow 会自动继续启动。</translation>
+    </message>
+    <message>
+        <source>Open System Settings</source>
+        <translation>打开系统设置</translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation>重新检查</translation>
+    </message>
+    <message>
+        <source>Clear old Deskflow permission</source>
+        <translation>清理 Deskflow 旧授权</translation>
+    </message>
+    <message>
+        <source>Quit Deskflow</source>
+        <translation>退出 Deskflow</translation>
+    </message>
+    <message>
+        <source>Waiting for permission. You do not need to quit or reopen Deskflow.</source>
+        <translation>正在等待授权，无需退出或重新打开 Deskflow。</translation>
+    </message>
+    <message>
+        <source>Could not clear the old Deskflow permission. Try again, or remove Deskflow from the Accessibility list in System Settings and enable it again.</source>
+        <translation>无法清理 Deskflow 旧授权。请重试，或在系统设置的辅助功能列表中移除 Deskflow 后重新添加并启用。</translation>
+    </message>
+    <message>
+        <source>The permission was cleared, but its update record could not be saved. Check that your home folder is writable.</source>
+        <translation>旧授权已清理，但无法保存本次更新记录。请检查个人文件夹是否可写。</translation>
+    </message>
+</context>
+<context>
     <name>deskflow::gui::kit::SearchField</name>
     <message>
         <source>Search</source>

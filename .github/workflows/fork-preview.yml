@@ -53,7 +53,7 @@ jobs:
           XDG_CONFIG_HOME: ${{ runner.temp }}/deskflow-config
           XDG_STATE_HOME: ${{ runner.temp }}/deskflow-state
         run: |
-          ctest --test-dir build/src/unittests -C Release -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|OSXScrollDeltaTests|ShortcutTranslatorTests|KeyStateTests|WindowsElevationTests|ClientConfigDialogTests|SettingsTests|LogWidgetTests|ServerConfigDialogTests)$' --output-on-failure
+          ctest --test-dir build/src/unittests -C Release -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|OSXScrollDeltaTests|ShortcutTranslatorTests|KeyStateTests|WindowsElevationTests|ClientConfigDialogTests|AccessibilityDialogTests|SettingsTests|LogWidgetTests|ServerConfigDialogTests)$' --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ctest --test-dir build-updater-tests --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -107,13 +107,14 @@ jobs:
           version=$(tr -d '\r\n' < tools/fork-updater/preview-version.txt)
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DSKIP_BUILD_TESTS=ON "-DFORK_RELEASE_VERSION=$version" -DPACKAGE_VERSION_LABEL=anti-preview -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15 -DCMAKE_OSX_SYSROOT="$(xcrun --sdk macosx --show-sdk-path)" -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
           cmake --build build -j 4
-          ctest --test-dir build/src/unittests -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|OSXScrollDeltaTests|ShortcutTranslatorTests|KeyStateTests|WindowsElevationTests|ClientConfigDialogTests|SettingsTests|LogWidgetTests|ServerConfigDialogTests)$' --output-on-failure
+          ctest --test-dir build/src/unittests -R '^(ClientProxyTests|ServerProxyTests|ComputerTests|ServerConfigTests|DisplayLayoutTests|InputDeltaTests|OSXScrollDeltaTests|ShortcutTranslatorTests|KeyStateTests|WindowsElevationTests|ClientConfigDialogTests|AccessibilityDialogTests|SettingsTests|LogWidgetTests|ServerConfigDialogTests)$' --output-on-failure
           ctest --test-dir build/src/unittests -R '^OSXScrollDirectionTests$' --output-on-failure
-          DESKFLOW_UI_CAPTURE_DIR="$RUNNER_TEMP/deskflow-ui-cocoa" QT_QPA_PLATFORM=cocoa ctest --test-dir build/src/unittests -R '^(LogWidgetTests|ServerConfigDialogTests|ClientConfigDialogTests)$' --output-on-failure
+          DESKFLOW_UI_CAPTURE_DIR="$RUNNER_TEMP/deskflow-ui-cocoa" QT_QPA_PLATFORM=cocoa ctest --test-dir build/src/unittests -R '^(LogWidgetTests|ServerConfigDialogTests|ClientConfigDialogTests|AccessibilityDialogTests)$' --output-on-failure
           cmake -S tools/fork-updater/tests -B build-updater-tests -DCMAKE_BUILD_TYPE=Release
           cmake --build build-updater-tests -j 4
           ctest --test-dir build-updater-tests --output-on-failure
           /bin/sh -n tools/fork-updater/deskflow-updater
+          python3 tools/fork-updater/tests/test_mac_helper_flow.py
           python3 tools/fork-updater/tests/mac_helper_test.py
       - name: Upload native UI captures
         if: always()

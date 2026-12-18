@@ -106,6 +106,16 @@ fi
 /bin/mv "$staged" "$target"
 replaced=true
 /usr/bin/codesign --verify --deep --strict "$target"
+# Only after validation, old-process shutdown and successful replacement.
+# Reset this app's Accessibility grant only, never other apps or privacy services.
+if /usr/bin/tccutil reset Accessibility "$old_id"; then
+  receipt="$HOME/Library/Logs/Deskflow/accessibility-reset-version"
+  printf '%s\n%s\n' "$version" "$target" > "$receipt.tmp"
+  /bin/mv "$receipt.tmp" "$receipt"
+else
+  # The new GUI remains open and offers a retry if the OS refused the reset.
+  echo 'Accessibility reset failed; the new app will offer permission recovery.'
+fi
 /usr/bin/open -n "$target"
 success=true
 echo 'New app opened successfully; launch acceptance is not a health check.'
