@@ -3,7 +3,7 @@
 name: Shortcut habits native checks
 on:
   push:
-    branches: ['feat/shortcut-habits-20261215', 'feat/shortcut-permissions-20261218']
+    branches: ['feat/shortcut-habits-20261215', 'feat/shortcut-permissions-20261218', 'feat/app-switch-shortcut-20261218']
 permissions:
   contents: read
 concurrency:

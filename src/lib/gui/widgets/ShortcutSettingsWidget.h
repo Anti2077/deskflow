@@ -41,5 +41,5 @@ private:
   QLabel *m_scope;
   QLabel *m_exclusionLabel;
   QLineEdit *m_excludedApps;
-  std::array<QCheckBox *, 10> m_rules{};
+  std::array<QCheckBox *, 11> m_rules{};
 };

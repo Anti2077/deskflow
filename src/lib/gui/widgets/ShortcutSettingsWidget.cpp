@@ -17,7 +17,7 @@
 #include <QVBoxLayout>
 
 namespace {
-constexpr std::array<char, 10> keys = {'c', 'x', 'v', 'a', 'z', 's', 'f', 'p', 't', 'w'};
+const std::array<QString, 11> keys = {"c", "x", "v", "a", "z", "s", "f", "p", "t", "w", "tab"};
 }
 
 ShortcutSettingsWidget::ShortcutSettingsWidget(QWidget *parent)
@@ -52,7 +52,7 @@ ShortcutSettingsWidget::ShortcutSettingsWidget(QWidget *parent)
   auto rules = new QGridLayout;
   for (size_t i = 0; i < keys.size(); ++i) {
     m_rules[i] = new QCheckBox(this);
-    m_rules[i]->setObjectName(QStringLiteral("shortcutRule_%1").arg(QChar(keys[i])));
+    m_rules[i]->setObjectName(QStringLiteral("shortcutRule_%1").arg(keys[i]));
     rules->addWidget(m_rules[i], static_cast<int>(i / 2), static_cast<int>(i % 2));
     connect(m_rules[i], &QCheckBox::toggled, this, &ShortcutSettingsWidget::edited);
   }
@@ -86,14 +86,18 @@ void ShortcutSettingsWidget::retranslate()
   m_enabled->setText(tr("Translate shortcuts"));
   m_windows->setText(tr("I am used to Windows shortcuts"));
   m_mac->setText(tr("I am used to Mac shortcuts"));
-  const std::array<QString, 10> labels = {tr("Copy"), tr("Cut"),  tr("Paste"), tr("Select all"), tr("Undo"),
-                                          tr("Save"), tr("Find"), tr("Print"), tr("New tab"),    tr("Close")};
+  const std::array<QString, 11> labels = {tr("Copy"),    tr("Cut"),   tr("Paste"),      tr("Select all"),
+                                          tr("Undo"),    tr("Save"),  tr("Find"),       tr("Print"),
+                                          tr("New tab"), tr("Close"), tr("Switch apps")};
   for (size_t i = 0; i < keys.size(); ++i)
-    m_rules[i]->setText(tr("%1 (%2)").arg(labels[i], QChar(keys[i]).toUpper()));
+    m_rules[i]->setText(
+        tr("%1 (%2)").arg(labels[i], (keys[i] == QStringLiteral("tab") ? QStringLiteral("Tab") : keys[i].toUpper()))
+    );
   m_exclusionLabel->setText(tr("Keep original shortcuts in these apps (process names separated by semicolons):"));
   m_scope->setText(
       tr("Applies to remote input only. Unchecked rules and other combinations are sent unchanged. "
-         "Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no "
+         "Terminal windows and Remote Desktop are excluded by default. Command+Tab switches apps with Alt+Tab; Shift "
+         "reverses direction. Redo and quit have no "
          "translation rules in this version. "
          "Saving restarts the connection; release held keys before using the new setting.")
   );
@@ -124,8 +128,9 @@ void ShortcutSettingsWidget::updateControls()
   m_preview->setText(
       !supported                ? tr("Available on the Windows receiving computer.")
       : !m_enabled->isChecked() ? tr("Translation is off: keep the original shortcuts.")
-      : m_mac->isChecked()      ? tr("Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.")
-                                : tr("Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.")
+      : m_mac->isChecked()
+          ? tr("Copy: Command+C → Ctrl+C. Switch apps: Command+Tab → Alt+Tab. Plain Ctrl+C keeps its original meaning.")
+          : tr("Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.")
   );
 }
 
@@ -139,7 +144,7 @@ void ShortcutSettingsWidget::load(bool defaults)
   m_excludedApps->setText(value(Settings::Client::ShortcutExcludedApps).toStringList().join(QStringLiteral("; ")));
   const auto disabled = value(Settings::Client::ShortcutDisabledKeys).toStringList();
   for (size_t i = 0; i < keys.size(); ++i)
-    m_rules[i]->setChecked(!disabled.contains(QString(QChar(keys[i]))));
+    m_rules[i]->setChecked(!disabled.contains(keys[i]));
   updateControls();
 }
 
@@ -158,7 +163,7 @@ void ShortcutSettingsWidget::save() const
   QStringList disabled;
   for (size_t i = 0; i < keys.size(); ++i)
     if (!m_rules[i]->isChecked())
-      disabled << QString(QChar(keys[i]));
+      disabled << keys[i];
   Settings::setValue(Settings::Client::ShortcutDisabledKeys, disabled);
 }
 
@@ -172,7 +177,7 @@ bool ShortcutSettingsWidget::isModified(bool defaults) const
     return true;
   const auto disabled = value(Settings::Client::ShortcutDisabledKeys).toStringList();
   for (size_t i = 0; i < keys.size(); ++i)
-    if (m_rules[i]->isChecked() == disabled.contains(QString(QChar(keys[i]))))
+    if (m_rules[i]->isChecked() == disabled.contains(keys[i]))
       return true;
   return false;
 }

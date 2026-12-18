@@ -53,6 +53,9 @@ bool ShortcutTranslator::superHeld() const
 bool ShortcutTranslator::matches(KeyID id, KeyModifierMask mask) const
 {
   id = lower(id);
+  if (id == kKeyTab)
+    return m_habit == Habit::Mac && (mask & (chordMask & ~KeyModifierShift)) == KeyModifierSuper &&
+           !m_disabled.contains(kKeyTab) && superHeld();
   constexpr std::array<KeyID, 10> keys = {'a', 'c', 'x', 'v', 'z', 's', 'f', 'p', 't', 'w'};
   return m_habit == Habit::Mac && (mask & chordMask) == KeyModifierSuper &&
          std::find(keys.begin(), keys.end(), id) != keys.end() && !m_disabled.contains(id) && superHeld();
@@ -81,6 +84,8 @@ void ShortcutTranslator::reconcile(Events &events)
       wanted[8] = wanted[9] = false;
     if (command && m_superRole == SuperRole::Control && !wanted[2] && !wanted[3])
       wanted[2] = true;
+    if (command && m_superRole == SuperRole::Alt && !wanted[4] && !wanted[5])
+      wanted[4] = true;
   }
   // Release obsolete modifiers before introducing replacements (Win must never leak into Ctrl+C).
   for (size_t i = 0; i < modifierCount; ++i) {
@@ -160,12 +165,19 @@ ShortcutTranslator::Events ShortcutTranslator::key(
     const auto button = allocateButton();
     if (button == 0)
       return events;
-    it = m_pressed.emplace(source, Press{id, button, allowTranslation && matches(id, mask), language}).first;
+    // Once the switcher opens, foreground focus may change to an excluded app or the shell.
+    // Keep subsequent Tab presses in the same Alt session until Command is released.
+    const bool continuingSwitch = id == kKeyTab && m_superRole == SuperRole::Alt;
+    it = m_pressed
+             .emplace(source, Press{id, button, (allowTranslation || continuingSwitch) && matches(id, mask), language})
+             .first;
   } else {
     type = Type::Repeat; // repeated key-down is not a second press
   }
   if (superHeld())
-    m_superRole = it->second.translated ? SuperRole::Control : SuperRole::Super;
+    m_superRole = !it->second.translated      ? SuperRole::Super
+                  : it->second.key == kKeyTab ? SuperRole::Alt
+                                              : SuperRole::Control;
   reconcile(events);
   events.push_back({type, it->second.key, outputMask(), it->second.output, count, it->second.language});
   return events;
@@ -174,7 +186,7 @@ ShortcutTranslator::Events ShortcutTranslator::key(
 ShortcutTranslator::Events ShortcutTranslator::pointer()
 {
   Events events;
-  if (superHeld()) {
+  if (superHeld() && m_superRole != SuperRole::Alt) {
     m_superRole = SuperRole::Super;
     reconcile(events);
   }

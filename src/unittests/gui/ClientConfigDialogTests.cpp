@@ -115,6 +115,26 @@ private Q_SLOTS:
     QVERIFY(!restored.isModified(true));
     QVERIFY(restored.isModified());
   }
+  void appSwitchRulePersistsWithoutEnablingTranslator()
+  {
+    ShortcutSettingsWidget widget;
+    auto rule = widget.findChild<QCheckBox *>(QStringLiteral("shortcutRule_tab"));
+    auto enabled = widget.findChild<QCheckBox *>(QStringLiteral("shortcutEnabled"));
+    QVERIFY(rule && enabled);
+    QVERIFY(rule->isChecked());
+    QVERIFY(!enabled->isChecked());
+    rule->setChecked(false);
+    widget.save();
+    Settings::save();
+    QCOMPARE(Settings::value(Settings::Client::ShortcutDisabledKeys).toStringList(), QStringList{"tab"});
+    QVERIFY(!Settings::value(Settings::Client::ShortcutTranslation).toBool());
+    ShortcutSettingsWidget restored;
+    QVERIFY(!restored.findChild<QCheckBox *>(QStringLiteral("shortcutRule_tab"))->isChecked());
+    QVERIFY(!restored.isModified());
+    restored.load(true);
+    QVERIFY(restored.findChild<QCheckBox *>(QStringLiteral("shortcutRule_tab"))->isChecked());
+    QVERIFY(!restored.findChild<QCheckBox *>(QStringLiteral("shortcutEnabled"))->isChecked());
+  }
   void dialogCancelResetAndSave()
   {
     ClientConfigDialog dialog;

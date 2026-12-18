@@ -45,7 +45,9 @@ ServerProxy::ServerProxy(Client *client, deskflow::IStream *stream, IEventQueue 
   if (Settings::value(Settings::Client::ShortcutTranslation).toBool()) {
     std::set<KeyID> disabled;
     for (const auto &key : Settings::value(Settings::Client::ShortcutDisabledKeys).toStringList()) {
-      if (key.size() == 1)
+      if (key == QStringLiteral("tab"))
+        disabled.insert(kKeyTab);
+      else if (key.size() == 1)
         disabled.insert(key.front().toLower().unicode());
     }
     const auto habit = Settings::value(Settings::Client::ShortcutHabit).toString() == QStringLiteral("mac")

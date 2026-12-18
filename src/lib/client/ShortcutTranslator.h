@@ -57,6 +57,7 @@ private:
   {
     Deferred,
     Control,
+    Alt,
     Super
   };
   struct Press

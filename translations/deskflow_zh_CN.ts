@@ -1954,7 +1954,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
-        <translation>仅作用于远端输入。未勾选的规则和其他组合键保持原样。默认排除终端窗口和系统远程桌面。本版不转换重做、应用切换和退出快捷键。保存后会重启连接；使用新设置前请松开已按住的键。</translation>
+        <translation type="vanished">仅作用于远端输入。未勾选的规则和其他组合键保持原样。默认排除终端窗口和系统远程桌面。本版不转换重做、应用切换和退出快捷键。保存后会重启连接；使用新设置前请松开已按住的键。</translation>
     </message>
     <message>
         <source>Available on the Windows receiving computer.</source>
@@ -1966,7 +1966,7 @@ Enabling this setting will disable the server config GUI.</source>
     </message>
     <message>
         <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
-        <translation>复制：⌘C → Ctrl+C。直接按 Ctrl+C 时保持原意。</translation>
+        <translation type="vanished">复制：⌘C → Ctrl+C。直接按 Ctrl+C 时保持原意。</translation>
     </message>
     <message>
         <source>Copy: Ctrl+C → Ctrl+C. Windows shortcuts stay unchanged.</source>
@@ -1975,6 +1975,18 @@ Enabling this setting will disable the server config GUI.</source>
     <message>
         <source>Experimental and off by default. Enable familiar shortcuts when controlling this Windows computer from a Mac.</source>
         <translation>实验性功能，默认关闭。启用后，从 Mac 控制这台 Windows 电脑时可使用熟悉的快捷键。</translation>
+    </message>
+    <message>
+        <source>Switch apps</source>
+        <translation>切换应用</translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Command+Tab switches apps with Alt+Tab; Shift reverses direction. Redo and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation>仅作用于远程输入。未勾选的规则和其他组合保持原样发送。默认排除终端窗口和远程桌面。Command+Tab 转为 Alt+Tab 切换应用；加按 Shift 可反向切换。本版本不翻译重做和退出应用。保存后会重启连接，请先松开按键再使用新设置。</translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Switch apps: Command+Tab → Alt+Tab. Plain Ctrl+C keeps its original meaning.</source>
+        <translation>复制：Command+C → Ctrl+C。切换应用：Command+Tab → Alt+Tab。单独的 Ctrl+C 保持原意。</translation>
     </message>
 </context>
 <context>

@@ -1906,19 +1906,11 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Redo, app switching and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Available on the Windows receiving computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Translation is off: keep the original shortcuts.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copy: Command+C → Ctrl+C. Plain Ctrl+C keeps its original meaning.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1931,6 +1923,18 @@ Al habilitar esta opción, se deshabilitará la interfaz gráfica de usuario (GU
     </message>
     <message>
         <source>Experimental and off by default. Enable familiar shortcuts when controlling this Windows computer from a Mac.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Applies to remote input only. Unchecked rules and other combinations are sent unchanged. Terminal windows and Remote Desktop are excluded by default. Command+Tab switches apps with Alt+Tab; Shift reverses direction. Redo and quit have no translation rules in this version. Saving restarts the connection; release held keys before using the new setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy: Command+C → Ctrl+C. Switch apps: Command+Tab → Alt+Tab. Plain Ctrl+C keeps its original meaning.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

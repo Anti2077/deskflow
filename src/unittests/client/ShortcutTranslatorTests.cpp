@@ -242,13 +242,121 @@ private Q_SLOTS:
     QCOMPARE(fresh.size(), size_t(1));
     QCOMPARE(fresh.back().mask, KeyModifierMask(0));
   }
+  void appSwitcherHoldsAltUntilEitherCommandRelease_data()
+  {
+    QTest::addColumn<bool>("right");
+    QTest::addColumn<bool>("commandFirst");
+    QTest::newRow("left-tab-first") << false << false;
+    QTest::newRow("left-command-first") << false << true;
+    QTest::newRow("right-tab-first") << true << false;
+    QTest::newRow("right-command-first") << true << true;
+  }
+  void appSwitcherHoldsAltUntilEitherCommandRelease()
+  {
+    QFETCH(bool, right);
+    QFETCH(bool, commandFirst);
+    Translator t(Translator::Habit::Mac);
+    Receiver r;
+    const auto command = right ? kKeySuper_R : kKeySuper_L;
+    r.receive(t.key(Type::Down, command, KeyModifierSuper, 1));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 2));
+    QVERIFY(r.held(kKeyAlt_L));
+    QCOMPARE(r.history.back().mask, KeyModifierAlt);
+    const auto tabButton = r.history.back().button;
+    r.receive(t.key(Type::Repeat, kKeyTab, KeyModifierSuper, 2, 3));
+    QCOMPARE(r.history.back().count, 3);
+    QCOMPARE(r.history.back().button, tabButton);
+    r.receive(
+        t.key(Type::Up, commandFirst ? command : kKeyTab, commandFirst ? 0 : KeyModifierSuper, commandFirst ? 1 : 2)
+    );
+    QCOMPARE(r.held(kKeyAlt_L), !commandFirst);
+    r.receive(t.key(Type::Up, commandFirst ? kKeyTab : command, 0, commandFirst ? 2 : 1));
+    QVERIFY(r.down.empty());
+    for (const auto &event : r.history)
+      QVERIFY(event.key != kKeySuper_L && event.key != kKeySuper_R && event.key != kKeyControl_L);
+  }
+  void appSwitcherSurvivesFocusAndPointerChangesAndReverses()
+  {
+    Translator t(Translator::Habit::Mac);
+    Receiver r;
+    r.receive(t.key(Type::Down, kKeySuper_L, KeyModifierSuper, 1));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 2));
+    r.receive(t.key(Type::Up, kKeyTab, KeyModifierSuper, 2));
+    QVERIFY(t.pointer().empty());
+    r.receive(t.key(Type::Down, kKeyShift_R, KeyModifierSuper | KeyModifierShift, 3));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper | KeyModifierShift, 2, 1, "en", false));
+    QCOMPARE(r.history.back().mask, KeyModifierAlt | KeyModifierShift);
+    r.receive(t.key(Type::Up, kKeyTab, KeyModifierSuper | KeyModifierShift, 2));
+    r.receive(t.key(Type::Up, kKeyShift_R, KeyModifierSuper, 3));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 2, 1, "en", false));
+    QCOMPARE(r.history.back().mask, KeyModifierAlt);
+    r.receive(t.reset());
+    QVERIFY(r.down.empty());
+    QVERIFY(t.key(Type::Repeat, kKeyTab, KeyModifierSuper, 2).empty());
+    QVERIFY(t.key(Type::Up, kKeySuper_L, 0, 1).empty());
+  }
+  void appSwitcherExcludedDisabledAndWindowsHabitRemainRaw()
+  {
+    for (int mode = 0; mode < 3; ++mode) {
+      Translator t(
+          mode == 0 ? Translator::Habit::Windows : Translator::Habit::Mac,
+          mode == 1 ? std::set<KeyID>{kKeyTab} : std::set<KeyID>{}
+      );
+      Receiver r;
+      r.receive(t.key(Type::Down, kKeySuper_L, KeyModifierSuper, 1));
+      r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 2, 1, "en", mode != 2));
+      QCOMPARE(r.history.back().mask, KeyModifierSuper);
+      QVERIFY(!r.held(kKeyAlt_L));
+      r.receive(t.reset());
+      QVERIFY(r.down.empty());
+    }
+  }
+  void appSwitcherReverseFirstAndEditingTransitions()
+  {
+    Translator t(Translator::Habit::Mac);
+    Receiver r;
+    r.receive(t.key(Type::Down, kKeyShift_L, KeyModifierShift, 3));
+    r.receive(t.key(Type::Down, kKeySuper_R, KeyModifierSuper | KeyModifierShift, 1));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper | KeyModifierShift, 2));
+    QCOMPARE(r.history.back().mask, KeyModifierAlt | KeyModifierShift);
+    r.receive(t.key(Type::Up, kKeyTab, KeyModifierSuper | KeyModifierShift, 2));
+    r.receive(t.key(Type::Up, kKeyShift_L, KeyModifierSuper, 3));
+    r.receive(t.key(Type::Down, 'c', KeyModifierSuper, 2));
+    QCOMPARE(r.history.back().mask, KeyModifierControl);
+    QVERIFY(!r.held(kKeyAlt_L));
+    r.receive(t.key(Type::Up, 'c', KeyModifierSuper, 2));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 2));
+    QCOMPARE(r.history.back().mask, KeyModifierAlt);
+    QVERIFY(!r.held(kKeyControl_L));
+    r.receive(t.reset());
+    QVERIFY(r.down.empty());
+  }
+  void appSwitcherPhysicalAltAndTwoCommands()
+  {
+    Translator t(Translator::Habit::Mac);
+    Receiver r;
+    r.receive(t.key(Type::Down, kKeySuper_L, KeyModifierSuper, 1));
+    r.receive(t.key(Type::Down, kKeySuper_R, KeyModifierSuper, 2));
+    r.receive(t.key(Type::Down, kKeyTab, KeyModifierSuper, 3));
+    r.receive(t.key(Type::Up, kKeyTab, KeyModifierSuper, 3));
+    r.receive(t.key(Type::Up, kKeySuper_L, KeyModifierSuper, 1));
+    QVERIFY(r.held(kKeyAlt_L));
+    r.receive(t.key(Type::Down, kKeyAlt_R, KeyModifierSuper | KeyModifierAlt, 4));
+    QVERIFY(r.held(kKeyAlt_R));
+    QVERIFY(!r.held(kKeyAlt_L));
+    r.receive(t.key(Type::Up, kKeySuper_R, KeyModifierAlt, 2));
+    QVERIFY(r.held(kKeyAlt_R));
+    r.receive(t.key(Type::Up, kKeyAlt_R, 0, 4));
+    QVERIFY(r.down.empty());
+  }
   void randomizedLifecycleHasBalancedOutput()
   {
     Translator t(Translator::Habit::Mac);
     Receiver r;
     std::mt19937 random(20261215);
-    const std::array<KeyID, 8> ids = {kKeySuper_L, kKeySuper_R, kKeyControl_L, kKeyShift_R, 'c', 'v', 'q', 'a'};
-    std::array<bool, 8> held{};
+    const std::array<KeyID, 9> ids = {kKeySuper_L, kKeySuper_R, kKeyControl_L, kKeyShift_R, 'c',
+                                      'v',         'q',         'a',           kKeyTab};
+    std::array<bool, 9> held{};
     const auto mask = [&held] {
       return (held[0] || held[1] ? KeyModifierSuper : 0) | (held[2] ? KeyModifierControl : 0) |
              (held[3] ? KeyModifierShift : 0);
