@@ -3,7 +3,7 @@
 name: Anti2077 preview packages
 on:
   push:
-    branches: ['build/fork-updater-*']
+    branches: ['build/fork-updater-*', 'fix/macos-permission-update-*']
   workflow_dispatch:
     inputs:
       publish:
