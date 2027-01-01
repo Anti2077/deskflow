@@ -54,6 +54,7 @@ private:
   std::optional<EventHandler> getHandler(EventTypes type, void *target) const;
   uint32_t saveEvent(Event &&event);
   Event removeEvent(uint32_t eventID);
+  bool isTimerDue() const;
   bool hasTimerExpired(Event &event);
   double getNextTimerTimeout() const;
   void addEventToBuffer(Event &&event);
@@ -115,6 +116,7 @@ private:
   Timers m_timers;
   TimerQueue m_timerQueue;
   TimerEvent m_timerEvent;
+  bool m_timerMayRunBeforeBufferedEvent = false;
 
   // event handlers
   HandlerTable m_handlers;
