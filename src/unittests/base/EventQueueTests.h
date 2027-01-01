@@ -21,6 +21,9 @@ private Q_SLOTS:
   void dispatchEvent_noTypeHandler_dispatchesUnknownHandler();
   void dispatchEvent_handlerRemovesItself_keepsHandlerAliveUntilReturn();
   void waitForReady_loopSignalledBeforeWait_returns();
+  void getEvent_continuouslyQueuedEvents_dispatchesExpiredTimer();
+  void getEvent_bufferedHandlerReplacesExpiredTimer_doesNotDispatchOldTimer();
+  void getEvent_multipleExpiredTimersAndBufferedEvents_bothProgressInFifoOrder();
 
 private:
   Arch m_arch;

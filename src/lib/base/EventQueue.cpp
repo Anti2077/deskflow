@@ -98,6 +98,7 @@ void EventQueue::adoptBuffer(IEventQueueBuffer *buffer)
   }
   m_events.clear();
   m_oldEventIDs.clear();
+  m_timerMayRunBeforeBufferedEvent = false;
 
   // use new buffer
   m_buffer.reset(buffer);
@@ -108,11 +109,29 @@ void EventQueue::adoptBuffer(IEventQueueBuffer *buffer)
 
 bool EventQueue::processEvent(Event &event, double timeout, Stopwatch &timer)
 {
-  // if no events are waiting then handle timers and then wait
-  while (m_buffer->isEmpty()) {
-    // handle timers first
-    if (hasTimerExpired(event)) {
-      return true;
+  while (true) {
+    const bool bufferedEventReady = !m_buffer->isEmpty();
+    if (!bufferedEventReady) {
+      m_timerMayRunBeforeBufferedEvent = false;
+      if (hasTimerExpired(event)) {
+        return true;
+      }
+    } else {
+      // Continuous input or clipboard traffic must not starve heartbeat timers.
+      // Give one buffered event a chance to reset an overdue timer first, then
+      // alternate while both kinds of event remain ready. Recheck the timer
+      // instead of retaining it: the buffered handler may delete or reset it.
+      if (!isTimerDue()) {
+        m_timerMayRunBeforeBufferedEvent = false;
+      } else if (m_timerMayRunBeforeBufferedEvent) {
+        m_timerMayRunBeforeBufferedEvent = false;
+        if (hasTimerExpired(event)) {
+          return true;
+        }
+      } else {
+        m_timerMayRunBeforeBufferedEvent = true;
+      }
+      break;
     }
 
     // get time remaining in timeout
@@ -133,7 +152,7 @@ bool EventQueue::processEvent(Event &event, double timeout, Stopwatch &timer)
     m_buffer->waitForEvent(timeLeft);
   }
 
-  // get the event
+  // get the buffered event
   uint32_t dataID;
   IEventQueueBuffer::Type type = m_buffer->getEvent(event, dataID);
   switch (type) {
@@ -353,6 +372,11 @@ Event EventQueue::removeEvent(uint32_t eventID)
   m_oldEventIDs.push_back(eventID);
 
   return event;
+}
+
+bool EventQueue::isTimerDue() const
+{
+  return !m_timerQueue.empty() && static_cast<double>(m_timerQueue.top()) <= m_time.getTime();
 }
 
 bool EventQueue::hasTimerExpired(Event &event)
